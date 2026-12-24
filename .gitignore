@@ -1,0 +1,7 @@
+/original/
+/build/
+*.exe
+*.obj
+*.pdb
+*.names.txt
+__pycache__/

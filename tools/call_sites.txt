@@ -1,0 +1,15 @@
+# Calls in the original tpw.exe that a mod takes over. Each line: <name> <address>, then a comment.
+#
+# <name> is a function a mod defines as extern "C"; <address> is the address of a call instruction in the original.
+# The build points that one call at the mod's function: the function the original called there is left as it is,
+# and every other call to it still reaches it. A name no mod defines is skipped.
+
+AllocateFactoryDefaultCommand   0x0055b3b2  # AllocateFlaggedRecord: new CVXCmdDefault for the command factory (network, saved games, replays)
+PlaceNextFormationSample        0x0055549e  # CVXFormObj::CreateNextSample -> CVXFormObj::PlaceSample
+AdjustGroupMemberDestination    0x00560e46  # ExecuteObjectListCommand -> AdjustCommandDestination, for each object of a group
+ExecuteDefaultCommandSelection  0x005622a6  # CVXCmdDefault::Execute -> ExecuteObjectListDefaultCommand
+TickAdventureCommandPump        0x00576070  # CVXGameAdv::Update -> CVXCmdPump::Tick
+TickSinglePlayerCommandPump     0x00581772  # CVXGameSingle::Update -> CVXCmdPump::Tick
+AllocateIssuedDefaultCommand    0x0059cad1  # UserInput::IssueDefaultCommandAt: new CVXCmdDefault for the order being given
+TickMultiplayerCommandPump      0x006afa6a  # MultiplayerSynchronizer::AdvanceTick -> CVXCmdPump::Tick
+RunPlacedMainMenu               0x006f2eff  # RunApplication -> RunMainMenu

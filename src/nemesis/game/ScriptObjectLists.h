@@ -1,0 +1,50 @@
+#pragma once
+
+class Point32;
+class ScriptBindingRegistry;
+class ScriptObjListReference;
+class ScriptObjectList;
+class ScriptStack;
+
+int Script_ObjList_Construct(ScriptStack& stack);
+int Script_ObjList_CopyReference(ScriptStack& stack, const ScriptObjListReference* source);
+int Script_ObjList_IsNotEmpty(ScriptStack& stack);
+int Script_ObjList_Discard(ScriptStack& stack);
+int Script_ObjList_Assign(ScriptStack& stack);
+int Script_ObjList_count(ScriptStack& stack);
+int Script_ObjList_GetAt(ScriptStack& stack);
+int Script_ObjList_Contains(ScriptStack& stack);
+int Script_ObjList_AddList(ScriptStack& stack);
+int Script_ObjList_RemoveList(ScriptStack& stack);
+int Script_ObjList_Add(ScriptStack& stack);
+int Script_ObjList_Remove(ScriptStack& stack);
+int Script_ObjList_ClearDead(ScriptStack& stack);
+int Script_ObjList_Clear(ScriptStack& stack);
+int Script_ObjList_AddToGroup(ScriptStack& stack);
+int Script_ObjList_RemoveFromGroup(ScriptStack& stack);
+int Script_ObjList_RemoveFromAllGroups(ScriptStack& stack);
+int Script_ObjList_AddCommand(ScriptStack& stack);
+int Script_ObjList_SetCommand(ScriptStack& stack);
+int Script_ObjList_AddCommand_2(ScriptStack& stack);
+int Script_ObjList_SetCommand_2(ScriptStack& stack);
+int Script_ObjList_AddCommandOffset(ScriptStack& stack);
+int Script_ObjList_SetCommandOffset(ScriptStack& stack);
+int Script_ObjList_Face(ScriptStack& stack);
+int Script_ObjList_AddCommand_3(ScriptStack& stack);
+int Script_ObjList_SetCommand_3(ScriptStack& stack);
+int Script_ObjList_KillCommand(ScriptStack& stack);
+int Script_ObjList_ClearCommands(ScriptStack& stack);
+int Script_ObjList_ExecDefaultCmd(ScriptStack& stack);
+int Script_ObjList_ExecCmd(ScriptStack& stack);
+int Script_ObjList_GetCanExecCmd(ScriptStack& stack);
+bool IsObjectFartherFromPoint(const unsigned short* firstId, const unsigned short* secondId, const Point32* target);
+void SelectClosestObjects(ScriptObjectList* source, ScriptObjectList* destination, const Point32* target, int limit);
+int Script_ObjList_FilterClosest(ScriptStack& stack);
+int Script_ObjList_SetPlayer(ScriptStack& stack);
+int Script_ObjList_SetFood(ScriptStack& stack);
+int Script_ObjList_InHolder(ScriptStack& stack);
+int Script_ObjList_AddToHolder(ScriptStack& stack);
+int Script_ObjList_SetVisible(ScriptStack& stack);
+int RegisterObjListScriptBindings(ScriptBindingRegistry* registry);
+
+extern int g_editorMode;

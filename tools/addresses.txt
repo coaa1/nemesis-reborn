@@ -1,0 +1,292 @@
+# Addresses in the retail tpw.exe (SHA-256 EE167D15...6D22FA) that the mods link against.
+#
+# One "symbol address" pair per line: the symbol exactly as the compiler writes it into the object file
+# (decorated C++ or C name) and its address in hex. Text after # is a comment. Blank lines are ignored.
+#
+#   [game]     functions and variables of the game the mods call or read
+#   [library]  C runtime functions already inside tpw.exe
+#   [imports]  import table slots (__imp_ symbols) of the Windows functions the game imports
+#   [replace]  game functions a mod defines again: build.py writes a jump to the mod's version over
+#              the first five bytes of the original, so every caller ends up in the mod
+#
+# A game function that has no linkable name of its own (one the game's source has inline in a header) is
+# declared by the mod as extern "C" under a readable name of its choosing, and listed here under that name:
+# in [game] to call it, in [replace] to take its place.
+#
+# A symbol the mods use that is not listed here (and not defined by a mod) stops the build with
+# "unresolved". To use another game function from a mod, add its symbol and address to [game].
+
+[game]
+?SetClipboardText@@YAHPB_W@Z                                                                                                          00403ba0    # int __cdecl SetClipboardText(wchar_t const *)
+?GetClipboardText@@YAHPA_WH@Z                                                                                                         00403d30    # int __cdecl GetClipboardText(wchar_t *,int)
+?HasFlags@CWindow@@QAEHI@Z                                                                                                            00406670    # public: int __thiscall CWindow::HasFlags(unsigned int)
+?ModifyFlags@CWindow@@QAEXIIH@Z                                                                                                       00406690    # public: void __thiscall CWindow::ModifyFlags(unsigned int,unsigned int,int)
+?SubmitTimedEvent@CWindow@@QAEHIIIII@Z                                                                                                00406fe0    # public: int __thiscall CWindow::SubmitTimedEvent(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int)
+??0CBitmap@@QAE@XZ                                                                                                                    00412280    # public: __thiscall CBitmap::CBitmap(void)
+?GetBounds@CBitmap@@QAEPAVRect16@@PAV2@@Z                                                                                             004128b0    # public: class Rect16 * __thiscall CBitmap::GetBounds(class Rect16 *)
+??0IniFile@@QAE@IIPAVCPtrPool@@I@Z                                                                                                    00413500    # public: __thiscall IniFile::IniFile(unsigned int,unsigned int,class CPtrPool *,unsigned int)
+??1IniFile@@QAE@XZ                                                                                                                    004135b0    # public: __thiscall IniFile::~IniFile(void)
+?LoadFromFile@IniFile@@QAEPBDPBD@Z                                                                                                    00413890    # public: char const * __thiscall IniFile::LoadFromFile(char const *)
+?SaveToFile@IniConfiguration@@QAEPBDPBD@Z                                                                                             00413c30    # public: char const * __thiscall IniConfiguration::SaveToFile(char const *)
+?InsertEntry@IniConfiguration@@QAEPBDPBD000PAUIniEntry@@@Z                                                                            00413e40    # public: char const * __thiscall IniConfiguration::InsertEntry(char const *,char const *,char const *,char const *,struct IniEntry *)
+?SetString@IniConfiguration@@QAEPBDPBD00@Z                                                                                            00414420    # public: char const * __thiscall IniConfiguration::SetString(char const *,char const *,char const *)
+?SetInteger@IniConfiguration@@QAEPBDPBD0I@Z                                                                                           00414550    # public: char const * __thiscall IniConfiguration::SetInteger(char const *,char const *,unsigned int)
+?ReadOptionalRecordLeadingWord@@YGIPBUIniRecord@@@Z                                                                                   004145a0    # unsigned int __stdcall ReadOptionalRecordLeadingWord(struct IniRecord const *)
+?FindSectionResultWord@IniConfiguration@@QAEIPBD@Z                                                                                    004145e0    # public: unsigned int __thiscall IniConfiguration::FindSectionResultWord(char const *)
+?LockMemory@@YAPAXI@Z                                                                                                                 0041b2e0    # void * __cdecl LockMemory(unsigned int)
+?UnlockMemory@@YAXI@Z                                                                                                                 0041b510    # void __cdecl UnlockMemory(unsigned int)
+?GetMemoryPool@@YAPAVCPtrPool@@XZ                                                                                                     0041bd40    # class CPtrPool * __cdecl GetMemoryPool(void)
+??0CMemoryDC@@QAE@PAVCBitmap@@@Z                                                                                                      0041d690    # public: __thiscall CMemoryDC::CMemoryDC(class CBitmap *)
+?CopyMemory@@YAXPAXPBXI@Z                                                                                                             0041f1a0    # void __cdecl CopyMemory(void *,void const *,unsigned int)
+?SetBounds@PlatformWindow@@UAEHPBVRect16@@H@Z                                                                                         00427350    # public: virtual int __thiscall PlatformWindow::SetBounds(class Rect16 const *,int)
+?ShowUtf8MessageBox@@YAHPBD0I@Z                                                                                                       00432410    # int __cdecl ShowUtf8MessageBox(char const *,char const *,unsigned int)
+?GetSelectedIndex@CUIComboBox@@QAEIXZ                                                                                                 004351e0    # public: unsigned int __thiscall CUIComboBox::GetSelectedIndex(void)
+?SetSelectedIndex@CVXUIPlayerComboBox@@QAEXIH@Z                                                                                       00435200    # public: void __thiscall CVXUIPlayerComboBox::SetSelectedIndex(unsigned int,int)
+??0CUIControl@@QAE@PAVCWindow@@PBXIHKP6AXPAV0@@Z@Z                                                                                    00435e60    # public: __thiscall CUIControl::CUIControl(class CWindow *,void const *,unsigned int,int,unsigned long,void (__cdecl*)(class CUIControl *))
+?SetBounds@CUIDialog@@UAEXPBXHH@Z                                                                                                     004365f0    # public: virtual void __thiscall CUIDialog::SetBounds(void const *,int,int)
+??0TemplatePropertyReader@@QAE@PAVIniFile@@PBD1@Z                                                                                     0043abf0    # public: __thiscall TemplatePropertyReader::TemplatePropertyReader(class IniFile *,char const *,char const *)
+?ReleaseResources@TemplatePropertyReader@@QAEXXZ                                                                                      0043ac30    # public: void __thiscall TemplatePropertyReader::ReleaseResources(void)
+?ReadString@TemplatePropertyReader@@QAEPBDPBDPADH@Z                                                                                   0043bd50    # public: char const * __thiscall TemplatePropertyReader::ReadString(char const *,char *,int)
+?ReadUnsignedLongProperty@@YAHPAVTemplatePropertyReader@@PBDPAK@Z                                                                     0043bee0    # int __cdecl ReadUnsignedLongProperty(class TemplatePropertyReader *,char const *,unsigned long *)
+?ReadPropertyId@@YAHPAVTemplatePropertyReader@@PBDPAK@Z                                                                               0043c760    # int __cdecl ReadPropertyId(class TemplatePropertyReader *,char const *,unsigned long *)
+?LoadWindowProperties@@YAPBDPAPAVCWindow@@PAV1@PAVTemplatePropertyReader@@@Z                                                          0043cf30    # char const * __cdecl LoadWindowProperties(class CWindow * *,class CWindow *,class TemplatePropertyReader *)
+?SetRange@CUIScroll@@QAEXHHHHI@Z                                                                                                      00442700    # public: void __thiscall CUIScroll::SetRange(int,int,int,int,unsigned int)
+?HandleEvent@InterfaceDialog@@UAEHPAX@Z                                                                                               00443660    # public: virtual int __thiscall InterfaceDialog::HandleEvent(void *)
+?SelectAll@CUITextW@@QAEXXZ                                                                                                           00446670    # public: void __thiscall CUITextW::SelectAll(void)
+?CutSelection@CUITextW@@QAEPBDPAGI@Z                                                                                                  00447650    # public: char const * __thiscall CUITextW::CutSelection(unsigned short *,unsigned int)
+?CopySelection@CUITextW@@QAEPBDPAGI@Z                                                                                                 004476b0    # public: char const * __thiscall CUITextW::CopySelection(unsigned short *,unsigned int)
+?InsertText@CUITextW@@QAEPBDPAG@Z                                                                                                     004476e0    # public: char const * __thiscall CUITextW::InsertText(unsigned short *)
+?HandleWindowMessage@OSWindow@@QAEJPAUHWND__@@IIJ@Z                                                                                   0044dda0    # public: long __thiscall OSWindow::HandleWindowMessage(struct HWND__ *,unsigned int,unsigned int,long)
+?ProjectWorldPosition@@YGPAVPoint32@@PAV1@HH@Z                                                                                        00454f90    # class Point32 * __stdcall ProjectWorldPosition(class Point32 *,int,int)
+?ScalePointToZoomMap@ZoomMapView@@QAEPAVPoint32@@PAV2@PBV2@@Z                                                                         00456b50    # public: class Point32 * __thiscall ZoomMapView::ScalePointToZoomMap(class Point32 *,class Point32 const *)
+?FindTerrainLayerBoundaryDown@@YG_NPAVPoint32@@H@Z                                                                                    00456df0    # bool __stdcall FindTerrainLayerBoundaryDown(class Point32 *,int)
+?DestroyZoomMap@CVXBasicGame@@SAXXZ                                                                                                   004576a0    # public: static void __cdecl CVXBasicGame::DestroyZoomMap(void)
+?Draw@TerrainView@@QAEXPAX@Z                                                                                                          00476110    # public: void __thiscall TerrainView::Draw(void *)
+?DrawProjectedTerrainStrip@TerrainView@@QAEXPAVCBitmap@@HHHHHH@Z                                                                      00476150    # public: void __thiscall TerrainView::DrawProjectedTerrainStrip(class CBitmap *,int,int,int,int,int,int)
+?IsTerrainAnimated@TerrainView@@QAEHII@Z                                                                                              00477880    # public: int __thiscall TerrainView::IsTerrainAnimated(unsigned int,unsigned int)
+?GetBlockIndexAddress@BlockIndexedTexture@@QAEPAEIH@Z                                                                                 00479d70    # public: unsigned char * __thiscall BlockIndexedTexture::GetBlockIndexAddress(unsigned int,int)
+?GetCellLocation@PackedGrid64x8@@QAE?AVPackedGridCellReference@@II@Z                                                                  0047a2e0    # public: class PackedGridCellReference __thiscall PackedGrid64x8::GetCellLocation(unsigned int,unsigned int)
+?CollectUnit@TranslucentUnitCollector@@QAEXPAVCVXVisible@@@Z                                                                          0047afb0    # public: void __thiscall TranslucentUnitCollector::CollectUnit(class CVXVisible *)
+@ConstructSpatialBitGrid@20                                                                                                           0047b210
+?FindObjectNearProjectedPoint@MapView@@QAEPAVCVXMapObj@@PBVPoint32@@P6AIPAV2@@Z@Z                                                     0047be10    # public: class CVXMapObj * __thiscall MapView::FindObjectNearProjectedPoint(class Point32 const *,unsigned int (__cdecl*)(class CVXMapObj *))
+?SetViewport@MapView@@QAEXVRect32@@PAVCBitmap@@@Z                                                                                     0047c310    # public: void __thiscall MapView::SetViewport(class Rect32,class CBitmap *)
+?InvalidateRectangle@MapView@@QAEXPBVRect32@@@Z                                                                                       0047d7a0    # public: void __thiscall MapView::InvalidateRectangle(class Rect32 const *)
+?CollectRedrawObjects@MapView@@QAEXPAXH@Z                                                                                             0047d850    # public: void __thiscall MapView::CollectRedrawObjects(void *,int)
+?GetRegionMask@MapView@@QAEIHHHH@Z                                                                                                    0047e300    # public: unsigned int __thiscall MapView::GetRegionMask(int,int,int,int)
+?UnprojectTerrainBounds@MapView@@QAEPAVRect32@@PAV2@HHHH@Z                                                                            0047e680    # public: class Rect32 * __thiscall MapView::UnprojectTerrainBounds(class Rect32 *,int,int,int,int)
+?CoalesceAdjacentRectangles@@YAIPAVRect32@@I@Z                                                                                        0047fdb0    # unsigned int __cdecl CoalesceAdjacentRectangles(class Rect32 *,unsigned int)
+?ResolveHandle@@YAPAXG@Z                                                                                                              00484ba0    # void * __cdecl ResolveHandle(unsigned short)
+??0XmlTagScope@@QAE@PAVCVXPersistStream@@PBD@Z                                                                                        00487c60    # public: __thiscall XmlTagScope::XmlTagScope(class CVXPersistStream *,char const *)
+?RescheduleThread@CVXThreadable@@QAEPAUThreadRecord@@PAU2@I@Z                                                                         0049ec20    # public: struct ThreadRecord * __thiscall CVXThreadable::RescheduleThread(struct ThreadRecord *,unsigned int)
+?TranslateFormat@@YAPADPAVTranslationTable@@PADPBDZZ                                                                                  004a0760    # char * __cdecl TranslateFormat(class TranslationTable *,char *,char const *,...)
+?IsNullOrDead@@YAHPAVCVXScriptObj@@@Z                                                                                                 00501060    # int __cdecl IsNullOrDead(class CVXScriptObj *)
+?SetDirection@CVXMapObj@@QAEXHH@Z                                                                                                     0053f740    # public: void __thiscall CVXMapObj::SetDirection(int,int)
+?GetInterpolatedPosition@CVXMapObj@@QAEPAVPoint32@@PAV2@@Z                                                                            005404b0    # public: class Point32 * __thiscall CVXMapObj::GetInterpolatedPosition(class Point32 *)
+?SampleHeight@World@@QAEIPBVPoint32@@@Z                                                                                               00542ac0    # public: unsigned int __thiscall World::SampleHeight(class Point32 const *)
+??0FormationEntry@@QAE@XZ                                                                                                             00551f30    # public: __thiscall FormationEntry::FormationEntry(void)
+?DistributeFormationEntries@@YAXPAV?$list@PAVFormationEntry@@V?$allocator@PAVFormationEntry@@@stl@@@stl@@0PAVFormationDefinition@@@Z  00551f60    # void __cdecl DistributeFormationEntries(class stl::list<class FormationEntry *,class stl::allocator<class FormationEntry *> > *,class stl::list<class FormationEntry *,class stl::allocator<class FormationEntry *> > *,class FormationDefinition *)
+?ArrangeFormationGroups@@YAXPAV?$list@PAVFormationEntry@@V?$allocator@PAVFormationEntry@@@stl@@@stl@@PAVFormationDefinition@@HHH@Z    00552260    # void __cdecl ArrangeFormationGroups(class stl::list<class FormationEntry *,class stl::allocator<class FormationEntry *> > *,class FormationDefinition *,int,int,int)
+?GetRadius@CVXFormObj@@QAEHXZ                                                                                                         00553c60    # public: int __thiscall CVXFormObj::GetRadius(void)
+?TransformFormationSlots@@YAXPAV?$list@PAVFormationEntry@@V?$allocator@PAVFormationEntry@@@stl@@@stl@@HHHH@Z                          00553e60    # void __cdecl TransformFormationSlots(class stl::list<class FormationEntry *,class stl::allocator<class FormationEntry *> > *,int,int,int,int)
+?PlaceSample@CVXFormObj@@QAEXVPoint32@@0@Z                                                                                            00555010    # public: void __thiscall CVXFormObj::PlaceSample(class Point32,class Point32)
+?AdjustCommandDestination@@YAXPAVCVXScriptObj@@PAVPoint32@@H@Z                                                                        005603c0    # void __cdecl AdjustCommandDestination(class CVXScriptObj *,class Point32 *,int)
+?ExecuteObjectListDefaultCommand@@YAXPAVScriptObjectList@@PAVPoint32@@PAGPAIPAEI@Z                                                    00561650    # void __cdecl ExecuteObjectListDefaultCommand(class ScriptObjectList *,class Point32 *,unsigned short *,unsigned int *,unsigned char *,unsigned int)
+?Tick@CVXCmdPump@@QAEXXZ                                                                                                              0056a340    # public: void __thiscall CVXCmdPump::Tick(void)
+?IsSelectableObject@@YAIPAVCVXMapObj@@@Z                                                                                              00596fd0    # unsigned int __cdecl IsSelectableObject(class CVXMapObj *)
+?CanTargetVisibleObjectAtExploredPoint@@YA_NPAVCVXMapObj@@PBVPoint32@@@Z                                                              00597060    # bool __cdecl CanTargetVisibleObjectAtExploredPoint(class CVXMapObj *,class Point32 const *)
+?GetSelectionDisplayClass@UserInput@@QAEPAVScriptClassDefinition@@XZ                                                                  0059aa80    # public: class ScriptClassDefinition * __thiscall UserInput::GetSelectionDisplayClass(void)
+?IssueDefaultCommandAt@UserInput@@QAEXPAVPoint32@@PAG@Z                                                                               0059caa0    # public: void __thiscall UserInput::IssueDefaultCommandAt(class Point32 *,unsigned short *)
+?DrawSpellEntries@CVXGlobalSpellsVisible@@QAEXPAXPBVPoint32@@@Z                                                                       005b2090    # public: void __thiscall CVXGlobalSpellsVisible::DrawSpellEntries(void *,class Point32 const *)
+?CanControl@PlayerSelection@@QAEHXZ                                                                                                   005e0510    # public: int __thiscall PlayerSelection::CanControl(void)
+?DrawScores@CVXScoreVisible@@QAEXPAXPAVPoint32@@@Z                                                                                    005e1380    # public: void __thiscall CVXScoreVisible::DrawScores(void *,class Point32 *)
+?DrawStatusText@CVXStatusVisible@@QAEXPAXPBVPoint32@@@Z                                                                               005e1fb0    # public: void __thiscall CVXStatusVisible::DrawStatusText(void *,class Point32 const *)
+?PromptToSaveEditorChanges@@YAHXZ                                                                                                     006681b0    # int __cdecl PromptToSaveEditorChanges(void)
+?ApplyOptions@@YA_NPAVGameOptions@@@Z                                                                                                 0067fea0    # bool __cdecl ApplyOptions(class GameOptions *)
+?ApplySoundOptions@@YAXPBVGameOptions@@@Z                                                                                             00680260    # void __cdecl ApplySoundOptions(class GameOptions const *)
+?ShowMultiplayerEndWindow@@YAXXZ                                                                                                      00687960    # void __cdecl ShowMultiplayerEndWindow(void)
+?DispatchPanelMouseEvent@InfoBarManager@@QAE_NHPAH@Z                                                                                  0068d280    # public: bool __thiscall InfoBarManager::DispatchPanelMouseEvent(int,int *)
+?GetInfoBarManager@@YAPAVInfoBarManager@@XZ                                                                                           0068d390    # class InfoBarManager * __cdecl GetInfoBarManager(void)
+?RunMainMenu@@YA_NPAPAVTVXBasicGameSettings@@@Z                                                                                       006f0c70    # bool __cdecl RunMainMenu(class TVXBasicGameSettings * *)
+_stl_operator_delete                                                                                                                  0070aa80
+??2@YAPAXI@Z                                                                                                                          0070aa8b    # void * __cdecl operator new(unsigned int)
+_stl_operator_new                                                                                                                     0070aa8b
+_sprintf                                                                                                                              0070ab57
+_sscanf                                                                                                                               0070c5bd
+?kConsoleTextLineVirtualTable@@3QBQBXB                                                                                                00737f40    # void const * const * const kConsoleTextLineVirtualTable
+?kViewDarkeningOverlayVirtualTable@@3QBQBXB                                                                                           00737f98    # void const * const * const kViewDarkeningOverlayVirtualTable
+?kGlobalSpellsVisibleVirtualTable@@3QBQBXB                                                                                            0073b948    # void const * const * const kGlobalSpellsVisibleVirtualTable
+?kScoreVisibleVirtualTable@@3QBQBXB                                                                                                   0073bb2c    # void const * const * const kScoreVisibleVirtualTable
+?kStatusVisibleVirtualTable@@3QBQBXB                                                                                                  0073bb50    # void const * const * const kStatusVisibleVirtualTable
+?kInfoBarPanelVirtualTable@@3QBQBXB                                                                                                   0073f6cc    # void const * const * const kInfoBarPanelVirtualTable
+?g_invalidCompressionArgumentError@@3PBDB                                                                                             00750450    # char const * const g_invalidCompressionArgumentError
+?g_cUIButtonClassName@@3PBDB                                                                                                          00754f10    # char const * const g_cUIButtonClassName
+?g_itemSelectionComboClassName@@3PBDB                                                                                                 00754f20    # char const * const g_itemSelectionComboClassName
+?g_uiControlClassName@@3PBDB                                                                                                          00754f50    # char const * const g_uiControlClassName
+?g_cUIScrollClassName@@3PBDB                                                                                                          00755bfc    # char const * const g_cUIScrollClassName
+?g_cUITextWClassName@@3PBDB                                                                                                           00755c24    # char const * const g_cUITextWClassName
+?g_windowCreationError@@3IA                                                                                                           00755d10    # unsigned int g_windowCreationError
+?kCoordinateYText@@3QBDB                                                                                                              007560c4    # char const * const kCoordinateYText
+?kCoordinateXText@@3QBDB                                                                                                              007560c8    # char const * const kCoordinateXText
+?g_lastTerrainAnimationTick@@3HA                                                                                                      00756d7c    # int g_lastTerrainAnimationTick
+?kNegativeKindBlendLaneIncrement@@3QBGB                                                                                               007574f0    # unsigned short const * const kNegativeKindBlendLaneIncrement
+?kNegativeKindBlendRedMask@@3QBGB                                                                                                     007574f8    # unsigned short const * const kNegativeKindBlendRedMask
+?kNegativeKindBlendGreenCenterBits@@3QBGB                                                                                             00757500    # unsigned short const * const kNegativeKindBlendGreenCenterBits
+?kNegativeKindBlendBlueMask@@3QBGB                                                                                                    00757508    # unsigned short const * const kNegativeKindBlendBlueMask
+?kNegativeKindBlendGreenMask@@3QBGB                                                                                                   00757510    # unsigned short const * const kNegativeKindBlendGreenMask
+?kZeroKindBlendLaneIncrement@@3QBGB                                                                                                   00757518    # unsigned short const * const kZeroKindBlendLaneIncrement
+?kZeroKindBlendRedMask@@3QBGB                                                                                                         00757520    # unsigned short const * const kZeroKindBlendRedMask
+?kZeroKindBlendGreenCenterBits@@3QBGB                                                                                                 00757528    # unsigned short const * const kZeroKindBlendGreenCenterBits
+?kZeroKindBlendBlueMask@@3QBGB                                                                                                        00757530    # unsigned short const * const kZeroKindBlendBlueMask
+?kZeroKindBlendGreenMask@@3QBGB                                                                                                       00757538    # unsigned short const * const kZeroKindBlendGreenMask
+?kPositiveKindBlendLaneIncrement@@3QBGB                                                                                               00757540    # unsigned short const * const kPositiveKindBlendLaneIncrement
+?kPositiveKindBlendRedMask@@3QBGB                                                                                                     00757548    # unsigned short const * const kPositiveKindBlendRedMask
+?kPositiveKindBlendGreenCenterBits@@3QBGB                                                                                             00757550    # unsigned short const * const kPositiveKindBlendGreenCenterBits
+?kPositiveKindBlendBlueMask@@3QBGB                                                                                                    00757558    # unsigned short const * const kPositiveKindBlendBlueMask
+?kPositiveKindBlendGreenMask@@3QBGB                                                                                                   00757560    # unsigned short const * const kPositiveKindBlendGreenMask
+?g_cvxVisibleObjClassName@@3PBDB                                                                                                      007576b0    # char const * const g_cvxVisibleObjClassName
+?g_heroClassName@@3PBDB                                                                                                               0075cf64    # char const * const g_heroClassName
+?g_unitClassName@@3PBDB                                                                                                               00763d8c    # char const * const g_unitClassName
+?g_mapScrollMinimumSpeed@@3IA                                                                                                         0076ad58    # unsigned int g_mapScrollMinimumSpeed
+?g_mapScrollMaximumSpeed@@3IA                                                                                                         0076ad5c    # unsigned int g_mapScrollMaximumSpeed
+?g_mapScrollBorderWidth@@3HA                                                                                                          0076ad68    # int g_mapScrollBorderWidth
+?g_memoryPointerPool@@3PAVCPtrPool@@A                                                                                                 0079bf34    # class CPtrPool * g_memoryPointerPool
+_stl_pool_free_lists                                                                                                                  0079cc40
+_stl_pool_heap_size                                                                                                                   0079cc80
+_stl_pool_chunk_begin                                                                                                                 0079cc84
+_stl_pool_chunk_end                                                                                                                   0079cc88
+?g_applicationInstance@@3PAUHINSTANCE__@@A                                                                                            0079f960    # struct HINSTANCE__ * g_applicationInstance
+?g_zoomMap@@3PAVZoomMapInterface@@A                                                                                                   007a7dc4    # class ZoomMapInterface * g_zoomMap
+?g_movieWindowActive@@3HA                                                                                                             007a8634    # int g_movieWindowActive
+?g_splashActive@@3HA                                                                                                                  007a8638    # int g_splashActive
+?g_terrainRegionCallbacks@@3PAV?$list@UTerrainRegionCallback@@V?$allocator@UTerrainRegionCallback@@@stl@@@stl@@A                      007a8868    # class stl::list<struct TerrainRegionCallback,class stl::allocator<struct TerrainRegionCallback> > * g_terrainRegionCallbacks
+?g_entityCoverageSnapshotSource@@3PAVSpatialBitGrid@@A                                                                                007ca68c    # class SpatialBitGrid * g_entityCoverageSnapshotSource
+?g_mapView@@3PAVMapView@@A                                                                                                            007ca694    # class MapView * g_mapView
+?g_showHealthBars@@3HA                                                                                                                007ca69c    # int g_showHealthBars
+?g_persistXmlTagBuffer@@3PADA                                                                                                         0082ef58    # char * g_persistXmlTagBuffer
+?g_persistXmlTagDepth@@3IA                                                                                                            00836f58    # unsigned int g_persistXmlTagDepth
+?g_gameLocalization@@3PAVTranslationTable@@A                                                                                          00837f6c    # class TranslationTable * g_gameLocalization
+?g_world@@3PAVWorld@@A                                                                                                                008c7bc0    # class World * g_world
+?g_formationMaxDistanceSquared@@3HA                                                                                                   008daff0    # int g_formationMaxDistanceSquared
+?g_followedUnitId@@3GA                                                                                                                008dd058    # unsigned short g_followedUnitId
+?g_performanceStatisticsTextLine@@3PAVConsoleTextLine@@A                                                                              008dd110    # class ConsoleTextLine * g_performanceStatisticsTextLine
+?g_mapViewport@@3PAVMapViewportWindow@@A                                                                                              008dd114    # class MapViewportWindow * g_mapViewport
+?g_game@@3PAVCVXBasicGame@@A                                                                                                          008dd118    # class CVXBasicGame * g_game
+?g_viewLocked@@3IA                                                                                                                    008dd11c    # unsigned int g_viewLocked
+?g_userInput@@3PAVUserInput@@A                                                                                                        008dddd8    # class UserInput * g_userInput
+?g_ingameChatWindow@@3PAVIngameChatWindow@@A                                                                                          008de314    # class IngameChatWindow * g_ingameChatWindow
+?g_blackFillPending@@3HA                                                                                                              008e2884    # int g_blackFillPending
+?g_forceFullViewRedraw@@3EA                                                                                                           008e2888    # unsigned char g_forceFullViewRedraw
+?g_currentEditorTool@@3PAVCVXToolWnd@@A                                                                                               008e2d10    # class CVXToolWnd * g_currentEditorTool
+?g_menuFrame@@3RAVCVXUIMenuFrame@@A                                                                                                   009b0038    # class CVXUIMenuFrame * g_menuFrame
+?g_displayResolutionsBegin@@3PAUDisplayResolution@@A                                                                                  009b0058    # struct DisplayResolution * g_displayResolutionsBegin
+?g_displayResolutionsEnd@@3PAUDisplayResolution@@A                                                                                    009b005c    # struct DisplayResolution * g_displayResolutionsEnd
+?g_displayResolutionsCapacityEnd@@3PAUDisplayResolution@@A                                                                            009b0060    # struct DisplayResolution * g_displayResolutionsCapacityEnd
+?g_options@@3VGameOptions@@A                                                                                                          009b0068    # class GameOptions g_options
+?g_terrainAnimationUpdateSuppression@@3HA                                                                                             009b0070    # int g_terrainAnimationUpdateSuppression
+?g_mapScrollSpeedPercent@@3IA                                                                                                         009b008c    # unsigned int g_mapScrollSpeedPercent
+?g_optionsDisplayModeIndex@@3HA                                                                                                       009b009c    # int g_optionsDisplayModeIndex
+?g_uiRootWindow@@3PAVCWindow@@A                                                                                                       009bb018    # class CWindow * g_uiRootWindow
+?g_multiplayerSynchronizer@@3PAVMultiplayerSynchronizer@@A                                                                            009be45c    # class MultiplayerSynchronizer * g_multiplayerSynchronizer
+?g_betaExpired@@3EA                                                                                                                   009bf70c    # unsigned char g_betaExpired
+?g_showingBetaExpiryMessage@@3_NA                                                                                                     009bf70e    # bool g_showingBetaExpiryMessage
+?g_mapInputLeft@@3HA                                                                                                                  009bf710    # int g_mapInputLeft
+?g_mapInputTop@@3HA                                                                                                                   009bf714    # int g_mapInputTop
+?g_mapInputRight@@3HA                                                                                                                 009bf718    # int g_mapInputRight
+?g_mapInputBottom@@3HA                                                                                                                009bf71c    # int g_mapInputBottom
+?g_displayWidth@@3HA                                                                                                                  009bf830    # int g_displayWidth
+?g_displayHeight@@3HA                                                                                                                 009bf834    # int g_displayHeight
+?g_viewportOffsetX@@3HA                                                                                                               009bfab0    # int g_viewportOffsetX
+?g_viewportOffsetY@@3HA                                                                                                               009bfab4    # int g_viewportOffsetY
+?g_keyboardInput@@3PAVWindowEventDispatcher@@A                                                                                        009bfac8    # class WindowEventDispatcher * g_keyboardInput
+?g_applicationWindowInterface@@3PAVPlatformWindow@@A                                                                                  009bfacc    # class PlatformWindow * g_applicationWindowInterface
+?g_editorMode@@3HA                                                                                                                    009bfad4    # int g_editorMode
+?g_gameSwitchRequested@@3HA                                                                                                           009bfae4    # int g_gameSwitchRequested
+?g_showScriptCompilationErrorsInConsole@@3HA                                                                                          009bfb1c    # int g_showScriptCompilationErrorsInConsole
+
+[library]
+__chkstk    0070aab0
+_exit       0070abd6
+__stricmp   0070da00
+
+[imports]
+__imp__DeleteObject@4            0073501c
+__imp__RealizePalette@4          00735028
+__imp__SetDIBitsToDevice@48      00735038
+__imp__SelectPalette@12          0073503c
+__imp__SelectObject@8            00735044
+__imp__GetModuleFileNameA@12     00735090
+__imp__GetProcAddress@8          007350f0
+__imp__LoadLibraryA@4            007350f4
+__imp__GetModuleHandleA@4        00735198
+__imp__VirtualFree@12            007351ac
+__imp__VirtualAlloc@16           007351b0
+__imp__BeginPaint@8              00735298
+__imp__EndPaint@8                0073529c
+__imp__GetWindowRect@8           007352a0
+__imp__ClipCursor@4              007352ac
+__imp__GetWindowLongA@8          007352b8
+__imp__DefWindowProcA@16         007352bc
+__imp__GetForegroundWindow@0     007352c0
+__imp__AdjustWindowRectEx@16     007352f8
+__imp__SetWindowPos@28           007352fc
+__imp__GetClientRect@8           00735300
+__imp__ClientToScreen@8          00735308
+__imp__ScreenToClient@8          0073530c
+__imp__CreateWindowExA@48        00735310
+__imp__SetWindowLongA@12         00735314
+__imp__ChangeDisplaySettingsA@8  00735324
+__imp__GetDC@4                   00735328
+__imp__ReleaseDC@8               0073532c
+__imp__EnumDisplaySettingsA@12   00735330
+__imp__GetKeyState@4             0073533c
+__imp__GetCursorPos@4            0073534c
+__imp__ShowWindow@8              00735370
+__imp__SetFocus@4                00735374
+
+[replace]
+?Draw@CUIButton@@UAEXPAXPAVRect16@@@Z                                          00434a50    # public: virtual void __thiscall CUIButton::Draw(void *,class Rect16 *)
+?LoadControlProperties@@YAPBDPAPAVCWindow@@PAV1@PAVTemplatePropertyReader@@@Z  0043d300    # char const * __cdecl LoadControlProperties(class CWindow * *,class CWindow *,class TemplatePropertyReader *)
+?LoadFromFile@InterfaceDialog@@UAEPBDPBD00I@Z                                  004430d0    # public: virtual char const * __thiscall InterfaceDialog::LoadFromFile(char const *,char const *,char const *,unsigned int)
+?GetCurrentDisplayMode@NativeWindowPlatform@@UAEIXZ                            0044cae0    # public: virtual unsigned int __thiscall NativeWindowPlatform::GetCurrentDisplayMode(void)
+?ApplyEnumeratedDisplayMode@NativeWindowPlatform@@UAEHG@Z                      0044cbd0    # public: virtual int __thiscall NativeWindowPlatform::ApplyEnumeratedDisplayMode(unsigned short)
+?GetDisplayModeDimensionsAndPixelFormat@NativeWindowPlatform@@UAEHIPAG00@Z     0044cc80    # public: virtual int __thiscall NativeWindowPlatform::GetDisplayModeDimensionsAndPixelFormat(unsigned int,unsigned short *,unsigned short *,unsigned short *)
+?Show@OSWindow@@UAEIXZ                                                         0044cfc0    # public: virtual unsigned int __thiscall OSWindow::Show(void)
+?ScreenToLocal@OSWindow@@UAEXPAVPoint16@@@Z                                    0044d0f0    # public: virtual void __thiscall OSWindow::ScreenToLocal(class Point16 *)
+?LocalToScreen@OSWindow@@UAEXPAVPoint16@@@Z                                    0044d140    # public: virtual void __thiscall OSWindow::LocalToScreen(class Point16 *)
+?SetBounds@OSWindow@@UAEHPBVRect16@@H@Z                                        0044d280    # public: virtual int __thiscall OSWindow::SetBounds(class Rect16 const *,int)
+?WindowProc@@YGJPAUHWND__@@IIJ@Z                                               0044dd50    # long __stdcall WindowProc(struct HWND__ *,unsigned int,unsigned int,long)
+?DrawBitmapRegion@GdiDrawingContext@@UAEXPAVCBitmap@@HHHHHHII@Z                0044f7a0    # public: virtual void __thiscall GdiDrawingContext::DrawBitmapRegion(class CBitmap *,int,int,int,int,int,int,unsigned int,unsigned int)
+?ApplyTerrainIntervalMask@ZoomMapView@@QAEXHHHH@Z                              00457130    # public: void __thiscall ZoomMapView::ApplyTerrainIntervalMask(int,int,int,int)
+?Move16BitSurfaceRectangle@@YAXPAVCBitmap@@HHHHII@Z                            0046c110    # void __cdecl Move16BitSurfaceRectangle(class CBitmap *,int,int,int,int,unsigned int,unsigned int)
+?SetBounds@TerrainView@@QAEXVRect32@@@Z                                        00475c20    # public: void __thiscall TerrainView::SetBounds(class Rect32)
+?RedrawArea@TerrainView@@QAEXVRect32@@@Z                                       004767f0    # public: void __thiscall TerrainView::RedrawArea(class Rect32)
+?UpdateTerrainAnimation@TerrainView@@QAEPAUThreadRecord@@PAU2@@Z               00477910    # public: struct ThreadRecord * __thiscall TerrainView::UpdateTerrainAnimation(struct ThreadRecord *)
+?RenderTerrainStrip@TerrainView@@QAEXPAGIHHHH@Z                                00477d90    # public: void __thiscall TerrainView::RenderTerrainStrip(unsigned short *,unsigned int,int,int,int,int)
+?Draw@CVXTranslucentUnits@@UAEXPAXH@Z                                          0047adf0    # public: virtual void __thiscall CVXTranslucentUnits::Draw(void *,int)
+?DrawRegion@MapView@@QAEXPAXPBVRect32@@0@Z                                     0047cdf0    # public: void __thiscall MapView::DrawRegion(void *,class Rect32 const *,void *)
+?ExtractDirtyRectangles@MapView@@QAEIPAVRect32@@I@Z                            0047cf00    # public: unsigned int __thiscall MapView::ExtractDirtyRectangles(class Rect32 *,unsigned int)
+?GetRectangleCellCoverage@MapView@@QAEHPBVRect32@@PAUBitMask128@@PAI@Z         0047dad0    # public: int __thiscall MapView::GetRectangleCellCoverage(class Rect32 const *,struct BitMask128 *,unsigned int *)
+?ScreenToProjectedMapPoint@MapView@@QAEXPAVPoint32@@HH@Z                       0047e730    # public: void __thiscall MapView::ScreenToProjectedMapPoint(class Point32 *,int,int)
+?ViewToProjectedMapPoint@MapView@@QAE?AVPoint32@@HH@Z                          0047e790    # public: class Point32 __thiscall MapView::ViewToProjectedMapPoint(int,int)
+?Draw@MapViewportWindow@@UAEXPAXPAVRect16@@@Z                                  0047fc90    # public: virtual void __thiscall MapViewportWindow::Draw(void *,class Rect16 *)
+?UpdateMapViewportRedraw@MapViewportWindow@@UAE_NXZ                            0047ff30    # public: virtual bool __thiscall MapViewportWindow::UpdateMapViewportRedraw(void)
+?HandleInputMessage@MapViewportWindow@@UAEXII@Z                                00480910    # public: virtual void __thiscall MapViewportWindow::HandleInputMessage(unsigned int,unsigned int)
+@ConstructCoverGrid@16                                                         00480af0
+?MergeEntityCoverage@SpatialBitGrid@@QAEXPAVEntityResource@@HH@Z               00481060    # public: void __thiscall SpatialBitGrid::MergeEntityCoverage(class EntityResource *,int,int)
+?Draw@CVXHealthBars@@UAEXPAXH@Z                                                00484040    # public: virtual void __thiscall CVXHealthBars::Draw(void *,int)
+?Serialize@CVXCmdDefault@@UAEXPAVCVXPersistStream@@@Z                          00562370    # public: virtual void __thiscall CVXCmdDefault::Serialize(class CVXPersistStream *)
+?DestroyGameInterface@CVXBasicGame@@UAEXXZ                                     0057bab0    # public: virtual void __thiscall CVXBasicGame::DestroyGameInterface(void)
+?HandleMapScrollMessage@@YAHPAX@Z                                              00591da0    # int __cdecl HandleMapScrollMessage(void *)
+?DrawZoomMap@CVXGlobalSpells@@QAEXPAXVPoint32@@@Z                              005b3960    # public: void __thiscall CVXGlobalSpells::DrawZoomMap(void *,class Point32)
+?DrawZoomMapStatusOverlay@CVXTeamStatus@@QAEXPAXVPoint32@@@Z                   005e35c0    # public: void __thiscall CVXTeamStatus::DrawZoomMapStatusOverlay(void *,class Point32)
+?DrawZoomMapScoreOverlay@CVXTeamStatus@@QAEXPAXVPoint32@@@Z                    005e3610    # public: void __thiscall CVXTeamStatus::DrawZoomMapScoreOverlay(void *,class Point32)
+?Draw@CVXToolWnd@@UAEXPAXPAVRect16@@@Z                                         00641b00    # public: virtual void __thiscall CVXToolWnd::Draw(void *,class Rect16 *)
+?GetSelectedResolution@@YAXPAG0@Z                                              006803d0    # void __cdecl GetSelectedResolution(unsigned short *,unsigned short *)
+?LoadAvailableResolutions@@YA_NXZ                                              00680420    # bool __cdecl LoadAvailableResolutions(void)
+?HandleEvent@CVXUIOptions@@UAEHPAX@Z                                           00680cb0    # public: virtual int __thiscall CVXUIOptions::HandleEvent(void *)
+?Save@GameOptions@@QAEXXZ                                                      00680fa0    # public: void __thiscall GameOptions::Save(void)
+?UpdateControls@CVXUIOptions@@QAEXXZ                                           00681150    # public: void __thiscall CVXUIOptions::UpdateControls(void)
+?ApplyControlSettings@CVXUIOptions@@QAEXH@Z                                    00681400    # public: void __thiscall CVXUIOptions::ApplyControlSettings(int)
+?Draw@SentinelIndexIconControl@@UAEXPAXPAVRect16@@@Z                           0068e3a0    # public: virtual void __thiscall SentinelIndexIconControl::Draw(void *,class Rect16 *)
+?HandleApplicationEvent@@YAHPAXPAH@Z                                           006ed710    # int __cdecl HandleApplicationEvent(void *,int *)
+?ConfigureDisplayViewport@@YAIHHH@Z                                            006eec90    # unsigned int __cdecl ConfigureDisplayViewport(int,int,int)
