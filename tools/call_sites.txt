@@ -13,3 +13,4 @@ TickSinglePlayerCommandPump     0x00581772  # CVXGameSingle::Update -> CVXCmdPum
 AllocateIssuedDefaultCommand    0x0059cad1  # UserInput::IssueDefaultCommandAt: new CVXCmdDefault for the order being given
 TickMultiplayerCommandPump      0x006afa6a  # MultiplayerSynchronizer::AdvanceTick -> CVXCmdPump::Tick
 RunPlacedMainMenu               0x006f2eff  # RunApplication -> RunMainMenu
+DrawSelectionCircleOutline 0x483c24  # CVXVisibleObj::Draw: a unit's selection circle, skipped when it reaches beyond what DrawLine can clip
