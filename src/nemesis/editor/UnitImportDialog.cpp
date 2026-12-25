@@ -831,7 +831,6 @@ __declspec(noinline) void UnitImportDialog::RestoreImportState()
     g_keyboardInput->ProcessEvents();
 }
 
-// Compiler gap: not proven equal to the original (different: 10 of 269 trials agree. First difference: memory at this+0x74 or 0x10040074: original leaves 0x00000000, rebuilt leaves 0x00000004). The game runs the original machine code for this function.
 UnitImportDialog::UnitImportDialog() : InterfaceDialog(g_uiRootWindow), entity(nullptr), fileCopyPending(0)
 {
     InterfaceDialog::LoadFromFile("editorini/UnitImport.ini", nullptr, nullptr, kDefaultDialogLoadArgument);

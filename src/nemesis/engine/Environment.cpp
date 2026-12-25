@@ -76,7 +76,7 @@ stl::string CVXEnvironment::ResolveStringPath(stl::string path, const char* pref
 {
     if (path[0] == '/' || !prefix)
     {
-        prefix = "";
+        prefix = kEmptyTextLiteral;
     }
     stl::string resolved(prefix);
     resolved += path;

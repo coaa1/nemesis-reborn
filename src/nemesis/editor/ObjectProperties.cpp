@@ -1026,13 +1026,6 @@ constexpr unsigned int unitHealthPercentScale = 100;
 constexpr unsigned int numberBufferSize = 12;
 constexpr unsigned int groupLabelBufferSize = 536;
 
-stl::string EmptyPropertyTranslationContext()
-{
-    stl::string context;
-    context.reserve(1);
-    return context;
-}
-
 const char* FindRegisteredGroupName(CVXGroupQuery* group)
 {
     const auto& queries = g_groupQueryNameRegistry->registryMode == 0
@@ -1214,8 +1207,13 @@ int ObjectSelectionPropertiesDialog::ContainsObjectId(unsigned short objectId)
     if (objectId == invalidObjectId)
         return 0;
 
-    return stl::find(selectedObjects.objectIds.begin(), selectedObjects.objectIds.end(), objectId) !=
-        selectedObjects.objectIds.end();
+    stl::deque<unsigned short>& objectIds = selectedObjects.objectIds;
+    for (stl::deque<unsigned short>::iterator selected = objectIds.begin(); selected != objectIds.end(); ++selected)
+    {
+        if (*selected == objectId)
+            return 1;
+    }
+    return 0;
 }
 
 int IsDecimalUint16Text(const char* text)
@@ -1368,7 +1366,6 @@ CObjPropsDlg::CObjPropsDlg(ScriptObjectList* objects, CUIDialog* parent, unsigne
 {
 }
 
-// Compiler gap: not proven equal to the original (different: 77 of 136 trials agree. First difference: memory at this+0x8c or 0x1004008c: original leaves 0x00737750, rebuilt leaves 0x00738de4). The game runs the original machine code for this function.
 CObjPropsDlg::~CObjPropsDlg()
 {
     CommitNameEdits();
@@ -1601,7 +1598,7 @@ void CObjPropsDlg::RefreshGroupMembershipLists()
         {
             const char* name = FindRegisteredGroupName(group);
             AddPropertyListItem(groups->listControl, *name ? name
-                : g_gameLocalization->TranslateNoteText(stl::string("(Unnamed)"), EmptyPropertyTranslationContext()).c_str(),
+                : g_gameLocalization->TranslateNoteText(stl::string("(Unnamed)"), stl::string(kEmptyTextLiteral)).c_str(),
                 group);
         }
 
@@ -1627,7 +1624,7 @@ void CObjPropsDlg::RefreshGroupMembershipLists()
         if (total == 1)
         {
             AddPropertyListItem(memberships, *name ? name
-                : g_gameLocalization->TranslateNoteText(stl::string("(Unnamed)"), EmptyPropertyTranslationContext()).c_str(),
+                : g_gameLocalization->TranslateNoteText(stl::string("(Unnamed)"), stl::string(kEmptyTextLiteral)).c_str(),
                 group);
         }
         else

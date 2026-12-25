@@ -330,7 +330,6 @@ CObject* NoteEntryFactory::CreateAndRegisterNoteForDifferentSource(CBrowseable* 
         new NoteBrowseable(caption, FormatNoteSection(sectionName, isMapNote, noteId), isMapNote, noteId));
 }
 
-// Compiler gap: not proven equal to the original (different: 179 of 269 trials agree. First difference: memory at 0xc: original leaves 0x00030000, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 void NotePropertiesDialog::UpdateGoToNoteButton()
 {
     CUIButton* goToButton = static_cast<CUIButton*>(FindChildOfClass(GoToNoteButton, g_cUIButtonClassName));

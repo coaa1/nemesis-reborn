@@ -2058,7 +2058,6 @@ void* InvokeRleMemoryMapReader(int offset)
     return g_rleMemoryMapReader ? g_rleMemoryMapReader->GetAddress(offset) : nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 170 of 269 trials agree. First difference: call #1 to 0041f1a0: stack argument 3 is 0x7 in the original, 0x6 in the rebuilt). The game runs the original machine code for this function.
 int BuildRLEMemoryMap()
 {
     g_rleMemoryMapWriter = OpenFileReadCursor("rle.mmp");

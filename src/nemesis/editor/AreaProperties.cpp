@@ -510,6 +510,12 @@ void ObjectSelectionPropertiesDialog::HandlePropertyNotification(const char* not
         return;
 
     stl::deque<unsigned short>& objectIds = selectedObjects.objectIds;
-    if (stl::find(objectIds.begin(), objectIds.end(), object.id) != objectIds.end())
-        OnObjectChanged(object);
+    for (stl::deque<unsigned short>::iterator selected = objectIds.begin(); selected != objectIds.end(); ++selected)
+    {
+        if (*selected == object.id)
+        {
+            OnObjectChanged(object);
+            return;
+        }
+    }
 }

@@ -151,11 +151,6 @@ bool IsNumber(const stl::string& text)
     return true;
 }
 
-TranslationMap::iterator FindNormalized(TranslationMap& normalizedTranslations, const stl::string& text)
-{
-    return normalizedTranslations.find(TranslationTable::CanonicalizeTranslationKey(text));
-}
-
 enum
 {
     TranslationDateLogXmlBufferCapacity = 4096,
@@ -242,6 +237,7 @@ char* TranslationTable::TranslateInPlace(char* buffer, unsigned int bufferSize, 
     return buffer;
 }
 
+// Compiler gap: not proven equal to the original (different: 45 of 62 trials agree. First difference: call #5: original calls 0070aa80, rebuilt calls 00596ad0). The game runs the original machine code for this function.
 stl::string TranslationTable::TranslateNoteText(stl::string input, stl::string suffix)
 {
     translationStatus = 0;
@@ -264,7 +260,7 @@ stl::string TranslationTable::TranslateNoteText(stl::string input, stl::string s
     bool found = entry != translations.end();
     if (!found)
     {
-        entry = FindNormalized(normalizedTranslations, input);
+        entry = normalizedTranslations.find(CanonicalizeTranslationKey(input));
         found = entry != normalizedTranslations.end();
     }
     if (!found)
@@ -274,7 +270,7 @@ stl::string TranslationTable::TranslateNoteText(stl::string input, stl::string s
     }
     if (!found)
     {
-        entry = FindNormalized(normalizedTranslations, untranslated);
+        entry = normalizedTranslations.find(CanonicalizeTranslationKey(untranslated));
         found = entry != normalizedTranslations.end();
     }
 
@@ -468,7 +464,6 @@ TranslationDateLog::TranslationDateLog(const char* filename)
     context.ParseFile(this->filename, TranslationDateLogXmlBufferCapacity);
 }
 
-// Compiler gap: not proven equal to the original (different: 205 of 207 trials agree. First difference: original: return ; rebuilt: still running (a loop the original does not have, such as clearing a buffer it). The game runs the original machine code for this function.
 const char* TranslationDateLog::ParseTag(unsigned int unused, void* node)
 {
     const XmlElement& entry = *static_cast<const XmlElement*>(node);
@@ -569,7 +564,6 @@ TranslationDateLog::~TranslationDateLog()
     Save();
 }
 
-// Compiler gap: not proven equal to the original (different: 70 of 102 trials agree. First difference: call #1 to 0070ab57: stack argument 5 is 0x176e in the original, 0x76c in the rebuilt). The game runs the original machine code for this function.
 void TranslationDateLog::RecordTranslation(stl::string text)
 {
     unsigned short year;

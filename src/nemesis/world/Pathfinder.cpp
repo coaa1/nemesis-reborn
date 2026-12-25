@@ -828,7 +828,6 @@ void CVXTilePathfinder::SearchPath(int startX, int startY, unsigned int unusedPr
     AppendRoute(*path, endpoint);
 }
 
-// Compiler gap: not proven equal to the original (different: 198 of 200 trials agree. First difference: memory at 0x200144: original leaves 0x10020301, rebuilt leaves 0x10020300). The game runs the original machine code for this function.
 unsigned int CVXTilePathfinder::FindPath(int x, int y, unsigned int directPathOption3,
     unsigned int directPathOption4, CVXUnit* unit, CVXPath* resultPath)
 {

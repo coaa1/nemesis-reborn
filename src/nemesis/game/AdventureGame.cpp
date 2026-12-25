@@ -339,7 +339,6 @@ CVXGameAdv::CVXGameAdv()
     mapChangeMarker = 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 68 of 72 trials agree. First difference: call #5 to 0070aa80: stack argument 1 is 0x282ff in the original, 0x1001c000 in the rebuilt). The game runs the original machine code for this function.
 CVXGameAdv::~CVXGameAdv()
 {
     delete adventureSaveArchive;

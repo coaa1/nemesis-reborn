@@ -1120,10 +1120,11 @@ void ZBinConfiguration::Load()
 void ZBinConfiguration::ApplyToMapView(MapView* destination)
 {
     destination->zBinCount = startZ.size();
-    destination->zBinStartZ = startZ;
+    destination->zBinStartZ.resize(destination->zBinCount);
     destination->zBinSorting.resize(destination->zBinCount);
     destination->zBinLists.resize(destination->zBinCount);
 
+    stl::copy(startZ.begin(), startZ.end(), destination->zBinStartZ.begin());
     stl::copy(sorting.begin(), sorting.end(), destination->zBinSorting.begin());
     for (VisibleObjectList*& list : destination->zBinLists)
     {

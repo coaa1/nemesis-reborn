@@ -575,7 +575,6 @@ void DistributeFormationEntries(stl::list<FormationEntry*>* destinationGroups,
     FlattenFormationGroups(destinationGroups, groups);
 }
 
-// Compiler gap: not proven equal to the original (different: 18 of 33 trials agree. First difference: call #1 to 00552c70: stack argument 5 is 0xc in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 void ArrangeFormationGroups(stl::list<FormationEntry*>* groups, FormationDefinition* settings,
     int margin, int spacing, int jitter)
 {
@@ -884,7 +883,6 @@ void InitializeFormationList()
     atexit(DestroyFormationList);
 }
 
-// Compiler gap: not proven equal to the original (different: 51 of 52 trials agree. First difference: original: return ; rebuilt: still running (a loop the original does not have, such as clearing a buffer it l). The game runs the original machine code for this function.
 void DestroyFormationList()
 {
     if (g_formationListDestructionFlags & FormationListDestroyed)

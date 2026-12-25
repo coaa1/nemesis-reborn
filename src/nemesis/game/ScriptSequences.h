@@ -9,3 +9,6 @@ int Script_IsRunning(ScriptStack& stack);
 int Script_IsWaiting(ScriptStack& stack);
 int Script_IsFinished(ScriptStack& stack);
 int RegisterSequenceScriptFunctions(ScriptBindingRegistry* registry);
+
+extern const char kSequenceStatusPathPrefix[17];
+extern const char kSequenceFinishedStatus[9];

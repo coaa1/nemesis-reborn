@@ -572,7 +572,6 @@ int Script_EnvReadInt_3(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 88 of 101 trials agree. First difference: call #2: original calls 0070aa80, rebuilt calls 005f6f00). The game runs the original machine code for this function.
 int Script_EnvReadString_3(ScriptStack& stack)
 {
     ScriptString* key = stack.PopString();

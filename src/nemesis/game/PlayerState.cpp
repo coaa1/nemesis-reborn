@@ -336,7 +336,6 @@ void OneTimeCommandRegistry::MarkCommandUsed(int command)
     usedCommands[command] = true;
 }
 
-// Compiler gap: not proven equal to the original (different: 40 of 41 trials agree. First difference: memory at 0x10004510: original leaves 0x10001002, rebuilt leaves 0x00001002). The game runs the original machine code for this function.
 void OneTimeCommandRegistry::ResetCommand(int command)
 {
     auto& commands = usedCommands;

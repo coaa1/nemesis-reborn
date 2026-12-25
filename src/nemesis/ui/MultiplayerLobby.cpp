@@ -1651,7 +1651,7 @@ unsigned int CVXUIMultiplayerGame::FindPlayerSlot(int playerId)
     return 0;
 }
 
-void CVXUIMultiplayerGame::RefreshPlayerSlots()
+__declspec(noinline) void CVXUIMultiplayerGame::RefreshPlayerSlots()
 {
     for (unsigned int slot = 0; slot < kLobbySlotCount; ++slot)
         RefreshPlayerSlot(slot);
@@ -2039,7 +2039,6 @@ void CVXUIMultiplayerGame::EnsureUniqueLocalPlayerColor()
     UpdateStartButton();
 }
 
-// Compiler gap: not proven equal to the original (different: 249 of 257 trials agree. First difference: memory at 0x1002e104: original leaves 0x0000fa70, rebuilt leaves 0x00000070). The game runs the original machine code for this function.
 void CVXUIMultiplayerGame::StartGame()
 {
     bool missingMap = false;
@@ -2493,7 +2492,6 @@ int CVXUIMultiplayerLobby::Initialize()
     return initializationStatus;
 }
 
-// Compiler gap: not proven equal to the original (different: 33 of 50 trials agree. First difference: call #25 to 0070aa80: stack argument 1 is 0x100142 in the original, 0x13 in the rebuilt). The game runs the original machine code for this function.
 CVXUIMultiplayerLobby::~CVXUIMultiplayerLobby()
 {
     char hostKey[256];
@@ -2764,7 +2762,6 @@ void CVXUIMultiplayerLobby::HostGame()
     g_menuFrame->RequestMenuChange(multiplayerGameMenu);
 }
 
-// Compiler gap: not proven equal to the original (different: 238 of 266 trials agree. First difference: call #1 to 004a0320: stack argument 3 is 0x1000e32e in the original, 0x1000e32d in the rebuilt). The game runs the original machine code for this function.
 void CVXUIMultiplayerLobby::JoinGame(int gameIndex, const char* playerName, const char* password)
 {
     DiscoveredLobbyGame& game = discoveredGames[gameIndex];

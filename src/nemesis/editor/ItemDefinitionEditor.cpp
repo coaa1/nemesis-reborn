@@ -748,7 +748,7 @@ stl::string FormatItemTypeOriginSuffix(int origin)
     return stl::string(suffix);
 }
 
-char* FormatItemTypeNotificationName(char* destination, int customLibrary, unsigned int itemType)
+__declspec(noinline) char* FormatItemTypeNotificationName(char* destination, int customLibrary, unsigned int itemType)
 {
     sprintf(destination, "%citemtype%u", customLibrary ? 'c' : 's', itemType);
     return destination;

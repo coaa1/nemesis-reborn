@@ -48,6 +48,7 @@ Point32 FindSettlementCatapultSpot(CVXSettlement* settlement, int targetX, int t
 void ResetCatapultSpotCache(unsigned int count);
 
 extern const double kCatapultSpotAngularStepRadians;
+extern const char g_catapultClassName[9];
 extern CatapultSpotCache g_catapultSpotCache;
 extern void** g_catapultSpotCacheEnd;
 extern void** g_catapultSpotCacheCapacityEnd;

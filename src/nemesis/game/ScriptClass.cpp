@@ -834,7 +834,6 @@ const char* ScriptClassDefinition::InheritProperties()
     return NULL;
 }
 
-// Compiler gap: not proven equal to the original (different: 263 of 269 trials agree. First difference: memory at 0x10008604: original leaves 0x100000ff, rebuilt leaves 0x10002700). The game runs the original machine code for this function.
 const char* ScriptClassDefinition::ResolveScriptInheritance()
 {
     if (scriptInheritanceResolved)
@@ -876,7 +875,7 @@ const char* ScriptClassDefinition::ResolveScriptInheritance()
     memcpy(&lookupPayload, &signature, sizeof(lookupPayload));
     bool hasIdleMethod;
     {
-        ScriptLookupKey idleKey("idle", lookupPayload);
+        ScriptLookupKey idleKey(kIdleMethodName, lookupPayload);
         hasIdleMethod = eventScripts.find(idleKey) != eventScripts.end();
     }
     if (!hasIdleMethod)
@@ -957,10 +956,9 @@ void ScriptClassDefinition::RunOnDieScript(CHandleObject* subject)
     ExecuteNamedScript(g_scriptLibrary, entry->second.c_str(), reference);
 }
 
-// Compiler gap: not proven equal to the original (different: 154 of 170 trials agree. First difference: memory at 0x1001a104: original leaves 0x00ff6c6c, rebuilt leaves 0x10006c6c). The game runs the original machine code for this function.
 void ScriptClassDefinition::RunOnKillScript(CHandleObject* killer, CHandleObject* victim)
 {
-    ScriptLookupKey key(stl::string("onkill"), MakeOnKillLookupPayload());
+    ScriptLookupKey key(stl::string(kOnKillMethodName), MakeOnKillLookupPayload());
     auto entry = eventScripts.find(key);
     if (entry == eventScripts.end())
         return;

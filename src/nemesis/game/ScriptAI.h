@@ -98,6 +98,7 @@ int RegisterAIConstantsAndScriptBindings();
 
 extern const char kDirectorySlashSuffix[2];
 extern const char kTeutonTentClassName[6];
+extern const char kGaikaPriorityNotificationTitle[15];
 extern char g_aiScriptPathBuffer[];
 extern char* g_aiScriptPathSuffix;
 extern Logger* g_logger;

@@ -518,12 +518,10 @@ void PlayerGameStatistics::Serialize(CVXPersistStream* archive)
     archive->SerializeInt(&killHealths, "kill_healths");
     archive->SerializeInt(&dieHealths, "die_healths");
 
-    unsigned int count = goldSpentByClass.size();
-    archive->SerializeInt(&count, "size");
-
     if (!archive->loading)
     {
-
+        unsigned int count = goldSpentByClass.size();
+        archive->SerializeInt(&count, "size");
         for (const auto& entry : goldSpentByClass)
         {
             int gold = entry.second;
@@ -534,6 +532,8 @@ void PlayerGameStatistics::Serialize(CVXPersistStream* archive)
         return;
     }
 
+    unsigned int count;
+    archive->SerializeInt(&count, "size");
     for (; count != 0; --count)
     {
         stl::string className;

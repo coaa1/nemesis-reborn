@@ -39,6 +39,7 @@ StringValueRecord::StringValueRecord(const StringValueRecord& source)
 
 // Compiler gap: not proven equal to the original (different: 60 of 205 trials agree. First difference: memory at this+0xc or 0x1004000c: original leaves 0x00000000, rebuilt leaves 0x1000c700). The game runs the original machine code for this function.
 ClassPairValueTable::ClassPairValueTable()
+    : reserved(), pairAllocationState(0)
 {
 }
 

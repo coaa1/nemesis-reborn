@@ -10,7 +10,6 @@
 #include "resource/IniConfiguration.h"
 
 class CPtrPool;
-class GameHistoryEntry;
 class GameSettings;
 class IniConfiguration;
 class PlayerGameStatistics;
@@ -20,24 +19,6 @@ struct PlayerSetupEntry;
 class ScriptClassDefinition;
 
 #pragma pack(push, 2)
-// A saved game's summary, scalar statistics, and counts.
-class GameHistoryEntry
-{
-public:
-    GameHistoryEntry();
-    ~GameHistoryEntry()
-    {
-    }
-
-    stl::string summaryText;
-    unsigned char scalarStatistics[48];
-    stl::string summaryDetail;
-    unsigned int detailStatistics[2];
-    stl::string summaryLabel;
-    unsigned int labelStatistics[12];
-    stl::map<unsigned int, unsigned int> summaryCounts;
-};
-
 // Packed aggregate game-history statistics with strings, sixty-four-bit totals, and checksum.
 class PlayerProfileStatistics
 {
@@ -134,8 +115,8 @@ struct GameHistoryArchive
 {
     ~GameHistoryArchive();
 
-    GameHistoryEntry summary;
-    GameHistoryEntry entries[16];
+    PlayerGameStatistics summary;
+    PlayerGameStatistics entries[16];
 };
 #pragma pack(pop)
 

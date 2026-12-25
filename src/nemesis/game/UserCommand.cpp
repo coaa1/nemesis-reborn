@@ -490,6 +490,7 @@ bool CheckCommandTransportEligibility(
     return true;
 }
 
+// Compiler gap: not proven equal to the original (different: 220 of 221 trials agree. First difference: call #16 to 005f92d0: stack argument 2 is 0x10289000 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 void ExecuteObjectListCommand(
     ScriptObjectList* selection, CommandDefinition* command, Point32* position,
     unsigned short* targetId, unsigned int* queueFlags, unsigned char* scriptFlag, unsigned int depth)

@@ -827,7 +827,6 @@ void ConversationEditor::Refresh()
     ClearQueuedDialogAndComboEvents();
 }
 
-// Compiler gap: not proven equal to the original (different: 144 of 269 trials agree. First difference: call #11 to 0070aa80: stack argument 1 is 0x1001870d in the original, a stack address in the rebuilt). The game runs the original machine code for this function.
 int ConversationEditor::ApplyChanges()
 {
     ReadControls();
@@ -1014,7 +1013,7 @@ int ConversationEditor::CompileConditionScript(ConversationPhrase* phrase, int r
     return 1;
 }
 
-char* SkipDiagnosticPrefix(char* text)
+__declspec(noinline) char* SkipDiagnosticPrefix(char* text)
 {
     char* separator = text;
     while (*separator && *separator != ':')
@@ -1022,7 +1021,6 @@ char* SkipDiagnosticPrefix(char* text)
     return *separator ? separator + 2 : text;
 }
 
-// Compiler gap: not proven equal to the original (different: 93 of 245 trials agree. First difference: call #5: original calls 0070aa80, rebuilt calls 0041bd40). The game runs the original machine code for this function.
 int ConversationEditor::CompileActionScript(ConversationPhrase* phrase, int reportSuccess)
 {
     if (phrase->actionScript.empty())
@@ -1480,7 +1478,6 @@ void ConversationEditor::RefreshPhraseControls()
     ClearQueuedDialogAndComboEvents();
 }
 
-// Compiler gap: not proven equal to the original (different: 127 of 128 trials agree. First difference: call #10 to 00447770: stack argument 1 is 0x42808000 in the original, 0x1000c700 in the rebuilt). The game runs the original machine code for this function.
 void ConversationEditor::RefreshConversationControls()
 {
     stl::string joinedActorNames;
@@ -1669,7 +1666,6 @@ void* EnumerateConversationFiles(
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 229 of 258 trials agree. First difference: call #5 to 004a0320: stack argument 3 is 0x19 in the original, 0x18 in the rebuilt). The game runs the original machine code for this function.
 void PopulateConversationBrowser(int mode, CBrowser* owner, CUITreeBrowseable* parent)
 {
     auto* folder = new ConfiguredPropertiesEntry("Conversations", "Conversations", DeleteAllConversations);

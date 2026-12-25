@@ -11,13 +11,15 @@ const int kDefaultNation = 4;
 PlayerSetupRecord::PlayerSetupRecord(const PlayerSetupRecord& source)
     : text(source.text)
 {
-    stl::copy(source.scalarValues, source.scalarValues + 6, scalarValues);
+    for (int index = 0; index < 6; ++index)
+        scalarValues[index] = source.scalarValues[index];
 }
 
 PlayerSetupRecord* PlayerSetupRecord::Assign(const PlayerSetupRecord* source)
 {
     text = source->text;
-    stl::copy(source->scalarValues, source->scalarValues + 6, scalarValues);
+    for (int index = 0; index < 6; ++index)
+        scalarValues[index] = source->scalarValues[index];
     return this;
 }
 

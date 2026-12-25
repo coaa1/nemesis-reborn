@@ -3028,7 +3028,6 @@ void RandomMapGenerator::GenerateTerrainPatches(NoiseGenerator* samples, float t
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 46 of 49 trials agree. First difference: memory at 0xbc: original leaves 0x000000f5, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 const char* RandomMapGenerator::LoadHeightMask(stl::string filename, NoiseGenerator* mask)
 {
     TemplateGenerationOptions options;

@@ -17,6 +17,7 @@
 #include "game/Item.h"
 #include "game/ItemHolder.h"
 #include "game/MultiplayerSynchronizer.h"
+#include "game/ScriptEnvironment.h"
 #include "game/ScriptMap.h"
 #include "game/ScriptObjects.h"
 #include "game/Unit.h"
@@ -85,7 +86,7 @@ void AppendHolderItem(CUISList* list, CVXScriptObj* holder, CVXItem* item)
     else
     {
         CopyString(holderName, holder->GetDisplayName().c_str());
-        g_gameLocalization->TranslateInPlace(holderName, sizeof(holderName), "");
+        g_gameLocalization->TranslateInPlace(holderName, sizeof(holderName), kEmptyTextLiteral);
     }
 
     const stl::string& itemId = item->definition->id;

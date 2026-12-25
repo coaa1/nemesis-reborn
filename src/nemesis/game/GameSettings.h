@@ -313,6 +313,7 @@ extern const int kAlternateExtendedConfigurationEmbeddedBaseOffsets[2];
 extern const int kMultiplayerSettingsSharedBaseOffsets[2];
 extern const int kCompactSettingsSecondaryVirtualBaseOffsets[2];
 extern const int kExtendedSettingsSecondaryVirtualBaseOffsets[2];
+extern const char kGameTag[5];
 extern const char g_playerDataXmlTag[11];
 extern const char g_controlTextDisabled[9];
 extern const char g_controlTextRescue[7];

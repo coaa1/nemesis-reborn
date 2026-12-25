@@ -442,7 +442,6 @@ void RequestGameSwitch()
     g_gameSwitchRequested = 1;
 }
 
-// Compiler gap: not proven equal to the original (different: 0 of 263 trials agree. First difference: call #2 to 006ec890: stack argument 2 is 0x100 in the original, 0x5 in the rebuilt). The game runs the original machine code for this function.
 const char* InitializeGameFromSettings()
 {
     SelectCursor("default");

@@ -502,7 +502,6 @@ bool InfoBarPanel::HandleMouseEvent(int event, Point16* mouse)
     return false;
 }
 
-// Compiler gap: not proven equal to the original (different: 265 of 269 trials agree. First difference: call #2 to 004a0320: stack argument 3 is 0x1001e537 in the original, 0x1001e536 in the rebuilt). The game runs the original machine code for this function.
 void InfoBarPanel::UpdateTooltip(const Point16* point)
 {
     if (!visible || !ContainsInfoBarPoint(localBounds, *point))

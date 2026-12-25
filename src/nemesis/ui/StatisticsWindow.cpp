@@ -292,7 +292,6 @@ void StatisticsWindow::UpdateStatisticCell(int row, int column, int value, int t
     percentageLabel->UpdateOptionalTextSettings(color, nullptr, nullptr);
 }
 
-// Compiler gap: not proven equal to the original (different: 178 of 198 trials agree. First difference: call #7 to 004a0320: stack argument 3 is 0x1000e40b in the original, 0x1000e40a in the rebuilt). The game runs the original machine code for this function.
 void StatisticsWindow::ShowGoldProduction()
 {
     ShowHeadings(*this, "Gold production", "From taxes", "Other", "Captured");
@@ -319,7 +318,6 @@ void StatisticsWindow::ShowGoldProduction()
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 182 of 235 trials agree. First difference: call #7 to 004a0320: stack argument 3 is 0xb in the original, 0xa in the rebuilt). The game runs the original machine code for this function.
 void StatisticsWindow::ShowScores()
 {
     const StatisticsHeading headings[] = {
@@ -355,7 +353,6 @@ void StatisticsWindow::ShowScores()
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 213 of 261 trials agree. First difference: call #7 to 004a0320: stack argument 3 is 0x10000607 in the original, 0x10000606 in the rebuilt). The game runs the original machine code for this function.
 void StatisticsWindow::ShowUnitStatistics()
 {
     ShowHeadings(*this, "Units", "Killed", "Lost", "Maximum");
@@ -382,7 +379,6 @@ void StatisticsWindow::ShowUnitStatistics()
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 231 of 264 trials agree. First difference: call #1 to 004a0320: stack argument 3 is 0x1000420a in the original, 0x10004209 in the rebuilt). The game runs the original machine code for this function.
 void StatisticsWindow::ShowResourceStatistics()
 {
     const char* labels[] = {"Resources", "Gold spent", "Food spent"};

@@ -3,6 +3,7 @@
 #include "stl/string.h"
 #include "game/GameSettings.h"
 #include "game/ScriptClass.h"
+#include "game/ScriptEnvironment.h"
 #include "resource/IniConfiguration.h"
 #include "resource/PersistStream.h"
 #include "world/MapObject.h"
@@ -31,6 +32,38 @@ public:
     unsigned int GetOverallScore();
     unsigned int GetPowerScoreBonus();
     int GetPowerScore();
+    __forceinline PlayerGameStatistics()
+    {
+        id = kEmptyTextLiteral;
+        year = month = day = hour = minute = 0;
+        duration = 0;
+        mapSize = 0;
+        multiplayer = 0;
+        result = 0;
+        goldUsed = 0;
+        foodUsed = 0;
+        unitsProduced = 0;
+        unitsKilled = 0;
+        unitsLost = 0;
+        maximumUnits = 0;
+        highestLevel = 0;
+        highestLevelUnit = kEmptyTextLiteral;
+        healthSacrificed = 0;
+        priests = 0;
+        favoriteUnit = kEmptyTextLiteral;
+        enemyCount = 0;
+        allyCount = 0;
+        race = 0;
+        damageTaken = 0;
+        damageInflicted = 0;
+        playerId = 0;
+        goldCaptured = 0;
+        townHallGold = 0;
+        outpostGold = 0;
+        powerScore = 0;
+        killHealths = 0;
+        dieHealths = 0;
+    }
 
     stl::string id;
     unsigned short year;

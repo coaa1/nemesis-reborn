@@ -206,7 +206,6 @@ CVXSequenceManager::CVXSequenceManager(ThreadManager* manager)
     currentId = 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 60 of 64 trials agree. First difference: call #4 to 0070aa80: stack argument 1 is 0x90000 in the original, 0xa00 in the rebuilt). The game runs the original machine code for this function.
 CVXSequenceManager::~CVXSequenceManager()
 {
     for (const auto& entry : sequences)

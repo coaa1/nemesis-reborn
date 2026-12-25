@@ -129,8 +129,8 @@ unsigned int SelectAvailablePhrase(stl::vector<unsigned int>& candidates, bool r
 stl::string MakePhraseCursorKey(const stl::string& conversationName, int phraseIndex)
 {
     char number[256];
-    sprintf(number, "%d", phraseIndex);
-    return stl::string("/") + conversationName + "/Phrase " + number;
+    _itoa(phraseIndex, number, 10);
+    return "/" + conversationName + "/Phrase " + number;
 }
 
 enum
@@ -516,8 +516,8 @@ ConversationWindow::~ConversationWindow()
     }
 }
 
-// Compiler gap: not proven equal to the original (VC6 passes no most-derived flag to the variadic ScriptInterpreter constructor 005f92d0, VC14 always does: different: 22 of 24 trials agree. First difference: call #2 to 005f92d0: stack argument 2 is 0x1001c400 in the original, 0x1 in the re). The game runs the original machine code for this function.
-void ConversationWindow::AppendPhraseCandidate(stl::vector<unsigned int>* output, unsigned int phraseIndex,
+// Compiler gap: not proven equal to the original (different: 22 of 24 trials agree. First difference: call #2 to 005f92d0: stack argument 2 is 0x1001c400 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
+__declspec(noinline) void ConversationWindow::AppendPhraseCandidate(stl::vector<unsigned int>* output, unsigned int phraseIndex,
     int previousPhraseIndex)
 {
     if (IsPhraseConditionMet(*this, phraseIndex, previousPhraseIndex))
@@ -693,7 +693,7 @@ int ConversationWindow::AddPhraseText(Point16* position, unsigned int color, con
         g_soundManager->PlaySound(speechSound.c_str(), kSpeechPriority, kSpeechChannel, -1, -1, 0, kSpeechVolume));
 }
 
-// Compiler gap: not proven equal to the original (VC6 passes no most-derived flag to the variadic ScriptInterpreter constructor 005f92d0, VC14 always does: different: 15 of 18 trials agree. First difference: call #1 to 005f92d0: stack argument 2 is 0x1002a600 in the original, 0x1 in the re). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 15 of 19 trials agree. First difference: call #1 to 005f92d0: stack argument 2 is 0x1002a600 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 void ConversationWindow::ExecutePhraseScripts(int previousPhrase, int phraseIndex)
 {
     const unsigned short previousSpeaker = GetSpeakerHandle(*this, previousPhrase);
@@ -741,7 +741,6 @@ void ConversationWindow::ExecutePhraseScripts(int previousPhrase, int phraseInde
     g_environment->SetString((kDirectorySlashSuffix + GetConversationName() + "/Return Value").c_str(), returnValue);
 }
 
-// Compiler gap: not proven equal to the original (different: 186 of 188 trials agree. First difference: call #3: original calls 0070aa80, rebuilt calls 0070aa8b). The game runs the original machine code for this function.
 void ConversationWindow::RebuildConversationControls()
 {
     Point16 cursor(static_cast<short>(activeInner.left + PhraseLeftPadding),

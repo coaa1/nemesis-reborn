@@ -1847,11 +1847,10 @@ void CVXScriptObj::UpdateVisibleObject()
 
     int displayValue;
     CObject* renderObject = visibleObject;
-    auto* visible = static_cast<CVXVisibleObj*>(renderObject->CastTo(g_cvxVisibleObjClassName));
+    auto* visible = renderObject ? static_cast<CVXVisibleObj*>(renderObject->CastTo(g_cvxVisibleObjClassName)) : nullptr;
     if (visible)
     {
-        displayValue = GetSelectionCircleColor();
-        visible->SetSelectionCircleColor(displayValue);
+        visible->SetSelectionCircleColor(GetSelectionCircleColor());
     }
 
     if (definition->usesPlayerVisibility)

@@ -86,7 +86,6 @@ int Script_Translate(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 30 of 31 trials agree. First difference: call #2 to 004a0760: stack argument 1 is 0x1002c300 in the original, 0x1000a200 in the rebuilt). The game runs the original machine code for this function.
 int Script_Translatef(ScriptStack& stack)
 {
     ScriptString* argument = stack.PopString();

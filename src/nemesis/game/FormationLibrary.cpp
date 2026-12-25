@@ -239,7 +239,7 @@ const char* FormationDefinition::ParseTag(unsigned int unused, void* node)
     }
     if (position == classRules.end())
     {
-        classRules.insert(classRules.begin(), rule);
+        classRules.push_back(rule);
     }
     return nullptr;
 }
@@ -283,7 +283,6 @@ const char* FormationLibrary::Load(const char* filename)
     return kFormationParseFailureMessage;
 }
 
-// Compiler gap: not proven equal to the original (different: 264 of 269 trials agree. First difference: original: return ; rebuilt: fault access to 0x7301 (after 7 calls)). The game runs the original machine code for this function.
 const char* FormationLibrary::ParseTag(unsigned int context, void* elementData)
 {
     XmlElement* element = static_cast<XmlElement*>(elementData);

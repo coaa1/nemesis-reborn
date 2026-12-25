@@ -865,7 +865,6 @@ void CVXPathRetry::SetPath(CVXPath* replacement)
     destinationLock->Initialize();
 }
 
-// Compiler gap: not proven equal to the original (different: 266 of 269 trials agree. First difference: call #44 to 004e2e40: ecx is 0x186f000 in the original, 0x450000 in the rebuilt). The game runs the original machine code for this function.
 void __stdcall CollectPathIntersections(CVXPath* path, stl::vector<PathGateEntry>* intersections)
 {
     intersections->clear();

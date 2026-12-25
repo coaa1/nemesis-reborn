@@ -97,6 +97,5 @@ int FilterUnitBelowILevel(CVXMapObj* object, CVXMapObj* unused, unsigned int con
 unsigned short* FindDruidUnitBelowILevel(unsigned short* result, int limit, CVXDruid* druid, unsigned int range);
 
 extern const char g_mageBaseClassName[9];
-extern const char g_mageBaseClassName[9];
 extern const char* g_cvxDruidClassName;
 extern unsigned short* g_holderIdsFinishCurrent;

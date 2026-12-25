@@ -100,15 +100,16 @@ int Script_IsWaiting(ScriptStack& stack)
     return PushWhetherSequenceHasStatus(stack, "Waiting");
 }
 
+// Compiler gap: not proven equal to the original (different: 195 of 197 trials agree. First difference: call #0 to 006079a0: stack argument 2 is 0x4c in the original, 0x10014000 in the rebuilt). The game runs the original machine code for this function.
 int Script_IsFinished(ScriptStack& stack)
 {
     ScriptString* sequence = stack.PopString();
     {
-        const stl::string prefixPath = "/SequenceStatus/" + g_game->name;
+        const stl::string prefixPath = kSequenceStatusPathPrefix + g_game->name;
         const stl::string separatorPath = prefixPath + kDirectorySlashSuffix;
         const stl::string path = separatorPath + sequence->text;
         const stl::string status = g_environment->GetString(path.c_str());
-        stack.Push<bool>(status == "Finished");
+        stack.Push<bool>(status == kSequenceFinishedStatus);
     }
     ReleaseScriptString(sequence);
     return 0;

@@ -219,7 +219,7 @@ const char* Logger::OpenFile(const char* filename)
     return g_fileOpenError;
 }
 
-void Logger::Write(const char* message)
+__declspec(noinline) void Logger::Write(const char* message)
 {
     EmitLogMessage(this, message);
 }

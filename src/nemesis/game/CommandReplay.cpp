@@ -166,7 +166,6 @@ CommandReplayState::CommandReplayState()
 {
 }
 
-// Compiler gap: not proven equal to the original (different: 73 of 84 trials agree. First difference: call #1: original calls 0070aa80, rebuilt calls 0070ce14). The game runs the original machine code for this function.
 CommandReplayState::~CommandReplayState()
 {
     if (gameSettings)
@@ -176,7 +175,6 @@ CommandReplayState::~CommandReplayState()
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 54 of 204 trials agree. First difference: call #1: original calls 00000017, rebuilt calls 0070ce14). The game runs the original machine code for this function.
 void CommandReplayState::Serialize(CVXPersistStream* archive)
 {
     unsigned int recordCount = tickRecords.size();
@@ -248,5 +246,4 @@ const char* LoadCommandReplay(const char* filename)
     return StartReplay(archive.stream);
 }
 
-// Compiler gap: not proven equal to the original (different: 0 of 14 trials agree. First difference: original: return ; rebuilt: still running (a loop the original does not have, such as clearing a buffer it le). The game runs the original machine code for this function.
 ReplayTickRecord::~ReplayTickRecord() = default;

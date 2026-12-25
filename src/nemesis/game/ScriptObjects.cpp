@@ -2480,22 +2480,11 @@ int Script_Obj_IsHeirOf(ScriptStack& stack)
 int Script_Obj_AddToStoreBin(ScriptStack& stack)
 {
     CVXScriptObj* object = stack.PopObject<CVXScriptObj>();
-    stl::deque<unsigned short>& handles = g_scriptObjectStoreBin_8c6b30;
-    for (auto position = handles.begin(); position != handles.end();)
-    {
-        CVXScriptObj* stored = static_cast<CVXScriptObj*>(ResolveHandle(*position));
-        if (stored && !stored->IsDead())
-            ++position;
-        else
-            position = handles.erase(position);
-    }
-
-    unsigned short handle = object->Handle;
+    RemoveInvalidStoreBinObjects();
+    stl::deque<unsigned short>& handles = g_scriptObjectStoreBin.objectIds;
+    const unsigned short handle = object->Handle;
     if (stl::find(handles.begin(), handles.end(), handle) == handles.end())
-    {
-        unsigned short newHandle = object->Handle;
-        handles.push_back(newHandle);
-    }
+        handles.push_back(object->Handle);
     return 0;
 }
 

@@ -900,7 +900,6 @@ int Vorbis_PcmSeekPage(OggVorbisFile* file, __int64 samplePosition)
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 259 of 260 trials agree. First difference: call #8 to 006f4f20: ecx is 0xffffffff in the original, 0x5a73dd5f in the rebuilt). The game runs the original machine code for this function.
 int Vorbis_PcmSeek(OggVorbisFile& file, __int64 samplePosition)
 {
     int seekStatus = SeekToPacketBeforeSample(file, samplePosition);

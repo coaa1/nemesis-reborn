@@ -951,7 +951,6 @@ int Script_Building_TeutonDisaster(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 259 of 262 trials agree. First difference: memory at 0x1000c304: original leaves 0x65ff614d, rebuilt leaves 0x6567614d). The game runs the original machine code for this function.
 int Script_Building_CountMages(ScriptStack& stack)
 {
     CVXBuilding* building = stack.PopObject<CVXBuilding>();
@@ -973,7 +972,7 @@ int Script_Building_CountMages(ScriptStack& stack)
 
     unsigned int playerMask = g_game->currentPlayer->controlMask;
     CVXSCRegistry* registry = g_objectClassRegistry;
-    const auto mageClass = registry->classes.find(stl::string("BaseMage"));
+    const auto mageClass = registry->classes.find(stl::string(g_mageBaseClassName));
     MageCountVisitor counter;
     counter.playerMask = playerMask;
     counter.mageClass = mageClass == registry->classes.end() ? nullptr : mageClass->second;

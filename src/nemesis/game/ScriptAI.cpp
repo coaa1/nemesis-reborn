@@ -678,7 +678,6 @@ int Script_Squad_Dump(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 80 of 229 trials agree. First difference: call #1 to 006b4c00: stack argument 1 is 0x1000c400 in the original, 0x1001c400 in the rebuilt). The game runs the original machine code for this function.
 int Script_SquadList_Dump(ScriptStack& stack)
 {
     ScriptSquadList* list = GetSquadList(stack.Pop<int>());
@@ -803,7 +802,6 @@ int Script_DbgArmy(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 162 of 168 trials agree. First difference: memory at 0xc: original leaves 0x776569a9, rebuilt leaves 0x79746972). The game runs the original machine code for this function.
 int Script_dp(ScriptStack& stack)
 {
     const int count = stack.Pop<int>();
@@ -842,7 +840,7 @@ int Script_dp(ScriptStack& stack)
         const unsigned int side = g_game->currentPlayer->playerIndex;
         const int x = region->seedPosition.x;
         const int y = region->seedPosition.y;
-        ShowNotification("building attacked", "GAIKA Priority", x, y, side);
+        ShowNotification("building attacked", kGaikaPriorityNotificationTitle, x, y, side);
     }
     return 0;
 }

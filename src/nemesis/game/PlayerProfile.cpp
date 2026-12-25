@@ -244,16 +244,6 @@ int FindProfileIndex(const ProfileManager& manager, const char* name)
 }
 }
 
-GameHistoryEntry::GameHistoryEntry()
-{
-    summaryText = kEmptyTextLiteral;
-    stl::fill(scalarStatistics, scalarStatistics + 48, 0);
-    summaryDetail = kEmptyTextLiteral;
-    stl::fill(detailStatistics, detailStatistics + 2, 0u);
-    summaryLabel = kEmptyTextLiteral;
-    stl::fill(labelStatistics, labelStatistics + 12, 0u);
-}
-
 const char* PlayerProfileStatistics::ReadGameHistory(IniConfiguration* games)
 {
     ClearProfileAggregates(*this);

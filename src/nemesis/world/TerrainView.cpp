@@ -1003,6 +1003,7 @@ int TerrainView::IsTerrainAnimated(unsigned int x, unsigned int y)
     return g_game->terrainLayers[terrainIndex].frameCount > 1u;
 }
 
+// Compiler gap: not proven equal to the original (different: 268 of 270 trials agree. First difference: original: return ; rebuilt: fault access to 0xc2aa4000 (after 9 calls)). The unmodded game runs the original machine code for this function; Nemesis.exe replaces it with the version in src/mod/water.cpp.
 ThreadRecord* TerrainView::UpdateTerrainAnimation(ThreadRecord* thread)
 {
     if (!g_terrainAnimationUpdateSuppression)

@@ -118,7 +118,6 @@ void LightenPalette555(unsigned short* palette, unsigned int amount)
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 2 of 26 trials agree. First difference: memory at this+0x8 or 0x10040008: original leaves 0x00101010, rebuilt leaves 0x00100400). The game runs the original machine code for this function.
 PaletteShaderCache::PaletteShaderCache()
     : lookupTable(kInitialBucketCount, PaletteShaderEntryHash(), PaletteShaderEntryEqual(),
                   stl::allocator<PaletteShaderEntry*>()),

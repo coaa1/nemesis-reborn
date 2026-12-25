@@ -741,7 +741,7 @@ const char* ItemDefinitionLibrary::SaveXml(const char* filename)
         return openError;
     }
 
-    const ItemXmlElement items("items");
+    const ItemXmlElement items(kItemsTag);
     ItemXmlWriter writer(file.stream);
     writer.Indent(kItemsDepth);
     writer.WriteTag("<%s>\r\n", items);

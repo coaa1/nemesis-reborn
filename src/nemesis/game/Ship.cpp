@@ -274,7 +274,7 @@ CVXShip::CVXShip(void* context)
     attackCycleIndex = 0;
     attackCycleStart = 0;
     attacksPerCycle = 0;
-    int setting = Handle;
+    int setting;
     g_gameplayConfiguration->ReadInteger("GamePlay", "ShipRepairInterval", &setting);
     g_shipRepairInterval = setting;
     g_gameplayConfiguration->ReadInteger("GamePlay", "ShipEmptyAttackTime", &setting);

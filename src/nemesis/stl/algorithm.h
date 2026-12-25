@@ -19,6 +19,15 @@ template<class T, class U> inline U* copy(const T* first, const T* last, U* out)
     for (ptrdiff_t count = last - first; count > 0; --count) *out++ = *first++;
     return out;
 }
+// Words of one plain type move as bytes, the way the library moves them: the whole span between the two pointers.
+template<class T> inline T* copy(const T* first, const T* last, T* out) {
+    if (__is_class(T) || __is_union(T) || sizeof(T) != sizeof(unsigned)) {
+        for (ptrdiff_t count = last - first; count > 0; --count) *out++ = *first++;
+        return out;
+    }
+    size_t bytes = byte_distance(first, last);
+    return static_cast<T*>(static_cast<void*>(static_cast<char*>(byte_move(out, first, bytes)) + bytes));
+}
 template<class T, class U> inline U* copy(T* first, T* last, U* out) {
     return stl::copy(static_cast<const T*>(first), static_cast<const T*>(last), out);
 }
@@ -55,9 +64,38 @@ template<class I, class Size, class T> inline I fill_n(I out, Size count, const 
     for (; count > 0; --count, ++out) *out = value;
     return out;
 }
-template<class I, class T> inline I find(I first, I last, const T& value) {
+namespace detail {
+template<class I, class T> inline I find(I first, I last, const T& value, input_iterator_tag) {
     while (first != last && !(*first == value)) ++first;
     return first;
+}
+template<class I, class T> inline I find(I first, I last, const T& value, random_access_iterator_tag) {
+    for (typename iterator_traits<I>::difference_type rounds = (last - first) >> 2; rounds > 0; --rounds) {
+        if (*first == value) return first;
+        ++first;
+        if (*first == value) return first;
+        ++first;
+        if (*first == value) return first;
+        ++first;
+        if (*first == value) return first;
+        ++first;
+    }
+    switch (last - first) {
+    case 3:
+        if (*first == value) return first;
+        ++first;
+    case 2:
+        if (*first == value) return first;
+        ++first;
+    case 1:
+        if (*first == value) return first;
+    default:
+        return last;
+    }
+}
+}
+template<class I, class T> inline I find(I first, I last, const T& value) {
+    return detail::find(first, last, value, typename iterator_traits<I>::iterator_category());
 }
 template<class T, class U> inline T* find(T* first, T* last, const U& value) {
     for (ptrdiff_t count = last - first; count > 0; --count, ++first) if (*first == value) return first;

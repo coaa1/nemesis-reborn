@@ -303,8 +303,8 @@ const char* MapNoteCollection::SaveXml(const char* filename, int useSequence)
     {
         return writer.error;
     }
-    stl::string rootTag("notes", "notes" + strlen("notes"));
-    if (!writer.WriteTabs(MapNoteRootIndent) || !writer.WriteTag("<%s>\r\n", "notes"))
+    stl::string rootTag(kNotesTag, kNotesTag + strlen(kNotesTag));
+    if (!writer.WriteTabs(MapNoteRootIndent) || !writer.WriteTag("<%s>\r\n", kNotesTag))
     {
         return writer.error;
     }
@@ -334,7 +334,7 @@ const char* MapNoteCollection::SaveXml(const char* filename, int useSequence)
     {
         return writer.error;
     }
-    writer.WriteTag("</%s>\r\n", "notes");
+    writer.WriteTag("</%s>\r\n", kNotesTag);
     return writer.error;
 }
 

@@ -284,9 +284,11 @@ void CheckClassRace(stl::string className, const ScriptClassDefinition* objectCl
 int IsPeacefulOrAnimal(CVXMapObj* object);
 
 extern const char g_animalClassName[7];
+extern const char kIdleMethodName[5];
 extern const char* g_cyclicClassInheritanceError;
 extern const char* g_undefinedParentClassError;
 extern const char* const kMissingIdleMethodReturnTable[];
+extern const char kOnKillMethodName[7];
 extern const char g_peacefulClassName[9];
 extern unsigned int g_boolObjectPairSignatureStorageWord;
 extern unsigned int g_voidObjectSignatureStorageWord;

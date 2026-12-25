@@ -220,21 +220,6 @@ void* CVXNamedObjQuery::CastTo(const char* className)
     return CVXThreadable::CastTo(className);
 }
 
-stl::string CVXNamedObjQuery::GetName()
-{
-    const auto& names = g_namedObjectQueryRegistry->registryMode == 0
-        ? g_namedObjectQueryRegistry->secondaryQueries
-        : g_namedObjectQueryRegistry->queries;
-    for (const auto& entry : names)
-    {
-        if (entry.second == this)
-        {
-            return entry.first;
-        }
-    }
-    return g_fallbackNameStringBegin.text;
-}
-
 void CVXNamedObjQuery::AddObject(CVXMapObj* object)
 {
     Refresh();

@@ -16,6 +16,9 @@
 #include "ui/SelectionController.h"
 #include "ui/Window.h"
 
+#include <amstream.h>
+#include <control.h>
+
 namespace
 {
 constexpr unsigned int kSequenceWindowFlag = 0x40;
@@ -70,6 +73,143 @@ constexpr unsigned int NativeWindowHandleProperty = 0x20004;
 constexpr unsigned int MovieCloseNotification = 0x08040001;
 constexpr unsigned int MoviePollNotification = 0x08040002;
 constexpr unsigned int MoviePollInterval = 100;
+constexpr long kUnknownVideoExtent = 1;
+constexpr long kAutomationFalse = 0;                    // OAFALSE of the DirectShow automation interfaces
+
+// Width and height of a window's bounds, as the sixteen-bit coordinates give them.
+int BoundsWidth(const short* bounds)
+{
+    return static_cast<short>(bounds[2] - bounds[0] + 1);
+}
+
+int BoundsHeight(const short* bounds)
+{
+    return static_cast<short>(bounds[3] - bounds[1] + 1);
+}
+
+// Sets the movie's video window up as a borderless child of owner covering width by height, the picture centred
+// at its own aspect ratio.
+__forceinline HRESULT PlaceVideoWindow(IVideoWindow* videoWindow, HWND owner, int width, int height)
+{
+    HRESULT result = videoWindow->put_AutoShow(kAutomationFalse);
+    if (SUCCEEDED(result))
+        result = videoWindow->put_Visible(kAutomationFalse);
+    if (SUCCEEDED(result))
+        result = videoWindow->put_Owner(reinterpret_cast<OAHWND>(owner));
+    if (SUCCEEDED(result))
+        result = videoWindow->put_MessageDrain(reinterpret_cast<OAHWND>(owner));
+    long style = 0;
+    if (SUCCEEDED(result))
+    {
+        result = videoWindow->get_WindowStyle(&style);
+        if (SUCCEEDED(result))
+        {
+            style &= ~WS_OVERLAPPEDWINDOW;
+            result = videoWindow->put_WindowStyle(style);
+        }
+    }
+    result = videoWindow->SetWindowPosition(0, 0, width, height);
+    if (FAILED(result))
+        return result;
+
+    IBasicVideo* basicVideo = nullptr;
+    result = videoWindow->QueryInterface(g_iidBasicVideo, reinterpret_cast<void**>(&basicVideo));
+    if (!basicVideo)
+        return result;
+
+    long videoWidth = kUnknownVideoExtent;
+    long videoHeight = kUnknownVideoExtent;
+    if (SUCCEEDED(result))
+    {
+        result = basicVideo->GetVideoSize(&videoWidth, &videoHeight);
+        if (SUCCEEDED(result))
+        {
+            long left = 0;
+            long top = 0;
+            long pictureWidth = width;
+            long pictureHeight = height;
+            if (videoHeight * width > videoWidth * height)
+            {
+                pictureWidth = videoWidth * height / videoHeight;
+                left = (width - pictureWidth) / 2;
+            }
+            else
+            {
+                pictureHeight = videoHeight * width / videoWidth;
+                top = (height - pictureHeight) / 2;
+            }
+            result = basicVideo->SetDestinationPosition(left, top, pictureWidth, pictureHeight);
+        }
+    }
+    basicVideo->Release();
+    return result;
+}
+
+// Opens a movie file through a DirectShow multimedia stream and takes the media control and video window of its
+// filter graph; with an owner window COM is started first. The video is placed in the owner window. The player is
+// ready only when the graph gave both interfaces and the video window took its place.
+__forceinline DirectShowMoviePlayer* OpenMoviePlayer(const char* filename, HWND owner, const short* bounds)
+{
+    DirectShowMoviePlayer* player = new DirectShowMoviePlayer;
+    if (!player)
+        return nullptr;
+
+    const int width = BoundsWidth(bounds);
+    const int height = BoundsHeight(bounds);
+    HRESULT result = S_FALSE;
+    if (owner)
+    {
+        result = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+        if (result == S_FALSE)                           // COM was already started on this thread
+            result = S_OK;
+    }
+
+    IAMMultiMediaStream* stream = nullptr;
+    IGraphBuilder* graph = nullptr;
+    if (SUCCEEDED(result))
+    {
+        result = CoCreateInstance(g_clsidAMMultiMediaStream, nullptr, CLSCTX_INPROC_SERVER, g_iidAMMultiMediaStream,
+                                  reinterpret_cast<void**>(&stream));
+        if (SUCCEEDED(result) && stream)
+        {
+            result = stream->Initialize(STREAMTYPE_READ, AMMSF_NOGRAPHTHREAD, nullptr);
+            if (SUCCEEDED(result))
+            {
+                wchar_t widePath[MAX_PATH];
+                MultiByteToWideChar(CP_ACP, 0, filename, -1, widePath, MAX_PATH);
+                result = stream->OpenFile(widePath, AMMSF_RENDERALLSTREAMS);
+                if (SUCCEEDED(result))
+                    result = stream->GetFilterGraph(&graph);
+            }
+            if (graph)
+            {
+                if (SUCCEEDED(result))
+                {
+                    result = graph->QueryInterface(g_iidMediaControl, &player->mediaControl);
+                    if (SUCCEEDED(result))
+                        result = graph->QueryInterface(g_iidVideoWindow, &player->videoWindow);
+                }
+                graph->Release();
+            }
+            stream->Release();
+        }
+        if (SUCCEEDED(result) && player->videoWindow)
+            result = PlaceVideoWindow(static_cast<IVideoWindow*>(player->videoWindow), owner, width, height);
+    }
+    player->ready = SUCCEEDED(result) && player->videoWindow && player->mediaControl;
+    return player;
+}
+
+// Keeps a movie player only if it opened its movie; a player that did not is deleted.
+DirectShowMoviePlayer* KeepIfReady(DirectShowMoviePlayer* player)
+{
+    if (player && !player->ready)
+    {
+        delete player;
+        return nullptr;
+    }
+    return player;
+}
 }
 
 void CWindow::HandleInputMessage(unsigned int message, unsigned int argument)
@@ -317,13 +457,16 @@ int MediaSequenceWindow::AdvanceSequence()
     return true;
 }
 
-// Compiler gap: not proven equal to the original (different: 20 of 275 trials agree. First difference: original makes 5 calls, rebuilt 0; the original also calls 00000000). The game runs the original machine code for this function.
 bool MediaSequenceWindow::PlayMovie(const char* filename)
 {
-    CLSID classId = g_clsidAMMultiMediaStream;
-    SOCKET handle = 0;
-    WSADATA socketData;
-    return false;
+    delete movie;
+    movie = nullptr;
+
+    HWND ownerWindow = nullptr;
+    desktop->owner->GetProperty(NativeWindowHandleProperty, &ownerWindow);
+    movie = OpenMoviePlayer(filename, ownerWindow, desktop->bounds);
+    movie = KeepIfReady(movie);
+    return movie ? movie->Run(false) : false;
 }
 
 int HandleSplashEvent(void* event)
@@ -358,7 +501,6 @@ void ShowSplash(const char* configurationFilename, const char* sectionName)
     g_keyboardInput->ShowSystemCursor();
 }
 
-// Compiler gap: not proven equal to the original (different: 39 of 269 trials agree. First difference: original makes 5 calls, rebuilt 3; the original also calls CoCreateInstance). The game runs the original machine code for this function.
 bool MovieWindow::StartPlayback()
 {
     delete moviePlayer;
@@ -366,8 +508,9 @@ bool MovieWindow::StartPlayback()
 
     HWND ownerWindow = nullptr;
     desktop->owner->GetProperty(NativeWindowHandleProperty, &ownerWindow);
-    moviePlayer = new DirectShowMoviePlayer;
-    return false;
+    moviePlayer = OpenMoviePlayer(filename, ownerWindow, desktop->bounds);
+    moviePlayer = KeepIfReady(moviePlayer);
+    return moviePlayer ? moviePlayer->Run(false) : false;
 }
 
 void MovieWindow::HandleInputMessage(unsigned int message, unsigned int argument)

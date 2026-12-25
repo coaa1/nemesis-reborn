@@ -97,17 +97,12 @@ void NotifyOperationAborted(const SocketOperation* operation, unsigned int callb
     g_socketCallbackShell->InvokeCallback(callbackIndex, reinterpret_cast<unsigned int>(&event));
 }
 
-void __stdcall CompleteSocketSend(
-    DWORD error, DWORD transferredBytes, LPWSAOVERLAPPED operation, DWORD flags)
-{
-    DispatchSocketCompletionWithSecondEventCode(error, transferredBytes, operation, flags);
-}
-
-void __stdcall CompleteSocketReceive(
-    DWORD error, DWORD transferredBytes, LPWSAOVERLAPPED operation, DWORD flags)
-{
-    DispatchSocketCompletionWithFirstEventCode(error, transferredBytes, operation, flags);
-}
+// The shell's completion dispatchers serve as the overlapped completion routines; they take the same four
+// stdcall arguments, typed as the shell sees them.
+const LPWSAOVERLAPPED_COMPLETION_ROUTINE CompleteSocketSend =
+    reinterpret_cast<LPWSAOVERLAPPED_COMPLETION_ROUTINE>(&DispatchSocketCompletionWithSecondEventCode);
+const LPWSAOVERLAPPED_COMPLETION_ROUTINE CompleteSocketReceive =
+    reinterpret_cast<LPWSAOVERLAPPED_COMPLETION_ROUTINE>(&DispatchSocketCompletionWithFirstEventCode);
 
 // Returns nullptr when the address family is not supported.
 CNetAddr* CreateAddressFrom(const sockaddr& socketAddress)
@@ -248,7 +243,6 @@ const char* CSockGate::Connect(CNetAddr* destination)
     return status == SOCKET_ERROR ? GetSocketErrorMessage(WSAGetLastError(), 0) : nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 223 of 237 trials agree. First difference: call #2 to WSASendTo: stack argument 9 is 0x4248c0 in the original, rebuilt data e98b477e9e in the rebuilt). The game runs the original machine code for this function.
 const char* CSockGate::Send(
     void* data, int length, unsigned long* bytesSent, CNetAddr* destination, unsigned int bufferHandle)
 {
@@ -293,7 +287,6 @@ const char* CSockGate::Send(
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 253 of 269 trials agree. First difference: call #2 to WSARecvFrom: stack argument 9 is 0x424960 in the original, rebuilt data e92b487e9e in the rebui). The game runs the original machine code for this function.
 const char* CSockGate::Receive(
     void* buffer, int length, unsigned long* bytesReceived, CNetAddr* source, unsigned int bufferHandle)
 {

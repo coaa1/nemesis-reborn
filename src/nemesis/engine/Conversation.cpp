@@ -589,7 +589,6 @@ void* CVXConvRegistry::Load(const char* directory)
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 193 of 222 trials agree. First difference: call #11: original calls 0070aa80, rebuilt calls 004054c0). The game runs the original machine code for this function.
 const char* CVXConvRegistry::ParseTag(unsigned int unused, void* element)
 {
     const XmlElement* node = static_cast<const XmlElement*>(element);

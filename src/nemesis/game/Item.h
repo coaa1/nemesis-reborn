@@ -36,12 +36,12 @@ public:
     unsigned int CalculateRepairRate();
     void SetShip(unsigned short shipHandle);
     CVXShip* GetShip();
+    CVXHolder() : CHandleObject(0), settlementId(0xffff), ship(0xffff), pointLists{SpacedPointList(0), SpacedPointList(0), SpacedPointList(0), SpacedPointList(0)} {}
     stl::deque<unsigned short>::iterator* RemoveUnit(stl::deque<unsigned short>::iterator* output, unsigned int unitHandle)
     {
         *output = RemoveUnit(unitHandle);
         return output;
     }
-    CVXHolder() : CHandleObject(0), settlementId(0xffff), ship(0xffff), pointLists{SpacedPointList(0), SpacedPointList(0), SpacedPointList(0), SpacedPointList(0)} {}
 
     unsigned short settlementId;
     unsigned short ship;

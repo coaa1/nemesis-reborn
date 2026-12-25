@@ -109,4 +109,5 @@ public:
 };
 #pragma pack(pop)
 
+extern const char kItemsTag[6];
 extern const char kCustomItemsFilename[16];

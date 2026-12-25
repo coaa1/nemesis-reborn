@@ -20,6 +20,7 @@ enum GameArchiveType
 }
 
 __forceinline TVXGameAdvSettings::TVXGameAdvSettings()
+    : TVXGameSettings(DEFAULT_SYNC_SEED, DEFAULT_NORMAL_SEED)
 {
 }
 

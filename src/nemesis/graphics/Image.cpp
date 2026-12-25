@@ -126,7 +126,6 @@ const char* CBitmapImage::SetBitmap(CBitmap* bitmap, int columns, int rows, int 
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 124 of 269 trials agree. First difference: call #0 to 00000000: stack argument 4 is 0x29e02 in the original, 0xeffe9e02 in the rebuilt). The game runs the original machine code for this function.
 void CBitmapImage::Draw(void* target, int destinationX, int destinationY, int width, int height,
                         int sourceX, int sourceY)
 {

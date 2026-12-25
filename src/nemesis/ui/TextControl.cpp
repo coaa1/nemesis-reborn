@@ -1947,7 +1947,6 @@ void CUITextW::UpdateScrollbars(int update)
     UpdateCaretBounds();
 }
 
-// Compiler gap: not proven equal to the original (different: 171 of 172 trials agree. First difference: return value: original 0x44709a, rebuilt 0x61c4000a). The game runs the original machine code for this function.
 unsigned int CUITextW::MeasureMaximumLineWidth()
 {
     LineLayout layout;

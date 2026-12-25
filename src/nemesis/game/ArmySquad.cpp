@@ -319,26 +319,12 @@ enum
     EvaluationBonusUnitFlag = 0x400,
     EvaluationLevelBonus = 3,
     EvaluationBaseLevel = 13,
-    EvaluationScale = 1000,
-    UnitNotFound = -1
+    EvaluationScale = 1000
 };
 
 CVXUnit* ResolveFirstUnit(const stl::deque<unsigned short>& unitIds)
 {
     return unitIds.empty() ? nullptr : static_cast<CVXUnit*>(ResolveHandle(unitIds.front()));
-}
-
-int FindUnitIndex(const stl::deque<unsigned short>& unitIds, unsigned short unitHandle)
-{
-    const int unitCount = static_cast<int>(unitIds.size());
-    for (int index = 0; index < unitCount; ++index)
-    {
-        if (unitIds[index] == unitHandle)
-        {
-            return index;
-        }
-    }
-    return UnitNotFound;
 }
 
 unsigned int EvaluateUnit(unsigned short unitHandle)
@@ -684,8 +670,11 @@ int ArmySquad::AddUnit(unsigned int unitId)
     unit->squadId = id;
     unit->squadReferenceUpperBits = referenceUpperBits;
     unsigned short memberId = static_cast<unsigned short>(unitId);
-    if (stl::find(units.objectIds.begin(), units.objectIds.end(), memberId) != units.objectIds.end())
-        return 0;
+    for (stl::deque<unsigned short>::iterator member = units.objectIds.begin(); member != units.objectIds.end(); ++member)
+    {
+        if (*member == memberId)
+            return 0;
+    }
 
     CVXUnit* evaluatedUnit = static_cast<CVXUnit*>(ResolveHandle(unitId));
     evaluation += GetSquadEvaluationContribution(evaluatedUnit);
@@ -700,21 +689,20 @@ int ArmySquad::AddUnit(unsigned int unitId)
     return 1;
 }
 
-int ArmySquad::RemoveUnit(unsigned int unitId)
+int ArmySquad::RemoveUnit(unsigned short unitId)
 {
     stl::deque<unsigned short>& unitIds = units.objectIds;
-    const unsigned short unitHandle = static_cast<unsigned short>(unitId);
     const CVXUnit* leader = ResolveFirstUnit(unitIds);
     const unsigned short oldGaika = gaikaIn;
-    const bool removingLeader = leader && leader->Handle == unitHandle;
-    const unsigned int unitEvaluation = EvaluateUnit(unitHandle);
+    const bool removingLeader = leader && leader->Handle == unitId;
+    const unsigned int unitEvaluation = EvaluateUnit(unitId);
 
-    const int unitIndex = FindUnitIndex(unitIds, unitHandle);
-    if (unitIndex == UnitNotFound)
+    const stl::deque<unsigned short>::iterator found = stl::find(unitIds.begin(), unitIds.end(), unitId);
+    if (found == unitIds.end())
     {
         return 0;
     }
-    unitIds.erase(unitIds.begin() + unitIndex);
+    unitIds.erase(found);
 
     if (unitIds.empty())
     {

@@ -310,12 +310,9 @@ stl::string CVXBuilding::GetDisplayName()
         return definition->mapName;
     }
 
-    stl::string translatedName;
-    if (g_localAdventureLocalization)
-    {
-        translatedName = g_localAdventureLocalization->TranslateNoteText(username, "");
-    }
-
+    const stl::string translatedName = g_localAdventureLocalization
+        ? g_localAdventureLocalization->TranslateNoteText(username, "")
+        : stl::string("");
     return translatedName.empty() ? username : translatedName;
 }
 

@@ -43,7 +43,6 @@ int AppendCatapultSpot(stl::vector<CatapultSpot>* spots, int x, int y, CVXBuildi
     return 1;
 }
 
-// Compiler gap: not proven equal to the original (different: 263 of 269 trials agree. First difference: memory at 0x10: original leaves 0x00ff746c, rebuilt leaves 0x0000746c). The game runs the original machine code for this function.
 void CatapultSpotCache::BuildSettlementSpots(CVXSettlement* settlement)
 {
     if (!settlement)
@@ -52,7 +51,7 @@ void CatapultSpotCache::BuildSettlementSpots(CVXSettlement* settlement)
     CVXMapObj* leader = static_cast<CVXMapObj*>(ResolveHandle(settlement->centralBuildingId));
     Point32 leaderPosition = leader->position;
     CVXSCRegistry* registry = g_objectClassRegistry;
-    auto found = registry->classes.find(stl::string("Catapult"));
+    auto found = registry->classes.find(stl::string(g_catapultClassName));
     ScriptClassDefinition* definition = found == registry->classes.end() ? nullptr : found->second;
     int radius = definition->attackRange - kCatapultRangeInset;
     begin[settlement->settlementNumber] = new stl::vector<CatapultSpot>();

@@ -9,6 +9,7 @@
 #include "editor/ConversationEditor.h"
 #include "editor/ObjectProperties.h"
 #include "game/MultiplayerSynchronizer.h"
+#include "game/ScriptEnvironment.h"
 #include "graphics/VXImage.h"
 #include "platform/DirectoryEnumerator.h"
 #include "resource/HPFileSystem.h"
@@ -92,7 +93,7 @@ void AddLoadCategories(CUIComboBox& categoryControl)
     for (const LoadCategoryLabel& label : kLoadCategoryLabels)
     {
         categoryControl.listControl->InsertItem(
-            AllocateStringCopy(GetTranslatedStringData(g_gameLocalization->TranslateNoteText(label.key, ""))),
+            AllocateStringCopy(GetTranslatedStringData(g_gameLocalization->TranslateNoteText(label.key, kEmptyTextLiteral))),
             nullptr, label.category, 0, -1, 1);
     }
 }
@@ -232,6 +233,7 @@ void Quickload()
 }
 
 // The resource is cast because the base constructor taking text would copy the directory twice.
+// Compiler gap: not proven equal to the original (different: 133 of 139 trials agree. First difference: call #4: original calls 00000000, rebuilt calls 00000015). The game runs the original machine code for this function.
 LoadGameDialog::LoadGameDialog(stl::string requestedDirectory, int category, int requestedMode)
     : GameFileDialog(reinterpret_cast<unsigned int>("menuini/LoadGame.ini"), requestedDirectory, 0, requestedMode)
 {

@@ -709,7 +709,6 @@ void* CVXBasicGame::CastTo(const char* className)
     return CObject::CastTo(className);
 }
 
-// Compiler gap: not proven equal to the original (different: 3 of 12 trials agree. First difference: call #0: original calls 005840b0, rebuilt calls 0056a040 (CVXBasicGame member layout: ScenarioSettings at +0x). The game runs the original machine code for this function.
 CVXBasicGame::CVXBasicGame()
 {
     fogEnabled = 1;
@@ -1494,7 +1493,7 @@ const char* CVXBasicGame::DumpSynchronizationState(CFile* stream)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 37 of 38 trials agree. First difference: call #6: original calls 0070ab57, rebuilt calls 004054c0). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 36 of 38 trials agree. First difference: original: exit ; rebuilt: still running (a loop the original does not have, such as clearing a buffer it leaves alone)  (after 24 calls)). The game runs the original machine code for this function.
 void CVXBasicGame::SerializeGameState(CVXPersistStream* stream)
 {
     if (stream->loading)
@@ -1511,7 +1510,7 @@ void CVXBasicGame::SerializeGameState(CVXPersistStream* stream)
     {
         {
             XmlTagScope playerTag(stream, "Player");
-            unsigned char playerIndex = PlayerCount;
+            unsigned char playerIndex;
             stream->SerializeUChar(&playerIndex, "id");
             ValidatePlayerIndex(playerIndex);
             currentPlayer = &players[playerIndex];

@@ -253,7 +253,7 @@ void MeasureHelpListItem(CUISList* list, int index, Point16* result)
     item.containingObject = reinterpret_cast<char*>(static_cast<int>(textHeight));
 }
 
-// Compiler gap: not proven equal to the original (different: 110 of 248 trials agree. First difference: call #1 to 10006700: stack argument 2 is 0x10018200 in the original, 0xffff8200 in the rebuilt). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 119 of 248 trials agree. First difference: call #1 to 10006700: stack argument 2 is 0x10018200 in the original, 0xffff8200 in the rebuilt). The game runs the original machine code for this function.
 void DrawHelpListItem(CUISList* list, int index, void* renderer, void* itemBounds)
 {
     const Rect16& bounds = *static_cast<const Rect16*>(itemBounds);
@@ -307,13 +307,14 @@ void DrawHelpListItem(CUISList* list, int index, void* renderer, void* itemBound
     }
     const unsigned char* utf8Text = reinterpret_cast<const unsigned char*>(item.text);
     int length = CountUtf8Characters(utf8Text);
-    stl::vector<unsigned short> text(length + 1);
-    DecodeUtf8ToUcs2(&text[0], length, utf8Text, length);
+    unsigned short* text = new unsigned short[length + 1];
+    DecodeUtf8ToUcs2(text, length, utf8Text, length);
     text[length] = 0;
     Point16 topLeft = {textBounds.left, textBounds.top};
     Point16 bottomRight = {textBounds.right, textBounds.bottom};
-    DrawAndMeasureWideText(topLeft, bottomRight, nullptr, font, &text[0], length, renderer,
+    DrawAndMeasureWideText(topLeft, bottomRight, nullptr, font, text, length, renderer,
         list->textColors[0], -1, centeredText, false, true, true);
+    delete[] text;
 }
 
 const char* HelpViewer::Initialize(const char* configuration)

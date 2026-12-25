@@ -474,10 +474,24 @@ int CBMPFont::Save(CFile* stream)
     return reinterpret_cast<int>(SaveBitmapToStream(stream, bitmap, kDefaultBitmapSaveMode));
 }
 
-// Compiler gap: not proven equal to the original (different: 197 of 260 trials agree. First difference: original makes 36 calls, rebuilt 0; the original also calls 00000012). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 197 of 260 trials agree. First difference: call #4: original calls 0000000f, rebuilt calls 00000000). The game runs the original machine code for this function.
 void CBMPFont::DrawText(CMemoryDC* target, int x, int y, const unsigned char* text, int count,
                        const FontTextStyle* style)
 {
+    if (!text || !bitmap)
+        return;
+    if (count == NullTerminatedText)
+        count = StringLength(reinterpret_cast<const char*>(text));
+
+    for (; count != 0; --count, ++text)
+    {
+        const short glyph = GetGlyphIndex(*this, *text);
+        if (glyph >= glyphCount)
+            continue;
+        target->DrawBitmapRegion(bitmap, x, y, GetListMetrics(*text), height, 0, glyph * height, transparentColor,
+                                 reinterpret_cast<unsigned int>(style));
+        x += static_cast<unsigned short>(GetListMetrics(*text) - characterOverlap);
+    }
 }
 
 void CBMPFont::DrawTextWithEncodedColors(CMemoryDC* dc, unsigned int x, unsigned int y, const unsigned char* text,
@@ -492,7 +506,7 @@ void CBMPFont::DrawTextWithEncodedColors(CMemoryDC* dc, unsigned int x, unsigned
     DrawColoredText(dc, x, y, text, length, colors, count);
 }
 
-// Compiler gap: not proven equal to the original (different: 264 of 269 trials agree. First difference: call #3 to 00000004: stack argument 4 is 0xf800a600 in the original, 0xa600 in the rebuilt). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 268 of 269 trials agree. First difference: call #9: original calls 10026500, rebuilt calls 00000000). The game runs the original machine code for this function.
 void CBMPFont::DrawColoredText(CMemoryDC* renderer, unsigned int x, unsigned int y, const unsigned char* text,
                               int length, const unsigned int* colors, unsigned int colorCount)
 {

@@ -848,7 +848,7 @@ const char* ScenarioSettings::SaveXml(const char* filename)
         return openError;
     }
 
-    const ScenarioXmlElement game("game");
+    const ScenarioXmlElement game(kGameTag);
     ScenarioXmlWriter writer(file.stream);
     writer.Indent(1);
     writer.WriteTag("<%s>\r\n", game);
@@ -864,7 +864,6 @@ const char* ScenarioSettings::SaveXml(const char* filename)
     return writer.Error();
 }
 
-// Compiler gap: not proven equal to the original (different: 88 of 116 trials agree. First difference: call #8 to 005fd5b0: stack argument 1 is 0x29 in the original, 0x2f737470 in the rebuilt). The game runs the original machine code for this function.
 void ScenarioSettings::Persist(CVXPersistStream* archive)
 {
     XmlTagScope section(archive, "gamedata");
@@ -1627,7 +1626,8 @@ TVXGameMultiSettings* TVXGameMultiSettings::CopyOptionsFrom(const TVXGameMultiSe
     syncSeed = source->syncSeed;
     normalSeed = source->normalSeed;
     playDemo = source->playDemo;
-    stl::copy(source->multiplayerOptions, source->multiplayerOptions + kMultiplayerOptionCount, multiplayerOptions);
+    for (int option = 0; option < kMultiplayerOptionCount; ++option)
+        multiplayerOptions[option] = source->multiplayerOptions[option];
     return this;
 }
 

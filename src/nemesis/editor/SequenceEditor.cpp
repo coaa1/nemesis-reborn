@@ -407,7 +407,6 @@ void SequenceEditorDialog::Refresh()
     ClearQueuedDialogAndComboEvents();
 }
 
-// Compiler gap: not proven equal to the original (different: 186 of 269 trials agree. First difference: memory at 0x34: original leaves 0x1001a400, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 int SequenceEditorDialog::ApplyChanges()
 {
     CUITextW* titleControl = static_cast<CUITextW*>(FindChildOfClass(sequenceTitleControlId, g_cUITextWClassName));
@@ -546,7 +545,6 @@ void SequenceEditorDialog::DeleteEditedSequence()
     BroadcastChange("reidx_seq");
 }
 
-// Compiler gap: not proven equal to the original (different: 19 of 144 trials agree. First difference: call #8: original calls 00007d0a, rebuilt calls 00100047). The game runs the original machine code for this function.
 void SequenceEditorDialog::CompileSequenceScript()
 {
     CUITextW* scriptEditor = static_cast<CUITextW*>(FindChildOfClass(sequenceScriptEditorId, g_cUITextWClassName));
@@ -555,7 +553,8 @@ void SequenceEditorDialog::CompileSequenceScript()
     char scriptText[scriptBufferSize];
     scriptEditor->CopyText(scriptText, scriptBufferSize - 1);
 
-    CopyString(scriptText, BuildSequenceSource(scriptText).c_str());
+    const stl::string source = BuildSequenceSource(scriptText);
+    CopyString(scriptText, source.c_str());
 
     TextLexer lexer(scriptText, 0, scriptTabWidth);
     unsigned int bytecodeSize;

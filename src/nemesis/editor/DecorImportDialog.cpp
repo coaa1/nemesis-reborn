@@ -5,9 +5,16 @@
 #include "base/Strings.h"
 #include "editor/BuildingImportDialog.h"
 #include "editor/ConversationEditor.h"
+#include "editor/SettlementProperties.h"
+#include "game/MultiplayerSynchronizer.h"
 #include "graphics/Bitmap.h"
+#include "graphics/CursorManager.h"
 #include "ui/ChooseDialog.h"
+#include "ui/ComboBox.h"
+#include "ui/Control.h"
 #include "ui/Dialog.h"
+#include "ui/List.h"
+#include "ui/MultiplayerLobby.h"
 #include "ui/ScriptInterface.h"
 #include "ui/SelectionController.h"
 #include "ui/TextControl.h"
@@ -17,10 +24,13 @@
 
 #include "stl/algorithm.h"
 
+#include <commdlg.h>
+
 namespace
 {
 enum ImportControlId
 {
+    browseDirectoryControl = 0x100,
     importActionControl = 0x101,
     secondaryImportActionControl = 0x102,
     thirdImportActionControl = 0x103,
@@ -28,7 +38,22 @@ enum ImportControlId
     importNameControl = 0x201,
     importTextControl = 0x202,
     firstLayerTextControl = 0x400,
-    firstAuxiliaryTextControl = 0x500
+    importKindControl = 0x300,
+    firstAuxiliaryTextControl = 0x500,
+    animationDurationControl = firstAuxiliaryTextControl,
+    animationRateControl = firstAuxiliaryTextControl + 1
+};
+
+enum DecorImportNotification
+{
+    commandNotification = 0x12345604,
+    textChangedNotification = 0x2babde1,
+    selectionChangedNotification = 0x1a000004
+};
+
+enum DecorImportCommand
+{
+    saveSessionCommand = 0x10082
 };
 
 constexpr unsigned int importControlFlag = 0x200;
@@ -37,6 +62,12 @@ constexpr int importLayerTextCount = 6;
 constexpr int importAuxiliaryTextCount = 2;
 constexpr unsigned int rgbColorMask = 0xffffff;
 constexpr int initialMinimumCoordinate = 999999;
+constexpr unsigned int browsePathCapacity = 0x800;
+constexpr unsigned int directoryTextLimit = 0x1000;
+constexpr unsigned int nameTextLimit = 0x80;
+constexpr int messageTextControl = 0x1002;
+constexpr int firstPlayedFrame = 2;
+constexpr int millisecondsPerSecond = 1000;
 
 struct BgrPixel24
 {
@@ -44,6 +75,34 @@ struct BgrPixel24
     unsigned char green;
     unsigned char red;
 };
+
+CUITextW* FindImportText(DecorImportDialog& dialog, unsigned int controlId)
+{
+    return static_cast<CUITextW*>(dialog.FindChildOfClass(controlId, g_cUITextWClassName));
+}
+
+void SetImportActionEnabled(DecorImportDialog& dialog, unsigned int controlId, bool enabled)
+{
+    CWindow* control = static_cast<CWindow*>(dialog.FindChildOfClass(controlId, g_uiControlClassName));
+    if (control)
+        control->ModifyFlags(enabled ? 0 : importControlFlag, enabled ? importControlFlag : 0, 1);
+}
+
+// The image, save and copy steps of a decor import are the ones the building import dialog uses, and the program
+// keeps them as BuildingImportDialog methods; the two dialogs lay out their entity and image centre alike.
+BuildingImportDialog& SharedImportSteps(DecorImportDialog& dialog)
+{
+    return reinterpret_cast<BuildingImportDialog&>(dialog);
+}
+
+void DiscardEntity(DecorImportDialog& dialog)
+{
+    if (!dialog.entityResource)
+        return;
+    dialog.entityResource->GetMapResource()->ReleaseResources();
+    delete dialog.entityResource;
+    dialog.entityResource = nullptr;
+}
 }
 
 void DecorImportDialog::SaveSession()
@@ -183,8 +242,156 @@ Point32* __stdcall FindImportCenter(Point32* center, const char* directory)
     return center;
 }
 
-// Compiler gap: not proven equal to the original (different: 68 of 272 trials agree. First difference: call #0: original calls 00000000, rebuilt calls 00443660). The game runs the original machine code for this function.
 int DecorImportDialog::HandleEvent(void* event)
 {
+    const WindowEvent& notification = *static_cast<const WindowEvent*>(event);
+    OPENFILENAMEA browse;
+    char decorName[nameTextLimit];
+    char previousDirectory[browsePathCapacity];
+    char number[nameTextLimit];
+    char path[directoryTextLimit];
+
+    if (notification.notificationCode == commandNotification)
+    {
+        if (notification.firstParameter == browseDirectoryControl)
+        {
+            GetCurrentDirectoryA(sizeof(previousDirectory), previousDirectory);
+            FillMemory(&browse, 0, sizeof(browse));
+            path[0] = 0;
+            CopyString(path, "center.bmp");
+            browse.lStructSize = sizeof(browse);
+            browse.hwndOwner = nullptr;
+            browse.hInstance = nullptr;
+            browse.lpstrFilter = "center.bmp";
+            browse.lpstrCustomFilter = nullptr;
+            browse.nMaxCustFilter = 0;
+            browse.nFilterIndex = 1;
+            browse.lpstrFile = path;
+            browse.nMaxFile = browsePathCapacity;
+            browse.lpstrFileTitle = nullptr;
+            browse.nMaxFileTitle = 0;
+            browse.lpstrInitialDir = nullptr;
+            browse.lpstrTitle = nullptr;
+            browse.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
+            browse.nFileOffset = 0;
+            browse.nFileExtension = 0;
+            browse.lpstrDefExt = nullptr;
+            browse.lCustData = 0;
+            browse.lpfnHook = nullptr;
+            browse.lpTemplateName = nullptr;
+
+            if (GetOpenFileNameA(&browse))
+            {
+                CUITextW* directory = FindImportText(*this, importDirectoryControl);
+                path[browse.nFileOffset] = 0;
+                directory->SetText(reinterpret_cast<const unsigned char*>(path), directoryTextLimit);
+
+                path[strlen(path) - 1] = 0;
+                char* separator = strrchr(path, '\\');
+                if (!separator)
+                    separator = strrchr(path, '/');
+                if (separator)
+                {
+                    CopyString(decorName, separator + 1);
+                    CUITextW* name = FindImportText(*this, importNameControl);
+                    name->SetText(reinterpret_cast<const unsigned char*>(decorName), nameTextLimit);
+                }
+            }
+            else
+            {
+                CommDlgExtendedError();
+            }
+            SetCurrentDirectoryA(previousDirectory);
+            return 0;
+        }
+
+        if (notification.firstParameter == saveSessionCommand)
+            SaveSession();
+
+        if (notification.firstParameter == importActionControl)
+        {
+            SelectCursor("wait");
+            if (SharedImportSteps(*this).ImportBuildingImages())
+            {
+                SetImportActionEnabled(*this, secondaryImportActionControl, true);
+                SetImportActionEnabled(*this, importActionControl, false);
+            }
+            SelectCursor(g_defaultCursorName);
+            return 0;
+        }
+
+        if (notification.firstParameter == secondaryImportActionControl)
+        {
+            if (!SharedImportSteps(*this).SaveImportedBuilding())
+            {
+                RunModalTextDialog(g_keyboardInput, "editorini/OkMsgBox.ini",
+                    "The fields marked with ?? are not filled correctly", messageTextControl, nullptr,
+                    kSharedDialogArgumentBlock, nullptr);
+                return 0;
+            }
+            SetImportActionEnabled(*this, thirdImportActionControl, true);
+            SetImportActionEnabled(*this, secondaryImportActionControl, false);
+            return 0;
+        }
+
+        if (notification.firstParameter == thirdImportActionControl)
+        {
+            SelectCursor("wait");
+            if (SharedImportSteps(*this).SynchronizeBuildingFilesWithIncomingDirectory())
+                SetImportActionEnabled(*this, thirdImportActionControl, false);
+            SelectCursor(g_defaultCursorName);
+            return 0;
+        }
+    }
+
+    if (notification.notificationCode == textChangedNotification)
+    {
+        const unsigned int senderId = notification.source ? notification.source->GetId() : 0;
+        if (senderId == importDirectoryControl)
+        {
+            DiscardEntity(*this);
+            ResetImportControls();
+            if (FindImportText(*this, importDirectoryControl)->textLength > 0)
+                SetImportActionEnabled(*this, importActionControl, true);
+        }
+        else if (entityResource)
+        {
+            SetImportActionEnabled(*this, secondaryImportActionControl, true);
+            SetImportActionEnabled(*this, thirdImportActionControl, false);
+        }
+
+        if (senderId == animationDurationControl || senderId == animationRateControl)
+        {
+            CUITextW* rate = FindImportText(*this, animationRateControl);
+            CUITextW* duration = FindImportText(*this, animationDurationControl);
+            const bool durationEdited = senderId == animationDurationControl;
+            (durationEdited ? duration : rate)->CopyText(number, sizeof(number));
+            const int value = atoi(number);
+            if (value)
+            {
+                if (!entityResource || !entityResource->animations[0])
+                    return 0;
+
+                const int playedFrames = entityResource->animations[0]->maxFrameIndex - firstPlayedFrame;
+                sprintf(number, "%d", playedFrames * millisecondsPerSecond / value);
+                g_propertyDialogUpdateInProgress = 1;
+                (durationEdited ? rate : duration)->SetText(reinterpret_cast<const unsigned char*>(number), 1);
+                g_propertyDialogUpdateInProgress = 0;
+            }
+        }
+    }
+
+    if (notification.notificationCode == selectionChangedNotification)
+    {
+        DiscardEntity(*this);
+        CUISList* kinds = static_cast<CUIComboBox*>(FindChildOfClass(importKindControl, g_itemSelectionComboClassName))->listControl;
+        if (kinds->lastSelectedIndex < kinds->itemCount)
+            selectedImportKind = kinds->items[kinds->lastSelectedIndex].dataString;
+        ResetImportControls();
+        CUITextW* directory = FindImportText(*this, importDirectoryControl);
+        if (selectedImportKind && directory->textLength > 0)
+            SetImportActionEnabled(*this, importActionControl, true);
+    }
+
     return InterfaceDialog::HandleEvent(event);
 }

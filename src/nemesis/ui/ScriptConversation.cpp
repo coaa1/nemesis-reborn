@@ -226,7 +226,6 @@ int Script_Conversation_Run(ScriptStack& stack)
     return 1;
 }
 
-// Compiler gap: not proven equal to the original (different: 219 of 253 trials agree. First difference: memory at 0x1002220c: original leaves 0x00016575, rebuilt leaves 0x10006575). The game runs the original machine code for this function.
 int Script_ConvResult(ScriptStack& stack)
 {
     ScriptString* name = stack.PopString();

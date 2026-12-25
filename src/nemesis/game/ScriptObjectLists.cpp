@@ -541,7 +541,15 @@ int Script_ObjList_Contains(ScriptStack& stack)
 {
     ScriptObjectReference object = stack.Pop<ScriptObjectReference>();
     ScriptObjectList* list = PopObjectList(stack);
-    bool contains = stl::find(list->objectIds.begin(), list->objectIds.end(), object.handle) != list->objectIds.end();
+    bool contains = false;
+    for (stl::deque<unsigned short>::iterator member = list->objectIds.begin(); member != list->objectIds.end(); ++member)
+    {
+        if (*member == object.handle)
+        {
+            contains = true;
+            break;
+        }
+    }
     stack.Push<bool>(contains);
     ReleaseObjectList(list);
     return 0;

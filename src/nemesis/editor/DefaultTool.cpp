@@ -543,7 +543,6 @@ void CVXDefaultToolWnd::OnMouseMove(int x, int y)
     UpdateStatus();
 }
 
-// Compiler gap: not proven equal to the original (different: 222 of 223 trials agree. First difference: memory at this+0x60 or 0x10040060: original leaves 0x00737750, rebuilt leaves 0x00738de4). The game runs the original machine code for this function.
 CVXDefaultToolWnd::~CVXDefaultToolWnd()
 {
     stl::deque<unsigned short>::iterator objectId;
@@ -802,7 +801,6 @@ void CVXDefaultToolWnd::HandleKeyEvent(unsigned int message, unsigned int key, u
     ShowAdventureObjectProperties(&selectedObjects, nullptr, selectionPropertiesDialogMode);
 }
 
-// Compiler gap: not proven equal to the original (different: 215 of 218 trials agree. First difference: call #13 to 00634dd0: stack argument 3 is 0x9 in the original, 0x8 in the rebuilt). The game runs the original machine code for this function.
 void CVXDefaultToolWnd::UpdateRectangleSelection(int left, int top, int right, int bottom)
 {
     ClearSelectionByEditorFlag(selectionCandidates);

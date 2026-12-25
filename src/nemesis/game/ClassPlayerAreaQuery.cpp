@@ -160,14 +160,6 @@ enum
 
 const unsigned int ExcludedFromAreaQuery = 0x08000000u;
 
-int ClassifyCirclePoint(const Circle& circle, const Point32& point)
-{
-    const unsigned int dx = static_cast<unsigned int>(point.x) - static_cast<unsigned int>(circle.center.x);
-    const unsigned int dy = static_cast<unsigned int>(point.y) - static_cast<unsigned int>(circle.center.y);
-    const int distanceSquared = static_cast<int>(dx * dx + dy * dy);
-    return distanceSquared <= circle.radiusSquared ? FullSpatialOverlap : NoSpatialOverlap;
-}
-
 bool IsRectangleQueryEmpty(World& world, RectangleArea& area, ClassListAreaQuery& visitor)
 {
     Rect32 scanBounds;
@@ -245,7 +237,8 @@ bool IsCircleQueryEmpty(World& world, Circle& circle, ClassListAreaQuery& visito
                 {
                     for (CVXMapObj* object = cell.firstObject; object; object = object->nextInCell)
                     {
-                        if (overlap == PartialQueryAreaOverlap && !ClassifyCirclePoint(circle, object->position))
+                        if (overlap == PartialQueryAreaOverlap &&
+                            circle.ClassifyPoint(&object->position) != EmptyCheckFullSpatialOverlap)
                         {
                             continue;
                         }
@@ -256,8 +249,7 @@ bool IsCircleQueryEmpty(World& world, Circle& circle, ClassListAreaQuery& visito
                     }
                 }
             }
-            tile.left += kQueryCellSize;
-            tile.right += kQueryCellSize;
+            tile.Offset(kQueryCellSize, 0);
         }
     }
     return visitor.found == 0;
@@ -630,10 +622,9 @@ int CVXMapAreaQuery::Contains(const unsigned short* objectId)
     return dx * dx + dy * dy <= circle.radiusSquared;
 }
 
-// Compiler gap: not proven equal to the original (different: 16 of 69 trials agree. First difference: call #0 to 004beaa0: stack argument 2 is 0x1004001a in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 int CVXMapAreaQuery::IsEmpty()
 {
-    ClassListAreaQuery visitor(false, nullptr, classNames);
+    ClassListAreaQuery visitor(false, &results, classNames);
     return IsCircleQueryEmpty(*g_world, circle, visitor);
 }
 

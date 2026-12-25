@@ -1374,6 +1374,7 @@ void VisitCollectedAreaProjectedBounds(AreaBoundsVisitor* visitor, int wholeBoun
     }
 }
 
+// Compiler gap: not proven equal to the original (different: 115 of 269 trials agree. First difference: call #7: the local passed by address starts with 0x10006000 in the original, 0x10022300 in the rebuilt). The game runs the original machine code for this function.
 void DrawCollectedAreaOverlays(CDC* context)
 {
     stl::vector<Point32> outline;

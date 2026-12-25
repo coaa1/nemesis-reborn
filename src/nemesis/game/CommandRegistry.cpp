@@ -1562,12 +1562,10 @@ PendingRegistrationTree::PendingRegistrationTree(
 // Compiler gap: not proven equal to the original (different: 57 of 58 trials agree. First difference: memory at 0x20: original leaves 0x00c17b10, rebuilt leaves 0x00c17810). The game runs the original machine code for this function.
 CommandRegistrationData::CommandRegistrationData(
     CommandRegistrationNameKey* source, stl::vector<unsigned int>* registrationValues)
-    : text(source->text.data(), source->text.size())
+    : text(source->text.data(), source->text.size()), values(*registrationValues)
 {
     id = source->id;
     flag = source->flag;
-    values.resize(registrationValues->size());
-    stl::copy_backward(registrationValues->begin(), registrationValues->end(), values.end());
 }
 
 // Compiler gap: not proven equal to the original (different: 81 of 115 trials agree. First difference: original: return ; rebuilt: fault access to 0x1000 (after 0 calls)). The game runs the original machine code for this function.

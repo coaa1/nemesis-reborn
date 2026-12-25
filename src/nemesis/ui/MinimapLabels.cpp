@@ -151,7 +151,6 @@ const char* MinimapLabelXmlHandler::EndTag(unsigned int unused, void* element)
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 259 of 269 trials agree. First difference: memory at 0x18: original leaves 0x00002765, rebuilt leaves 0x00006c65). The game runs the original machine code for this function.
 void DrawMapLabels(CBitmap* surface, stl::vector<MinimapLabel*>* labels, unsigned int excludedIndex, bool translate)
 {
     if (!surface)

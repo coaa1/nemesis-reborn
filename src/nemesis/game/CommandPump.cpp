@@ -185,7 +185,6 @@ void CVXCmdPump::ReplayTick()
     ++replay.nextTickIndex;
 }
 
-// Compiler gap: not proven equal to the original (different: 34 of 41 trials agree. First difference: original makes 3 calls, rebuilt 4; the rebuilt also calls 0070ce14). The game runs the original machine code for this function.
 void CVXCmdPump::Tick()
 {
     AppendFormattedStringToRing(&g_commandPumpLogRing,

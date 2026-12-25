@@ -1018,7 +1018,6 @@ ArmySquad* AssignUnitToSquad(CVXUnit* unit, unsigned int destinationGaika)
     return SplitIntoNewSquad(unit, currentSquad, destinationGaika, profile);
 }
 
-// Compiler gap: not proven equal to the original (different: 269 of 270 trials agree. First difference: memory at 0x1000a108: original leaves 0x00000001, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 void CVXArmy::RegisterUnit(CVXUnit* unit)
 {
     if (unit->GetUnitFlags(ArmyRegistrationExcludedFlag))
@@ -1056,7 +1055,6 @@ void CVXArmy::RegisterUnit(CVXUnit* unit)
     AssignUnitToSquad(unit, category);
 }
 
-// Compiler gap: not proven equal to the original (different: 141 of 202 trials agree. First difference: call #1 to 006da750: stack argument 1 is 0x10010008 in the original, 0x8 in the rebuilt). The game runs the original machine code for this function.
 void CVXArmy::UnregisterUnit(CVXUnit* unit)
 {
     if (unit->GetUnitFlags(ArmyRegistrationExcludedFlag))

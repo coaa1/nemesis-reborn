@@ -1030,7 +1030,6 @@ void CopyBuildingImportFileToTemp(const char* sourceDirectory, const char* filen
     CopyImportFileWithBuffer(sourceDirectory, filename, g_buildingImportCopyBuffer);
 }
 
-// Compiler gap: not proven equal to the original (different: 179 of 180 trials agree. First difference: call #10: the local passed by address starts with a stack address in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 int BuildingImportDialog::ImportBuilding()
 {
     if (!entity)
@@ -1195,7 +1194,6 @@ int BuildingImportDialog::ExportBuilding()
     return 1;
 }
 
-// Compiler gap: not proven equal to the original (different: 252 of 269 trials agree. First difference: memory at 0x50: original leaves 0x74ff676e, rebuilt leaves 0x0000676e). The game runs the original machine code for this function.
 int BuildingImportDialog::ImportBuildingImages()
 {
     ResetImportControls();

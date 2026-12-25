@@ -30,7 +30,7 @@ public:
     virtual void* CastTo(const char* className);
     ArmySquad(const unsigned int& squadId);
     int AddUnit(unsigned int unitId);
-    int RemoveUnit(unsigned int unitId);
+    int RemoveUnit(unsigned short unitId);
     CVXUnit* GetLeader();
     unsigned short GetAssignmentType();
     ArmySquad() : CVXThreadable(), id(0), units(), enemies(), sightObjects(0), lastAttackerId(0xffff) {}

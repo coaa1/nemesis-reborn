@@ -74,14 +74,7 @@ int GetCommandAffordCount(CVXSettlement* settlement, CommandDefinition* command,
     {
         sprintf(path, "/%s/Settlement%d/ReserveFor%d", g_game->name.c_str(),
             settlement->settlementNumber, settlement->player->playerIndex);
-        const stl::string& reservedFor = g_environment->GetString(path);
-        unsigned int length = 0;
-        while (commandName[length])
-            ++length;
-        bool matches = reservedFor.length() == length;
-        for (unsigned int index = 0; matches && index < length; ++index)
-            matches = reservedFor.at(index) == commandName[index];
-        if (matches)
+        if (g_environment->GetString(path) == commandName)
             useReserve = 0;
     }
     return GetSettlementMaxAffordCount(settlement, command->populationCost,
@@ -2552,7 +2545,6 @@ int Script_Settlement_MaxAffordCount(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 207 of 269 trials agree. First difference: call #5 to 006c4bc0: stack argument 5 is 0x1 in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 int Script_Settlement_CanAfford_2(ScriptStack& stack)
 {
     ScriptString* commandName = stack.PopString();
