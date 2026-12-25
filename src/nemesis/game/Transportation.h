@@ -21,6 +21,8 @@ class TransportationInn
 public:
     ~TransportationInn();
     TransportationInn();
+    TransportationInn(const TransportationInn& source);
+    TransportationInn* Assign(const TransportationInn* source);
 
     int x;
     int y;

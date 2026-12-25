@@ -35,7 +35,7 @@ WindowEventDispatcher::~WindowEventDispatcher()
         eventSink->ClearMatchingArguments(reinterpret_cast<int>(this));
 }
 
-void WindowEventDispatcher::PrepareOrDispatchType8Event(
+void WindowEventDispatcher::RaiseDispatcherEvent(
     unsigned int notificationCode, unsigned int firstParameter, unsigned int secondParameter, void* outputEvent)
 {
     WindowEvent localEvent;

@@ -230,7 +230,7 @@ void RemoveSpellOfCaster(CVXGlobalSpells& globalSpells, CVXBuilding* caster)
             break;
         }
     }
-    g_isGlobalSpellType5Active = IsBloodlustActive(spells);
+    g_isBloodlustActive = IsBloodlustActive(spells);
     SetCasterBusy(caster, false);
 }
 
@@ -433,9 +433,9 @@ int CVXGlobalSpells::StartSpell(CVXBuilding* building, int spellType, int player
     visible->SetHeight(visible->unscaledHeight + 1);
     InvalidateMapUnder(*visible);
 
-    g_isGlobalSpellType5Active = IsBloodlustActive(spellEntries);
+    g_isBloodlustActive = IsBloodlustActive(spellEntries);
     SetCasterBusy(building, true);
-    return g_isGlobalSpellType5Active;
+    return g_isBloodlustActive;
 }
 
 void CVXGlobalSpells::StopSpell(CVXBuilding* building)
@@ -501,7 +501,7 @@ void CVXGlobalSpells::Persist(CVXPersistStream* stream)
 
     visible = new CVXGlobalSpellsVisible(this);
     visible->SetHeight(spellCount);
-    g_isGlobalSpellType5Active = HasActiveTrackedGlobalSpell(spellEntries);
+    g_isBloodlustActive = HasActiveTrackedGlobalSpell(spellEntries);
 }
 
 void CVXGlobalSpells::DrawZoomMap(void* surface, Point32 position)

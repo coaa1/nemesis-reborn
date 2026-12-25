@@ -27,7 +27,7 @@ class EntityShrinker
 public:
     EntityShrinker();
     ~EntityShrinker();
-    void DrawEntity(CMemoryDC* target, EntityResource* resource, bool includeType4);
+    void DrawEntity(CMemoryDC* target, EntityResource* resource, bool includeFilteredImages);
     int ShrinkEntity(const char* entityFilename, const char* outputName);
 
     unsigned int blueExpansionTable[32];

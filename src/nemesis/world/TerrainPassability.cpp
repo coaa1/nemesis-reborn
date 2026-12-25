@@ -26,8 +26,8 @@ namespace
 const int TerrainSampleSpacing = 16;
 const int TerrainTileSize = 64;
 const int OccupancyReach = 1024;
-const unsigned int WaterTerrainType = 13;
-const unsigned int ShoreTerrainType = 12;
+const unsigned int DeepWaterLayer = 13;
+const unsigned int ShallowWaterLayer = 12;
 const int ProjectionYMultiplier = 181;
 const int ProjectionYShift = 8;
 const int ProjectedBottomInset = 255;
@@ -486,7 +486,7 @@ void UpdateTerrainBlocking(int left, int top, int right, int bottom)
             {
                 world = g_world;
                 unsigned int& boundaryWord = BlockingWord(world->coverageGrid, x, y);
-                unsigned int blocked = IsTerrainTypeBoundary(x, y, WaterTerrainType);
+                unsigned int blocked = IsTerrainTypeBoundary(x, y, DeepWaterLayer);
                 boundaryWord = (boundaryWord & ~mask) | (blocked << shift);
                 world = g_world;
                 continue;
@@ -506,7 +506,7 @@ void UpdateTerrainBlocking(int left, int top, int right, int bottom)
                     neighborX >= world->bounds.right - 33 || neighborY >= world->bounds.bottom - 33)
                     continue;
                 PackedGridCellReference* tile = tiles->GetCellLocation(&tileStorage, neighborX + 32, neighborY + 32);
-                bool matches = static_cast<unsigned char>(*tile->word >> (tile->bitOffset & 31)) == WaterTerrainType;
+                bool matches = static_cast<unsigned char>(*tile->word >> (tile->bitOffset & 31)) == DeepWaterLayer;
                 world = g_world;
                 if (matches)
                 {
@@ -523,7 +523,7 @@ void UpdateTerrainBlocking(int left, int top, int right, int bottom)
     }
 }
 
-int IsSurroundedByTerrainTypes12Or13(int x, int y)
+int IsSurroundedByWater(int x, int y)
 {
     Rect32 area(0, 0, 511, 511);
     area.Offset(static_cast<unsigned int>(x) - 255u, static_cast<unsigned int>(y) - 255u);
@@ -542,18 +542,18 @@ int IsSurroundedByTerrainTypes12Or13(int x, int y)
             if (g_decorBrushDistances[dx * BrushRowStride + dy] > BrushRadius)
                 continue;
             unsigned int type = ReadTerrainType(world->terrainView->terrainGrid, sampleX, sampleY);
-            if (type != ShoreTerrainType && type != WaterTerrainType)
+            if (type != ShallowWaterLayer && type != DeepWaterLayer)
                 return false;
         }
     }
     return true;
 }
 
-int IsNearTerrainType13Boundary(unsigned int x, unsigned int y)
+int IsNearDeepWaterEdge(unsigned int x, unsigned int y)
 {
     unsigned int type = ReadTerrainType(g_world->terrainView->terrainGrid, x, y);
-    if (type == WaterTerrainType)
-        return !IsSurroundedByTerrainTypes12Or13(x, y);
+    if (type == DeepWaterLayer)
+        return !IsSurroundedByWater(x, y);
     Rect32 area(0, 0, 511, 511);
     area.Offset(x - 255u, y - 255u);
     World* world = g_world;
@@ -570,7 +570,7 @@ int IsNearTerrainType13Boundary(unsigned int x, unsigned int y)
                 continue;
             if (g_decorBrushDistances[dx * BrushRowStride + dy] > BrushRadius)
                 continue;
-            if (ReadTerrainType(world->terrainView->terrainGrid, sampleX, sampleY) == WaterTerrainType)
+            if (ReadTerrainType(world->terrainView->terrainGrid, sampleX, sampleY) == DeepWaterLayer)
                 return true;
         }
     }

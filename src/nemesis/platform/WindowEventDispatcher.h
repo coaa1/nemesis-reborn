@@ -15,7 +15,7 @@ class WindowEventDispatcher : public CObject
 public:
     virtual ~WindowEventDispatcher();
     virtual unsigned int ProcessEvents();
-    virtual void PrepareOrDispatchType8Event(unsigned int notificationCode, unsigned int firstParameter, unsigned int secondParameter, void* outputEvent);
+    virtual void RaiseDispatcherEvent(unsigned int notificationCode, unsigned int firstParameter, unsigned int secondParameter, void* outputEvent);
     virtual void RequestQuit();
     virtual void* Clone();
     virtual void RemoveAndDestroyChild(void* child);

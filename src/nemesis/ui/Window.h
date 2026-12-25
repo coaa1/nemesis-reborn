@@ -162,7 +162,7 @@ class PlatformWindow : public CObject
 public:
     virtual ~PlatformWindow();
     virtual void Update();
-    virtual void PrepareOrDispatchType9Event(unsigned int eventCode, unsigned int firstParameter, unsigned int secondParameter, void* outputEvent);
+    virtual void RaiseWindowEvent(unsigned int eventCode, unsigned int firstParameter, unsigned int secondParameter, void* outputEvent);
     virtual const char* ConfigureBackingBitmap(int format);
     virtual unsigned int Show();
     virtual unsigned int Destroy();

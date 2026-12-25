@@ -1,10 +1,7 @@
 #pragma once
 #include "base/ValueHeap.h"
-#include "graphics/Image.h"
 #include "world/DecorObject.h"
-#include "platform/Win32.h"
 
-class CImage;
 struct TaggedCallbackEntry;
 struct TaggedRecord;
 class TaggedRecordQueue;
@@ -61,17 +58,6 @@ public:
     TaggedCallbackEntry* auxiliaryEntries;
     short auxiliaryCapacity;
     short auxiliaryCount;
-};
-
-// Packed heap element containing four unsigned integers and one unsigned short.
-struct HeapEntry18
-{
-
-    const char* text;
-    CImage* image;
-    unsigned short flags;
-    SYSTEMTIME* modificationTime;
-    char* noteKey;
 };
 
 // A tagged record whose leading argument is a direct callback.

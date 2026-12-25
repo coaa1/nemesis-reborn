@@ -665,7 +665,7 @@ enum
     ScriptInteger = 1,
     ScriptPosition = 6,
     ScriptBoolean = 7,
-    ScriptType11 = 11,
+    ScriptText = 11,
     ScriptObject = 20,
     ScriptHero = 24,
     ScriptSettlement = 27,
@@ -724,7 +724,7 @@ struct HeroStatAdjustment
 {
     int statIndex;
     int total;
-    int optionalValue54;
+    int durationOverride;
 };
 
 const HeroStatAdjustment HeroStatAdjustments[] =
@@ -3436,7 +3436,7 @@ int RegisterUnitScriptFunctions(ScriptBindingRegistry* registry)
         ScriptObject, 1, ScriptUnit);
     RegisterScriptFunction(registry, ScriptCallbackAddress(Script_Unit_BestTargetInSquadSight_2), 
         "Unit::BestTargetInSquadSight", 
-        ScriptObject, 2, ScriptUnit, ScriptType11);
+        ScriptObject, 2, ScriptUnit, ScriptText);
     RegisterScriptFunction(registry, ScriptCallbackAddress(Script_Unit_BestTargetForPos), 
         "Unit::BestTargetForPos", 
         ScriptObject, 1, ScriptUnit);
@@ -3620,7 +3620,7 @@ int Script_EqualHeroes(ScriptStack& stack)
         EntityResource* resource = definition->GetEntityResource();
         for (const HeroStatAdjustment& adjustment : HeroStatAdjustments)
         {
-            RescaleHeroStatDistribution(resource, adjustment.statIndex, adjustment.total, adjustment.optionalValue54);
+            RescaleHeroStatDistribution(resource, adjustment.statIndex, adjustment.total, adjustment.durationOverride);
         }
     }
     return 0;

@@ -1114,7 +1114,7 @@ const char* RandomMapSettlementLibrary::PlaceSettlementTemplate(
                 sourceY <= 0 || sourceY > static_cast<int>(terrainGrid.height) ||
                 ReadSettlementTerrain(terrainGrid, sourceX, sourceY) == UnspecifiedTerrain)
             {
-                if (IsNearTerrainType13Boundary(destinationX, destinationY))
+                if (IsNearDeepWaterEdge(destinationX, destinationY))
                 {
                     WriteSettlementTerrain(g_world->terrainView->terrainGrid, destinationX, destinationY,
                                            BoundaryTerrain);

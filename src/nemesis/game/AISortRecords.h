@@ -6,8 +6,8 @@ class CVXScriptObj;
 class CVXUnit;
 
 #pragma pack(push, 2)
-// Unsigned payload, unidentified object pointer, and signed same-object ordering key.
-struct SortRecord12
+// A siege builder paired with a target and their squared distance, sorted by target then distance.
+struct BuilderAssignment
 {
 
     CVXUnit* builder;
@@ -15,8 +15,8 @@ struct SortRecord12
     int distanceSquared;
 };
 
-// Unsigned payload paired with a signed sorting key.
-struct SortRecord8
+// A squad considered for recruitment with its reserve region and score, sorted by descending score.
+struct RecruitCandidate
 {
 
     unsigned short squadId;

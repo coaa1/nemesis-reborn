@@ -197,7 +197,7 @@ int CalculateCombatDamage(
     }
     else
     {
-        if (maximumDamageTerrain || g_isGlobalSpellType5Active)
+        if (maximumDamageTerrain || g_isBloodlustActive)
         {
             scaledDamage = attackingObject->maxattack * scale;
         }

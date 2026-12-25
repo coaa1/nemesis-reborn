@@ -665,12 +665,12 @@ bool __stdcall CompareFileModificationTimesDescending(SListItem first, SListItem
     return left->wSecond > right->wSecond;
 }
 
-TwoStringRecord40::TwoStringRecord40(const TwoStringRecord40& source)
+SpecialDisplayMapEntry::SpecialDisplayMapEntry(const SpecialDisplayMapEntry& source)
     : key(source.key),
-      leadingValue(source.leadingValue),
-      firstString(source.firstString),
-      secondString(source.secondString),
-      firstTrailingValue(source.firstTrailingValue),
-      secondTrailingValue(source.secondTrailingValue)
+      imageResource(source.imageResource),
+      textKey(source.textKey),
+      helpTopic(source.helpTopic),
+      firstConfiguredValue(source.firstConfiguredValue),
+      secondConfiguredValue(source.secondConfiguredValue)
 {
 }

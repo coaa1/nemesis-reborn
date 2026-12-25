@@ -1,5 +1,4 @@
 #pragma once
-#include "stl/string.h"
 #include "stl/vector.h"
 #include "base/Geometry.h"
 #include "game/TownHall.h"
@@ -41,22 +40,6 @@ public:
     int hoveredInnIndex;
     unsigned int innTransparentColor;
     unsigned int mapTransparentColor;
-};
-
-// Unidentified record containing three scalar words followed by four strings.
-class StringRecord60
-{
-public:
-    StringRecord60(const StringRecord60& source);
-    StringRecord60* Assign(const StringRecord60* source);
-
-    int x;
-    int y;
-    int state;
-    stl::string strings;
-    stl::string displayName;
-    stl::string mapFolder;
-    stl::string mapName;
 };
 #pragma pack(pop)
 

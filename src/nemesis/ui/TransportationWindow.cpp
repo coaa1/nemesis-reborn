@@ -369,21 +369,3 @@ void CloseTransportationWindow()
         g_transportationWindow = nullptr;
     }
 }
-
-StringRecord60::StringRecord60(const StringRecord60& source)
-    : x(source.x), y(source.y), state(source.state), strings(source.strings), displayName(source.displayName),
-      mapFolder(source.mapFolder), mapName(source.mapName)
-{
-}
-
-StringRecord60* StringRecord60::Assign(const StringRecord60* source)
-{
-    x = source->x;
-    y = source->y;
-    state = source->state;
-    strings = source->strings;
-    displayName = source->displayName;
-    mapFolder = source->mapFolder;
-    mapName = source->mapName;
-    return this;
-}

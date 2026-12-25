@@ -1,10 +1,12 @@
 #pragma once
 #include "stl/string.h"
+#include "graphics/Bitmap.h"
 #include "graphics/Image.h"
 #include "ui/Button.h"
 #include "ui/Dialog.h"
 #include "ui/List.h"
 
+class CBitmap;
 class CBitmapImage;
 class CUIImgButton;
 class CUISList;
@@ -36,18 +38,18 @@ public:
     CUIImgButton* previewControl;
 };
 
-// Integer-keyed record containing two strings and three unidentified scalar members.
-class TwoStringRecord40
+// Value of the specials map: a special id and its SpecialDisplayEntry (image, text key, help topic, two configured values).
+class SpecialDisplayMapEntry
 {
 public:
-    TwoStringRecord40(const TwoStringRecord40& source);
+    SpecialDisplayMapEntry(const SpecialDisplayMapEntry& source);
 
     int key;
-    unsigned int leadingValue;
-    stl::string firstString;
-    stl::string secondString;
-    unsigned int firstTrailingValue;
-    unsigned int secondTrailingValue;
+    CBitmap* imageResource;
+    stl::string textKey;
+    stl::string helpTopic;
+    int firstConfiguredValue;
+    int secondConfiguredValue;
 };
 #pragma pack(pop)
 

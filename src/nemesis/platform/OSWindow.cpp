@@ -68,7 +68,7 @@ struct CompositionPositionArguments
 };
 }
 
-void PlatformWindow::PrepareOrDispatchType9Event(
+void PlatformWindow::RaiseWindowEvent(
     unsigned int eventCode, unsigned int firstParameter, unsigned int secondParameter, void* outputEvent)
 {
     NativeWindowEvent localEvent;
@@ -517,7 +517,7 @@ void OSWindow::Update()
         if (!NotifyAndTestOwnerLookup(&cursorPosition))
         {
             captureState = 0;
-            PrepareOrDispatchType9Event(MouseCaptureLostEvent, 0, 0, nullptr);
+            RaiseWindowEvent(MouseCaptureLostEvent, 0, 0, nullptr);
         }
     }
     PlatformWindow::Update();

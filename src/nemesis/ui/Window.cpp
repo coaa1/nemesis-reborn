@@ -1583,7 +1583,7 @@ PlatformWindow::~PlatformWindow()
     {
         dispatcher->eventSink->ClearMatchingArguments(reinterpret_cast<int>(this));
         NativeWindowEvent event;
-        PlatformWindow::PrepareOrDispatchType9Event(WindowDestroyedEvent, 0, 0, &event);
+        PlatformWindow::RaiseWindowEvent(WindowDestroyedEvent, 0, 0, &event);
         dispatcher->eventSink->ProcessText(reinterpret_cast<short*>(&event));
     }
     if (backingBitmap)
@@ -1598,7 +1598,7 @@ void PlatformWindow::Update()
 {
     if (dispatcher && dispatcher->eventSink)
     {
-        PrepareOrDispatchType9Event(0, 0, 0, nullptr);
+        RaiseWindowEvent(0, 0, 0, nullptr);
     }
 }
 
@@ -1676,7 +1676,7 @@ unsigned int PlatformWindow::Destroy()
         delete backingBitmap;
         backingBitmap = nullptr;
     }
-    PrepareOrDispatchType9Event(WindowClosedEvent, 0, 0, nullptr);
+    RaiseWindowEvent(WindowClosedEvent, 0, 0, nullptr);
     return 0;
 }
 
@@ -1719,7 +1719,7 @@ int PlatformWindow::SetBounds(const Rect16* bounds, int apply)
 
     TrackWindowDimensions(*this, localBounds);
     WindowEvent notification;
-    PrepareOrDispatchType9Event(0x900, 0, 0, &notification);
+    RaiseWindowEvent(0x900, 0, 0, &notification);
     if (changed && dispatcher && dispatcher->eventSink)
         dispatcher->eventSink->ProcessText(reinterpret_cast<short*>(&notification));
     return result;
@@ -1864,7 +1864,7 @@ const char* PlatformWindow::SetPalette(CPalette* source, unsigned int destinatio
     if (sourceColors)
         UnlockMemory(source->colorsHandle);
 
-    PrepareOrDispatchType9Event(PaletteChangedNotification, 0, 0, nullptr);
+    RaiseWindowEvent(PaletteChangedNotification, 0, 0, nullptr);
     return nullptr;
 }
 

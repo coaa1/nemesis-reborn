@@ -11,8 +11,8 @@ struct IntPair
     int y;
 };
 
-// Sortable record with a float comparison key at byte offset eight.
-struct Record16FloatSortEntry
+// A polygon edge for the scanline filler, sorted by its current x.
+struct PolygonEdgeByX
 {
 
     int startY;
@@ -21,8 +21,8 @@ struct Record16FloatSortEntry
     float step;
 };
 
-// Sortable record with a signed integer comparison key at byte offset zero.
-struct Record16IntegerSortEntry
+// A polygon edge for the scanline filler, sorted by the row it starts on.
+struct PolygonEdgeByStartY
 {
 
     int startY;

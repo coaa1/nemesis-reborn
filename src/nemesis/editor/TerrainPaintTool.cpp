@@ -164,8 +164,8 @@ enum TerrainPaintConstants
     TerrainRepairMargin = 128,
     TerrainBrushDistanceStride = 21,
     TerrainProjectionMargin = 255,
-    TerrainType12 = 12,
-    TerrainType13 = 13,
+    ShallowWaterLayer = 12,
+    DeepWaterLayer = 13,
     TerrainHeightClearingCategory = 4
 };
 
@@ -505,7 +505,7 @@ void TerrainPaintTool::PaintTerrain(int x, int y)
     dirty.top += y - center.y;
     dirty.bottom += y - center.y;
 
-    if (selectedTerrainIndex != TerrainType13 && selectedTerrainIndex != TerrainType12)
+    if (selectedTerrainIndex != DeepWaterLayer && selectedTerrainIndex != ShallowWaterLayer)
     {
         for (int dx = -radius; dx <= radius; ++dx)
         {
@@ -548,10 +548,10 @@ void TerrainPaintTool::PaintTerrain(int x, int y)
                             continue;
                         if (neighborY >= height)
                             break;
-                        if (ReadTerrainCell(g_world->terrainView->terrainGrid, neighborX, neighborY) == TerrainType13
-                            && !IsSurroundedByTerrainTypes12Or13(neighborX, neighborY))
+                        if (ReadTerrainCell(g_world->terrainView->terrainGrid, neighborX, neighborY) == DeepWaterLayer
+                            && !IsSurroundedByWater(neighborX, neighborY))
                         {
-                            WriteTerrainCell(g_world->terrainView->terrainGrid, neighborX, neighborY, TerrainType12);
+                            WriteTerrainCell(g_world->terrainView->terrainGrid, neighborX, neighborY, ShallowWaterLayer);
                             ExpandTerrainRepairBounds(dirty, neighborX, neighborY);
                         }
                     }
@@ -577,15 +577,15 @@ void TerrainPaintTool::PaintTerrain(int x, int y)
                     break;
                 if (g_decorBrushDistances[dx * TerrainBrushDistanceStride + dy] > radius)
                     continue;
-                if (selectedTerrainIndex != TerrainType13
-                    || ReadTerrainCell(g_world->terrainView->terrainGrid, tileX, tileY) != TerrainType13)
+                if (selectedTerrainIndex != DeepWaterLayer
+                    || ReadTerrainCell(g_world->terrainView->terrainGrid, tileX, tileY) != DeepWaterLayer)
                 {
-                    WriteTerrainCell(g_world->terrainView->terrainGrid, tileX, tileY, TerrainType12);
+                    WriteTerrainCell(g_world->terrainView->terrainGrid, tileX, tileY, ShallowWaterLayer);
                 }
             }
         }
         const bool overrideSurroundingTest = g_keyboardInput->IsKeyDown(VK_SHIFT) != 0;
-        if (selectedTerrainIndex == TerrainType13)
+        if (selectedTerrainIndex == DeepWaterLayer)
         {
             for (int dx = -radius; dx <= radius; ++dx)
             {
@@ -603,10 +603,10 @@ void TerrainPaintTool::PaintTerrain(int x, int y)
                         break;
                     if (g_decorBrushDistances[dx * TerrainBrushDistanceStride + dy] > radius)
                         continue;
-                    if (ReadTerrainCell(g_world->terrainView->terrainGrid, tileX, tileY) != TerrainType13
-                        && (IsSurroundedByTerrainTypes12Or13(tileX, tileY) || overrideSurroundingTest))
+                    if (ReadTerrainCell(g_world->terrainView->terrainGrid, tileX, tileY) != DeepWaterLayer
+                        && (IsSurroundedByWater(tileX, tileY) || overrideSurroundingTest))
                     {
-                        WriteTerrainCell(g_world->terrainView->terrainGrid, tileX, tileY, TerrainType13);
+                        WriteTerrainCell(g_world->terrainView->terrainGrid, tileX, tileY, DeepWaterLayer);
                     }
                 }
             }

@@ -92,7 +92,7 @@ public:
 
 void* CreateHero();
 int IsHeroObject(CVXMapObj* object, unsigned int context);
-void RescaleHeroStatDistribution(EntityResource* resource, int statIndex, int newTotal, int optionalValue54);
+void RescaleHeroStatDistribution(EntityResource* resource, int statIndex, int newTotal, int durationOverride);
 
 extern const char* g_heroClassName;
 extern int g_armyExperienceDivider;

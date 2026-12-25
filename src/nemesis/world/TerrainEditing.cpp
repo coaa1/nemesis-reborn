@@ -60,11 +60,11 @@ const int HeightEditRowLength = 1024;
 const int TerrainNeighborRadius = 4;
 const int NoRedrawBoundary = -1;
 
-enum TerrainType
+enum TerrainLayer
 {
-    TerrainType11 = 11,
-    TerrainType12 = 12,
-    TerrainType13 = 13
+    ShoreRocksLayer = 11,
+    ShallowWaterLayer = 12,
+    DeepWaterLayer = 13
 };
 
 template<class Grid>
@@ -126,10 +126,10 @@ void AdjustNearbyTerrainTypes(unsigned int cellX, unsigned int cellY)
                 continue;
             if (static_cast<int>(neighborY) >= world->bounds.bottom - world->bounds.top + 1)
                 break;
-            if (ReadGridByte(world->terrainView->terrainGrid, neighborX, neighborY, 6) == TerrainType13)
+            if (ReadGridByte(world->terrainView->terrainGrid, neighborX, neighborY, 6) == DeepWaterLayer)
             {
-                if (!IsSurroundedByTerrainTypes12Or13(static_cast<int>(neighborX), static_cast<int>(neighborY)))
-                    WriteGridByte(g_world->terrainView->terrainGrid, neighborX, neighborY, 6, TerrainType12);
+                if (!IsSurroundedByWater(static_cast<int>(neighborX), static_cast<int>(neighborY)))
+                    WriteGridByte(g_world->terrainView->terrainGrid, neighborX, neighborY, 6, ShallowWaterLayer);
             }
             world = g_world;
         }
@@ -460,9 +460,9 @@ void ApplyTerrainHeightEdits(Rect32* area, int updateNeighbors)
                      cellY += TerrainCellSize)
                 {
                     const unsigned int terrainType = ReadGridByte(world->terrainView->terrainGrid, cellX, cellY, 6);
-                    if (terrainType != TerrainType13 && terrainType != TerrainType12)
+                    if (terrainType != DeepWaterLayer && terrainType != ShallowWaterLayer)
                         continue;
-                    WriteGridByte(world->terrainView->terrainGrid, cellX, cellY, 6, TerrainType11);
+                    WriteGridByte(world->terrainView->terrainGrid, cellX, cellY, 6, ShoreRocksLayer);
                     AdjustNearbyTerrainTypes(cellX, cellY);
                     world = g_world;
                 }

@@ -102,4 +102,4 @@ extern stl::string g_spellSetupFifthTranslatedText;
 extern stl::string g_spellSetupSixthTranslatedText;
 extern stl::string g_spellSetupSeventhTranslatedText;
 extern stl::string g_spellSetupEighthTranslatedText;
-extern int g_isGlobalSpellType5Active;
+extern int g_isBloodlustActive;

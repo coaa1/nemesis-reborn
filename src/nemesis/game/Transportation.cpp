@@ -223,3 +223,21 @@ TransportationInn::~TransportationInn()
 TransportationInn::TransportationInn()
 {
 }
+
+TransportationInn::TransportationInn(const TransportationInn& source)
+    : x(source.x), y(source.y), state(source.state), name(source.name), displayName(source.displayName),
+      mapFolder(source.mapFolder), mapName(source.mapName)
+{
+}
+
+TransportationInn* TransportationInn::Assign(const TransportationInn* source)
+{
+    x = source->x;
+    y = source->y;
+    state = source->state;
+    name = source->name;
+    displayName = source->displayName;
+    mapFolder = source->mapFolder;
+    mapName = source->mapName;
+    return this;
+}
