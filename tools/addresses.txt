@@ -38,6 +38,7 @@
 ?GetMemoryPool@@YAPAVCPtrPool@@XZ                                                                                                     0041bd40    # class CPtrPool * __cdecl GetMemoryPool(void)
 ??0CMemoryDC@@QAE@PAVCBitmap@@@Z                                                                                                      0041d690    # public: __thiscall CMemoryDC::CMemoryDC(class CBitmap *)
 ?CopyMemory@@YAXPAXPBXI@Z                                                                                                             0041f1a0    # void __cdecl CopyMemory(void *,void const *,unsigned int)
+?MultiplyDivide@@YAHHHH@Z                                                                                                             004202c0    # int __cdecl MultiplyDivide(int,int,int)
 ?SetBounds@PlatformWindow@@UAEHPBVRect16@@H@Z                                                                                         00427350    # public: virtual int __thiscall PlatformWindow::SetBounds(class Rect16 const *,int)
 ?ShowUtf8MessageBox@@YAHPBD0I@Z                                                                                                       00432410    # int __cdecl ShowUtf8MessageBox(char const *,char const *,unsigned int)
 ?GetSelectedIndex@CUIComboBox@@QAEIXZ                                                                                                 004351e0    # public: unsigned int __thiscall CUIComboBox::GetSelectedIndex(void)
@@ -61,8 +62,6 @@
 ?ScalePointToZoomMap@ZoomMapView@@QAEPAVPoint32@@PAV2@PBV2@@Z                                                                         00456b50    # public: class Point32 * __thiscall ZoomMapView::ScalePointToZoomMap(class Point32 *,class Point32 const *)
 ?FindTerrainLayerBoundaryDown@@YG_NPAVPoint32@@H@Z                                                                                    00456df0    # bool __stdcall FindTerrainLayerBoundaryDown(class Point32 *,int)
 ?DestroyZoomMap@CVXBasicGame@@SAXXZ                                                                                                   004576a0    # public: static void __cdecl CVXBasicGame::DestroyZoomMap(void)
-?BuildProjectedWorldCircleOutline@@YAXHHHPAV?$vector@VPoint32@@V?$allocator@VPoint32@@@stl@@@stl@@@Z                                  0046c990    # void __cdecl BuildProjectedWorldCircleOutline(int,int,int,class stl::vector<class Point32,class stl::allocator<class Point32> > *)
-?DrawProjectedWorldCircleOutline@@YAXPAXHHHH@Z                                                                                        0046d0b0    # void __cdecl DrawProjectedWorldCircleOutline(void *,int,int,int,int)
 ?Draw@TerrainView@@QAEXPAX@Z                                                                                                          00476110    # public: void __thiscall TerrainView::Draw(void *)
 ?DrawProjectedTerrainStrip@TerrainView@@QAEXPAVCBitmap@@HHHHHH@Z                                                                      00476150    # public: void __thiscall TerrainView::DrawProjectedTerrainStrip(class CBitmap *,int,int,int,int,int,int)
 ?IsTerrainAnimated@TerrainView@@QAEHII@Z                                                                                              00477880    # public: int __thiscall TerrainView::IsTerrainAnimated(unsigned int,unsigned int)
@@ -209,6 +208,7 @@ _stl_pool_chunk_end                                                             
 [library]
 __chkstk    0070aab0
 _exit       0070abd6
+__alldiv    0070c460
 __stricmp   0070da00
 
 [imports]
@@ -248,6 +248,7 @@ __imp__ShowWindow@8              00735370
 __imp__SetFocus@4                00735374
 
 [replace]
+?DrawLine@CMemoryDC@@UAEXHHHHIH@Z                                              0041dbd0    # public: virtual void __thiscall CMemoryDC::DrawLine(int,int,int,int,unsigned int,int)
 ?Draw@CUIButton@@UAEXPAXPAVRect16@@@Z                                          00434a50    # public: virtual void __thiscall CUIButton::Draw(void *,class Rect16 *)
 ?LoadControlProperties@@YAPBDPAPAVCWindow@@PAV1@PAVTemplatePropertyReader@@@Z  0043d300    # char const * __cdecl LoadControlProperties(class CWindow * *,class CWindow *,class TemplatePropertyReader *)
 ?LoadFromFile@InterfaceDialog@@UAEPBDPBD00I@Z                                  004430d0    # public: virtual char const * __thiscall InterfaceDialog::LoadFromFile(char const *,char const *,char const *,unsigned int)
