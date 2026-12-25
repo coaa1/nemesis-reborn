@@ -1154,7 +1154,6 @@ void CUITree::DrawNodeRow(void* surface, void* node, int depth, int row)
     DrawNode(node, surface, right, top);
 }
 
-// Compiler gap: not proven equal to the original (different: 108 of 269 trials agree. First difference: call #3 to 00000000: stack argument 3 is 0x10040000 in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 void CUITree::Draw(void* renderer, Rect16* bounds)
 {
     if (!expandCollapseImage)
@@ -1175,13 +1174,13 @@ void CUITree::Draw(void* renderer, Rect16* bounds)
         int sourceX = (nodeExpansionPending - 1) * expandCollapseImage->width / expandCollapseFrameCount;
         int width = static_cast<unsigned short>(target.right - target.left) + 1;
         int height = static_cast<unsigned short>(target.bottom - target.top) + 1;
-        drawingContext->DrawBitmapRegion(expandCollapseImage, target.left, target.top, width, height, sourceX, 0,
+        drawingContext->DrawBitmapRegion(expandCollapseImage, target.left, static_cast<unsigned short>(target.top), width, height, sourceX, 0,
             imageTint, 0);
     }
 
     void* node = firstVisibleNode;
     unsigned short depth = firstVisibleNodeDepth;
-    for (unsigned short row = 1; node && row <= pageRows; ++row)
+    for (unsigned short row = 1; node && row < static_cast<unsigned int>(pageRows) + 1u; ++row)
     {
         DrawNodeRow(renderer, node, depth, row);
         node = GetNextVisibleNode(node, &depth);

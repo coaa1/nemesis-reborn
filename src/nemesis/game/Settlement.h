@@ -66,8 +66,8 @@ public:
     void SetLastAttackTime(unsigned int time);
     unsigned int GetBuildingAttackRate();
     unsigned int GetBuildingAttackCooldown();
-    void NotifyUnitAdded(unsigned int unitId);
-    void NotifyUnitRemoved(unsigned int unitId);
+    void NotifyUnitAdded(unsigned short unitId);
+    void NotifyUnitRemoved(unsigned short unitId);
     void CollectObjects(bool includeUnits, bool includeSurroundingObjects, ScriptClassDefinition* filter, ScriptObjectList* output);
     unsigned int GetPlayerId();
     stl::deque<unsigned short>& GetAreaObjectIds()
@@ -152,6 +152,14 @@ public:
     unsigned int objectMask;
     ScriptClassDefinition* militaryClass;
     int* count;
+};
+
+// Position of a settlement paired with the race that owns it.
+struct SettlementRaceOrigin
+{
+
+    Point32 position;
+    unsigned int race;
 };
 #pragma pack(pop)
 

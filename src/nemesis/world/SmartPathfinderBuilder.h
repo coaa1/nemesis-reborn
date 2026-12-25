@@ -82,6 +82,15 @@ struct PathTileFlagView
 
     PathAreaGrid* grid;
 };
+
+// A tile queued by the region flood fill with the distance it was reached at.
+struct RegionBuildTile
+{
+
+    int x;
+    int y;
+    unsigned int distance;
+};
 #pragma pack(pop)
 
 void BeginSmartPathfinderBuild();

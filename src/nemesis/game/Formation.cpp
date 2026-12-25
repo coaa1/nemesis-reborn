@@ -1351,8 +1351,10 @@ void CVXFormObj::PlaceSample(Point32 position, Point32 direction)
         PrintIndentedDebugLog(GetHeroDebugLog(owner), "CVXFormObj :: UpdateRebuild\n");
         stl::vector<CVXUnit*> units = pendingUnits;
         RebuildLayout();
-        for (CVXUnit* unit : units)
+        // The original steps through the copy until it meets its end, rather than counting the units first.
+        for (stl::vector<CVXUnit*>::iterator volatile current = units.begin(); current != units.end(); ++current)
         {
+            CVXUnit* unit = *current;
             CVXCmd* command = DispatchCommandBySignatureType(unit, "form_move", NoCommandTarget);
             unit->CVXScriptObj::GiveCommand(command, true);
         }
@@ -1509,7 +1511,6 @@ void CVXFormObj::UpdateMinSpeed(int forceUpdate)
     RefreshFormationMinSpeed(*this, forceUpdate != 0);
 }
 
-// Compiler gap: not proven equal to the original (different: 44 of 52 trials agree. First difference: original: return ; rebuilt: fault access to 0x1000 (after 0 calls)). The game runs the original machine code for this function.
 void CVXFormObj::CollectUnits(stl::vector<CVXUnit*>* output, unsigned int mode)
 {
     if (mode == AllFormationUnits || mode == AssignedFormationUnits)
@@ -1523,9 +1524,7 @@ void CVXFormObj::CollectUnits(stl::vector<CVXUnit*>* output, unsigned int mode)
 
     if ((mode == AllFormationUnits || mode == PendingFormationUnits) && !pendingUnits.empty())
     {
-        const unsigned int collectedCount = output->size();
-        output->insert(output->end(), pendingUnits.size(), nullptr);
-        stl::copy(pendingUnits.begin(), pendingUnits.end(), output->begin() + collectedCount);
+        output->insert(output->end(), pendingUnits.begin(), pendingUnits.end());
     }
 }
 
@@ -1721,8 +1720,10 @@ void CVXFormObj::UpdateMove()
         PrintIndentedDebugLog(GetHeroDebugLog(owner), "CVXFormObj :: UpdateRebuild\n");
         const stl::vector<CVXUnit*> units = pendingUnits;
         RebuildLayout();
-        for (CVXUnit* unit : units)
+        // The original steps through the copy until it meets its end, rather than counting the units first.
+        for (stl::vector<CVXUnit*>::const_iterator volatile current = units.begin(); current != units.end(); ++current)
         {
+            CVXUnit* unit = *current;
             CVXCmd* command = DispatchCommandBySignatureType(unit, "form_move", NoCommandTarget);
             unit->CVXScriptObj::GiveCommand(command, 1);
         }
@@ -1979,7 +1980,7 @@ void CVXFormObj::Persist(CVXPersistStream* stream)
     stream->SerializeHandle(&blocking_gate, "blocking_gate");
 }
 
-// Compiler gap: not proven equal to the original (different: 33 of 56 trials agree. First difference: call #68: original calls 00487b60, rebuilt calls 00487c60). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 21 of 23 trials agree. First difference: call #68: original calls 00487b60, rebuilt calls 00487c60). The game runs the original machine code for this function.
 void PersistFormations(CVXPersistStream* archive)
 {
     PersistTagScope outer(archive, "formations");

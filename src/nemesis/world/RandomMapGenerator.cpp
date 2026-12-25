@@ -1065,11 +1065,6 @@ float InverseDistanceInfluence(int mapWidth, int deltaX, int deltaY)
 
 const int kRandomMapPlayerCount = 8;
 
-struct PlayerPlacementScoreSet
-{
-    float values[kRandomMapPlayerCount];
-};
-
 const int kPlacementTileSize = 32;
 const int kPlacementMarginTiles = 2;
 const int kDefaultPlacementMarginTiles = 10;

@@ -88,13 +88,13 @@ Rect16 MakeDebugMarker(int screenX, int screenY, int negativeExtent, int positiv
 
 bool IsRegionBoundary(int x, int y, unsigned short regionIndex)
 {
-    return static_cast<unsigned short>(CVXGlobalAI::GetGaikaAtPosition(
+    return static_cast<unsigned short>(g_globalAI->GetGaikaAtPosition(
                ClampRegionNeighbor(x - DebugCellSize, g_world->bounds.right), y)) != regionIndex ||
-           static_cast<unsigned short>(CVXGlobalAI::GetGaikaAtPosition(
+           static_cast<unsigned short>(g_globalAI->GetGaikaAtPosition(
                ClampRegionNeighbor(x + DebugCellSize, g_world->bounds.right), y)) != regionIndex ||
-           static_cast<unsigned short>(CVXGlobalAI::GetGaikaAtPosition(
+           static_cast<unsigned short>(g_globalAI->GetGaikaAtPosition(
                x, ClampRegionNeighbor(y - DebugCellSize, g_world->bounds.bottom))) != regionIndex ||
-           static_cast<unsigned short>(CVXGlobalAI::GetGaikaAtPosition(
+           static_cast<unsigned short>(g_globalAI->GetGaikaAtPosition(
                x, ClampRegionNeighbor(y + DebugCellSize, g_world->bounds.bottom))) != regionIndex;
 }
 
@@ -215,7 +215,7 @@ void DrawRegionDebugOverlay(void* renderer, Rect32* view)
 
             const int screenX = x - originX;
             const int screenY = ProjectMapY(y) - originY;
-            const unsigned int regionId = CVXGlobalAI::GetGaikaAtPosition(x, y);
+            const unsigned int regionId = g_globalAI->GetGaikaAtPosition(x, y);
             const unsigned short regionIndex = static_cast<unsigned short>(regionId);
             const unsigned int color = CalculateRegionDebugColor(regionIndex);
             Rect16 outer = MakeDebugMarker(

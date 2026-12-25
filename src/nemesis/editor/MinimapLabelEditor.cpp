@@ -517,7 +517,6 @@ void MinimapLabelDialog::SetMinimapImage(CBitmap* source)
     CUIDialog::CaptureLayoutReferenceAndNotifyChildren();
 }
 
-// Compiler gap: not proven equal to the original (different: 247 of 266 trials agree. First difference: call #14 to 004a0320: stack argument 3 is 0x1e in the original, 0x1d in the rebuilt). The game runs the original machine code for this function.
 int MinimapLabelDialog::Initialize()
 {
     CUIButton* minimapButton = static_cast<CUIButton*>(FindChildOfClass(MinimapButtonControlId, g_cUIButtonClassName));
@@ -546,7 +545,7 @@ int MinimapLabelDialog::Initialize()
         if (!minimapImage)
         {
             status->ModifyFlags(VisibleFlag, 0, 1);
-            BuildMiniMapFromTerrainAndObjects("", InvokeKeyboardInputRefresh);
+            BuildMiniMapFromTerrainAndObjects(kEmptyTextLiteral, InvokeKeyboardInputRefresh);
             editor->minimapNeedsRebuild = false;
         }
 
@@ -577,7 +576,7 @@ int MinimapLabelDialog::Initialize()
 
     status->ModifyFlags(VisibleFlag, 0, 1);
     status->SetText(reinterpret_cast<const unsigned char*>(
-        GetTranslatedStringData(g_gameLocalization->TranslateNoteText(MinimapBuildError, ""))), 1);
+        GetTranslatedStringData(g_gameLocalization->TranslateNoteText(MinimapBuildError, kEmptyTextLiteral))), 1);
     Rect16 area;
     FitWidthToText(area, status);
     MoveCenterTo(area, CenterOf(BoundsOf(this)));

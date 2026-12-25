@@ -266,7 +266,7 @@ void SetControlNumber(ItemTypePropertiesDialog& dialog, unsigned int controlId, 
 void ShowScriptSignature(ItemTypePropertiesDialog& dialog, int target)
 {
     CUITextW* control = FindTextControl(dialog, ItemPropertyScriptSignatureControl);
-    control->SetText(IsNewItemType(dialog) ? "" : GetItemScriptTypeSignature(target), 1);
+    control->SetText(IsNewItemType(dialog) ? kEmptyTextLiteral : GetItemScriptTypeSignature(target), 1);
 }
 
 void FillScriptTargetList(CUIComboBox& targetCombo)
@@ -278,7 +278,7 @@ void FillScriptTargetList(CUIComboBox& targetCombo)
     for (const char* label : targetLabels)
     {
         targetCombo.listControl->InsertItem(
-            AllocateStringCopy(g_gameLocalization->TranslateNoteText(label, "").c_str()), nullptr, 0, 0, AppendToList, 1);
+            AllocateStringCopy(g_gameLocalization->TranslateNoteText(label, kEmptyTextLiteral).c_str()), nullptr, 0, 0, AppendToList, 1);
     }
     targetCombo.listControl->destroyItemCallback = ReleaseAllocatedValue;
 }
@@ -319,7 +319,7 @@ stl::string CustomItemLabel(const stl::string& itemId)
     if (!itemId.empty())
         return itemId + suffix;
 
-    return GetTranslatedStringData(g_gameLocalization->TranslateNoteText("Unnamed", "")) + suffix;
+    return GetTranslatedStringData(g_gameLocalization->TranslateNoteText("Unnamed", kEmptyTextLiteral)) + suffix;
 }
 
 enum
@@ -393,12 +393,6 @@ enum
     noItemScript = 9,
     insertItemPlaceholder = 3
 };
-
-stl::string PrepareItemPlaceholderName(char* section)
-{
-    sprintf(section, "%citemtype%u", 'c', 0);
-    return g_gameLocalization->TranslateNoteText("New item type", "");
-}
 
 enum ItemTypeControlId
 {
@@ -605,10 +599,10 @@ void FormatItemTypeLabelWithSuffix(stl::string& label, const stl::string& id, co
     if (id.empty())
     {
         JoinTranslatedItemTypeLabel(label,
-            g_gameLocalization->TranslateNoteText(stl::string("Unnamed"), stl::string("")), suffix, true);
+            g_gameLocalization->TranslateNoteText(stl::string("Unnamed"), stl::string(kEmptyTextLiteral)), suffix, true);
         return;
     }
-    JoinTranslatedItemTypeLabel(label, g_gameLocalization->TranslateNoteText(id, stl::string("")), suffix, false);
+    JoinTranslatedItemTypeLabel(label, g_gameLocalization->TranslateNoteText(id, stl::string(kEmptyTextLiteral)), suffix, false);
 }
 
 void FormatItemTypeLabel(stl::string& label, const stl::string& id, int origin)
@@ -728,7 +722,7 @@ unsigned int AddCustomCopy(ItemDefinitionLibrary& sourceLibrary, int sourcePosit
 
 stl::string TranslateDefinitionId(const ItemDefinition& definition)
 {
-    return GetTranslatedStringData(g_gameLocalization->TranslateNoteText(definition.id, ""));
+    return GetTranslatedStringData(g_gameLocalization->TranslateNoteText(definition.id, kEmptyTextLiteral));
 }
 
 stl::string GetCustomDisplayName(const ItemDefinition& definition)
@@ -1043,7 +1037,7 @@ void ItemTypePropertiesDialog::UpdateActionButtons()
     compile->Invalidate(nullptr, 1);
 }
 
-// Compiler gap: not proven equal to the original (different: 51 of 136 trials agree. First difference: original: return ; rebuilt: fault access to 0xff707400 (after 19 calls)). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 62 of 186 trials agree. First difference: call #19 to 00000000: ecx is 0x20 in the original, 0x8 in the rebuilt). The game runs the original machine code for this function.
 void ItemTypePropertiesDialog::CreateCustomItemDefinition()
 {
     ItemDefinition* definition = new ItemDefinition;
@@ -1061,11 +1055,11 @@ void ItemTypePropertiesDialog::CreateCustomItemDefinition()
     displayName = text;
     if (displayName.empty())
     {
-        displayName = g_gameLocalization->TranslateNoteText("Unnamed", "").c_str();
+        displayName = g_gameLocalization->TranslateNoteText("Unnamed", kEmptyTextLiteral).c_str();
     }
     else if (g_customItemDefinitions->translations)
     {
-        displayName = g_customItemDefinitions->translations->TranslateNoteText(displayName, "");
+        displayName = g_customItemDefinitions->translations->TranslateNoteText(displayName, kEmptyTextLiteral);
     }
 
     itemTypeId = definition->index;
@@ -1092,13 +1086,10 @@ void ItemTypePropertiesDialog::CreateCustomItemDefinition()
     entry->definitionKind = definitionOrigin;
 
     CBrowser* browser = entry->GetBrowseToken();
-    ItemTypeBrowseable* placeholder = new ItemTypeBrowseable(
-        GetTranslatedStringData(PrepareItemPlaceholderName(text)), static_cast<const char*>(text),
-        0, customItemDefinitionOrigin);
-    CBrowseable* parentEntry = entry->GetParentBrowseable();
-    CBrowseable* registered = RegisterEditorObject(placeholder);
-    browser->InsertNode(static_cast<CUITreeBrowseable*>(registered),
-        static_cast<CUITreeBrowseable*>(parentEntry), insertItemPlaceholder);
+    browser->InsertNode(static_cast<CUITreeBrowseable*>(RegisterEditorObject(new ItemTypeBrowseable(
+            GetTranslatedStringData(g_gameLocalization->TranslateNoteText(kNewItemTypeCaption, kEmptyTextLiteral)),
+            FormatItemTypeSection(text, 0, customItemDefinitionOrigin), 0, customItemDefinitionOrigin))),
+        static_cast<CUITreeBrowseable*>(entry->GetParentBrowseable()), insertItemPlaceholder);
 
     ItemTypeBrowseableFactory factory(entry->GetBrowseToken(), definition, itemTypeId, definitionOrigin);
     InsertPropertyBrowserEntry("items", &factory, insertItemPlaceholder);
@@ -1108,7 +1099,7 @@ void ItemTypePropertiesDialog::CreateCustomItemDefinition()
     CUITextW* signature = static_cast<CUITextW*>(
         FindChildOfClass(scriptSignatureControlId, g_cUITextWClassName));
     signature->SetText(definitionOrigin == customItemDefinitionOrigin && itemTypeId == 0
-        ? "" : GetItemScriptTypeSignature(noItemScript), 1);
+        ? kEmptyTextLiteral : GetItemScriptTypeSignature(noItemScript), 1);
     CUITextW* position = static_cast<CUITextW*>(
         FindChildOfClass(scriptPositionControlId, g_cUITextWClassName));
     CUITextW* script = static_cast<CUITextW*>(FindChildOfClass(scriptTextControlId, g_cUITextWClassName));
@@ -1336,7 +1327,7 @@ void ItemTypePropertiesDialog::RestoreDefaultItemDefinition()
     CUITextW* signature = static_cast<CUITextW*>(FindChildOfClass(kScriptSignatureControlId, g_cUITextWClassName));
     if (definitionOrigin == kCustomItemDefinition && itemTypeId == 0)
     {
-        signature->SetText("", 1);
+        signature->SetText(kEmptyTextLiteral, 1);
     }
     else
     {

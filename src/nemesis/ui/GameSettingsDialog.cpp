@@ -1351,7 +1351,6 @@ void PopulateGameSettingOptions(stl::string settingName, CVXUIPlayerComboBox* co
     delete config;
 }
 
-// Compiler gap: not proven equal to the original (different: 115 of 180 trials agree. First difference: call #7: original calls 005cc490, rebuilt calls 004135b0). The game runs the original machine code for this function.
 char* GetGameSettingValueDescription(const char* settingName, const char* value)
 {
     IniFile* config = new IniFile(kSettingsSectionIndexSize, kSettingsEntryIndexSize, g_memoryPointerPool, 0);

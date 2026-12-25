@@ -237,7 +237,7 @@ void ReadStateColorWithInlineRed(char* source, char* token, PropertyColor& color
 enum
 {
     BitmapResource = 9,
-    Category10Resource = 10
+    FontFileResource = 10
 };
 
 template <class Resource>
@@ -1235,7 +1235,7 @@ void VisitMixedCategoryResourceSlots(CUIComboBox* control)
     }
     if (&control->fontOptions)
     {
-        ReleaseControlResource(Category10Resource, &control->fontOptions);
+        ReleaseControlResource(FontFileResource, &control->fontOptions);
     }
     if (&control->buttonImage)
     {

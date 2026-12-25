@@ -268,7 +268,7 @@ void PopulateProfileStatistics(CUISList* list, CUITextW* titleControl, PlayerPro
     {
         if (titleControl)
         {
-            titleControl->SetText("", 1);
+            titleControl->SetText(kEmptyTextLiteral, 1);
         }
         return;
     }
@@ -277,11 +277,11 @@ void PopulateProfileStatistics(CUISList* list, CUITextW* titleControl, PlayerPro
         titleControl->SetText(profile->name.c_str(), 1);
     }
 
-    stl::string favoriteUnit("");
+    stl::string favoriteUnit(kEmptyTextLiteral);
     unsigned int favoriteCount = 0;
     profile->GetFavorite(&favoriteUnit, &favoriteCount);
 
-    stl::string raceName("");
+    stl::string raceName;
     const PlayerProfileStatistics& statistics = profile->statistics;
     const char* raceKey = GetProfileRaceKey(statistics.favoriteRace);
     if (raceKey)
@@ -296,7 +296,7 @@ void PopulateProfileStatistics(CUISList* list, CUITextW* titleControl, PlayerPro
     }
     const __int64 rating = statistics.totalScoreMultipliers / static_cast<__int64>(matchCount);
     {
-        stl::string militaryRating = g_gameLocalization->TranslateNoteText("military rating", "");
+        stl::string militaryRating = g_gameLocalization->TranslateNoteText("military rating", kEmptyTextLiteral);
         const char* ratingLabel = GetTranslatedStringData(militaryRating);
         const char* rankName = GetTranslatedStringData(statistics.rankName);
         const char* caption = GetTranslatedStringData(g_profileStatisticLabels[RankRow]);
@@ -307,7 +307,7 @@ void PopulateProfileStatistics(CUISList* list, CUITextW* titleControl, PlayerPro
 
     if (statistics.singlePlayerGames)
     {
-        stl::string won = g_gameLocalization->TranslateNoteText("won", "");
+        stl::string won = g_gameLocalization->TranslateNoteText("won", kEmptyTextLiteral);
         sprintf(g_profileStatisticRowBuffers[SinglePlayerGamesRow], "%s: %u (%d%% %s)",
             g_profileStatisticLabels[SinglePlayerGamesRow].c_str(), statistics.singlePlayerGames,
             statistics.singlePlayerWinPercent, won.c_str());
@@ -320,7 +320,7 @@ void PopulateProfileStatistics(CUISList* list, CUITextW* titleControl, PlayerPro
     list->InsertItem(g_profileStatisticRowBuffers[SinglePlayerGamesRow], 0, 0, 0, AllListItems, 1);
     if (statistics.multiplayerGames)
     {
-        stl::string won = g_gameLocalization->TranslateNoteText("won", "");
+        stl::string won = g_gameLocalization->TranslateNoteText("won", kEmptyTextLiteral);
         sprintf(g_profileStatisticRowBuffers[MultiplayerGamesRow], "%s: %u (%d%% %s)",
             g_profileStatisticLabels[MultiplayerGamesRow].c_str(), statistics.multiplayerGames,
             statistics.multiplayerWinPercent, won.c_str());
@@ -354,7 +354,7 @@ void PopulateProfileStatistics(CUISList* list, CUITextW* titleControl, PlayerPro
 
     if (!favoriteUnit.empty())
     {
-        stl::string translatedUnit = g_gameLocalization->TranslateNoteText(favoriteUnit, "");
+        stl::string translatedUnit = g_gameLocalization->TranslateNoteText(favoriteUnit, kEmptyTextLiteral);
         sprintf(g_profileStatisticRowBuffers[FavoriteUnitRow], "%s: %.50s",
             g_profileStatisticLabels[FavoriteUnitRow].c_str(), translatedUnit.c_str());
     }
@@ -368,7 +368,7 @@ void PopulateProfileStatistics(CUISList* list, CUITextW* titleControl, PlayerPro
 
     {
         stl::string food = g_gameLocalization->TranslateNoteText("food", "short form");
-        stl::string gold = g_gameLocalization->TranslateNoteText("gold", "");
+        stl::string gold = g_gameLocalization->TranslateNoteText("gold", kEmptyTextLiteral);
         const char* goldLabel = GetTranslatedStringData(gold);
         const char* caption = GetTranslatedStringData(g_profileStatisticLabels[ResourcesSpentRow]);
         sprintf(g_profileStatisticRowBuffers[ResourcesSpentRow], "%s: %I64d %s, %I64d %s",
@@ -390,7 +390,7 @@ void PopulateProfileStatistics(CUISList* list, CUITextW* titleControl, PlayerPro
     {
         stl::string level = g_gameLocalization->TranslateNoteText("Level", "maxlevel");
         const char* levelLabel = GetTranslatedStringData(level);
-        stl::string unit = g_gameLocalization->TranslateNoteText(statistics.secondaryLabel, "");
+        stl::string unit = g_gameLocalization->TranslateNoteText(statistics.secondaryLabel, kEmptyTextLiteral);
         const char* unitLabel = GetTranslatedStringData(unit);
         const char* caption = GetTranslatedStringData(g_profileStatisticLabels[MostExperiencedUnitRow]);
         sprintf(g_profileStatisticRowBuffers[MostExperiencedUnitRow], "%s: %.50s (%s %lu)",

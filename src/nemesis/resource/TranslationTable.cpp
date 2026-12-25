@@ -237,7 +237,7 @@ char* TranslationTable::TranslateInPlace(char* buffer, unsigned int bufferSize, 
     return buffer;
 }
 
-// Compiler gap: not proven equal to the original (different: 45 of 62 trials agree. First difference: call #5: original calls 0070aa80, rebuilt calls 00596ad0). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 39 of 58 trials agree. First difference: call #5: original calls 0070aa80, rebuilt calls 00596ad0). The game runs the original machine code for this function.
 stl::string TranslationTable::TranslateNoteText(stl::string input, stl::string suffix)
 {
     translationStatus = 0;

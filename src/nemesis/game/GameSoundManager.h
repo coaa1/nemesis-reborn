@@ -47,7 +47,7 @@ public:
 class GameSoundManager : public DirectMusicManager
 {
 public:
-    virtual /* void */ ~GameSoundManager();
+    virtual ~GameSoundManager();
     virtual DirectMusicPlayer* CreateDirectMusicChannel(unsigned int unused);
     virtual void HandleKeyEvent(int notification, DirectMusicPlayer* channel, MusicSegment* segment);
     virtual int CountOccupiedSoundEntriesByType(short type);

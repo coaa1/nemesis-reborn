@@ -73,7 +73,7 @@ class CVXSmartPathfinder : public CVXPathfinder, virtual public CObject
 public:
     virtual ~CVXSmartPathfinder();
     virtual void Persist(CVXPersistStream* stream);
-    virtual unsigned int FindPath(int x, int y, unsigned int directPathOption3, unsigned int directPathOption4, CVXUnit* unit, CVXPath* resultPath);
+    virtual unsigned int FindPath(int x, int y, unsigned int primaryClearance, unsigned int secondaryClearance, CVXUnit* unit, CVXPath* resultPath);
     virtual void RemoveObstacle(void* obstacle);
     virtual void AddObstacle(void* obstacle);
     virtual const char* GetClassName();

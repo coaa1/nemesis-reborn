@@ -425,18 +425,17 @@ void UpdateSquadGaikaAndInitializeRegionWord(unsigned int packedSquadId, unsigne
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 204 of 269 trials agree. First difference: call #2 to 006b30e0: stack argument 1 is 0x1001a500 in the original, 0xa500 in the rebuilt). The game runs the original machine code for this function.
 void DumpSquad(PackedSquadId squadId)
 {
     const unsigned int playerIndex = squadId.id & SquadPlayerMask;
     const unsigned int squadIndex = (squadId.id >> SquadIndexShift) & SquadIndexMask;
-    const char* strategyName = "<none>";
+    const char* strategyName = kNoSquadStrategyName;
     CVXAI* ai = g_game->players[playerIndex].ai;
     if (ai)
     {
         ArmySquad* squad = GetPlayerSquad(playerIndex, squadIndex);
-        unsigned int assignment = squad->GetAssignmentType();
-        if (!static_cast<unsigned short>(assignment))
+        unsigned short assignment = squad->GetAssignmentType();
+        if (!assignment)
         {
             assignment = squad->destinationGaika;
         }

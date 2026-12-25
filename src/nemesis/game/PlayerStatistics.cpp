@@ -474,7 +474,7 @@ const char* PlayerGameStatistics::ReadIni(const char* section, IniConfiguration*
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 57 of 126 trials agree. First difference: call #35: original calls 00000000, rebuilt calls 00487b60). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 69 of 163 trials agree. First difference: call #35: original calls 00000000, rebuilt calls 00487b60). The game runs the original machine code for this function.
 void PlayerGameStatistics::Serialize(CVXPersistStream* archive)
 {
     PersistTagScope scope(archive, "gamestats");
@@ -522,10 +522,10 @@ void PlayerGameStatistics::Serialize(CVXPersistStream* archive)
     {
         unsigned int count = goldSpentByClass.size();
         archive->SerializeInt(&count, "size");
-        for (const auto& entry : goldSpentByClass)
+        for (auto entry = goldSpentByClass.begin(); entry != goldSpentByClass.end(); ++entry)
         {
-            int gold = entry.second;
-            stl::string className(entry.first->className.c_str());
+            int gold = entry->second;
+            stl::string className(entry->first->className.c_str());
             archive->SerializeInt(&gold, "gold");
             archive->SerializeString(&className, "class");
         }

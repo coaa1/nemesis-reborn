@@ -155,7 +155,7 @@ void IncludeAnimationBounds(Rect32& bounds, const Rect32& local, int x, int y)
 }
 
 constexpr int firstDirectImageState = 28;
-constexpr int excludedImageKind = 4;
+constexpr int shadowImageKind = 4;
 constexpr int noOverlayColor = -1;
 
 int ClampAnimationIndex(int index, int lastIndex)
@@ -927,7 +927,7 @@ void CVXVisibleEntity::DrawAnimationFrame(void* target, VisibleSortNode* node, i
     image->DrawWithOptions(target, drawX, drawY, options);
 }
 
-int CVXVisibleEntity::HitTest(int pointX, int pointY, int* priority, int skipExcludedImages)
+int CVXVisibleEntity::HitTest(int pointX, int pointY, int* priority, int skipShadowImages)
 {
     const bool directImage = animationState >= firstDirectImageState;
     AnimationConfig* animation = directImage ? nullptr : resource->animations[animationState];
@@ -955,7 +955,7 @@ int CVXVisibleEntity::HitTest(int pointX, int pointY, int* priority, int skipExc
         }
 
         CVXImage* image = resource->images[imageIndex];
-        if (skipExcludedImages && image->imageKind == excludedImageKind)
+        if (skipShadowImages && image->imageKind == shadowImageKind)
             continue;
 
         if (directImage)

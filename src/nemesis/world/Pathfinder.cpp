@@ -828,14 +828,14 @@ void CVXTilePathfinder::SearchPath(int startX, int startY, unsigned int unusedPr
     AppendRoute(*path, endpoint);
 }
 
-unsigned int CVXTilePathfinder::FindPath(int x, int y, unsigned int directPathOption3,
-    unsigned int directPathOption4, CVXUnit* unit, CVXPath* resultPath)
+unsigned int CVXTilePathfinder::FindPath(int x, int y, unsigned int primaryClearance,
+    unsigned int secondaryClearance, CVXUnit* unit, CVXPath* resultPath)
 {
     CVXSPath* path = static_cast<CVXSPath*>(resultPath);
     path->points.erase(path->points.begin(), path->points.end());
     g_pathDestinationCandidates.PrepareForPathfinding();
     const Point32 start(x, y);
-    if (BuildDirectPathToNearestCandidate(start, directPathOption3, directPathOption4, unit, path))
+    if (BuildDirectPathToNearestCandidate(start, primaryClearance, secondaryClearance, unit, path))
     {
         return path->pathleft != 0;
     }
@@ -847,7 +847,7 @@ unsigned int CVXTilePathfinder::FindPath(int x, int y, unsigned int directPathOp
     *reference.word &= ~(1u << (reference.bitIndex & WordBitIndexMask));
 
     stl::vector<Point32> tilePath;
-    SearchPath(start.x, start.y, directPathOption3, directPathOption4, unit, &tilePath);
+    SearchPath(start.x, start.y, primaryClearance, secondaryClearance, unit, &tilePath);
     SmoothAndConvertPath(&tilePath, &path->points, SafeLinearize);
     path->points.push_back(Point32(g_tilePathEndpoint.x, static_cast<int>(g_tilePathEndpointY)));
     path->points.front() = start;

@@ -200,7 +200,6 @@ void* CVXUIOptions::CastTo(const char* className)
     return CUIDialog::CastTo(className);
 }
 
-// Compiler gap: not proven equal to the original (different: 203 of 269 trials agree. First difference: call #26: the local passed by address starts with 0x420007 in the original, 0x40007 in the rebuilt). The game runs the original machine code for this function.
 CVXUIOptions::CVXUIOptions(int mode)
     : InterfaceDialog(g_uiRootWindow),
       initialOptions{0, 0, 0, 1, 1, 1, 1, 1, defaultGameSpeed, defaultPercentage,
@@ -220,19 +219,21 @@ CVXUIOptions::CVXUIOptions(int mode)
     ModifyFlags(optionsDialogFlag, 0, 1);
     CVXUIOptions::Initialize();
 
-    CWindow* frame = static_cast<CWindow*>(FindChildOfClass(dialogFrameId, g_cWindowClassName));
-    Rect16 frameBounds;
-    frame->GetBounds(&frameBounds);
-    Point16 displayCenter = GetDisplayCenter();
-    short offsetX = displayCenter.x - (frameBounds.left + frameBounds.right) / 2;
-    short offsetY = displayCenter.y - (frameBounds.top + frameBounds.bottom) / 2;
+    {   // centre the dialog on the display
+        CWindow* frame = static_cast<CWindow*>(FindChildOfClass(dialogFrameId, g_cWindowClassName));
+        Rect16 frameBounds;
+        frame->GetBounds(&frameBounds);
+        Point16 displayCenter = GetDisplayCenter();
+        short offsetX = displayCenter.x - (frameBounds.left + frameBounds.right) / 2;
+        short offsetY = displayCenter.y - (frameBounds.top + frameBounds.bottom) / 2;
 
-    Rect16 dialogBounds;
-    CWindow::GetBounds(&dialogBounds);
-    OffsetOptionsBounds(dialogBounds, offsetX, offsetY);
-    if (!g_game)
-        OffsetOptionsBounds(dialogBounds, 0, menuDialogVerticalOffset);
-    CUIDialog::SetBounds(&dialogBounds, 1, 1);
+        Rect16 dialogBounds;
+        CWindow::GetBounds(&dialogBounds);
+        OffsetOptionsBounds(dialogBounds, offsetX, offsetY);
+        if (!g_game)
+            OffsetOptionsBounds(dialogBounds, 0, menuDialogVerticalOffset);
+        CUIDialog::SetBounds(&dialogBounds, 1, 1);
+    }
     PositionNamedControlsBesideDialogText(this, positioningArgument, adjacentTextControlId, adjacentTextParentId);
 
     RefreshOptionsFromRuntime();

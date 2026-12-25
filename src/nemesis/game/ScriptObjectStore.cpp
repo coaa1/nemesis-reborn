@@ -116,7 +116,7 @@ CVXMapObj* FindStoreBinObject(CVXMapObj* reference, stl::string name)
 {
     CVXMapObj* fallback = nullptr;
     PruneStoreBin();
-    auto& handles = g_scriptObjectStoreBin_8c6b30;
+    auto& handles = g_storeBinHandles;
     for (unsigned int index = 0; index < handles.size(); ++index)
     {
         auto* object = static_cast<CVXScriptObj*>(ResolveHandle(handles[index]));
@@ -144,7 +144,7 @@ CVXMapObj* FindStoreBinObject(CVXMapObj* reference, stl::string name)
 void DumpStoreBinContents()
 {
     FormatSharedString("\nStore bin contents:\n");
-    auto& handles = g_scriptObjectStoreBin_8c6b30;
+    auto& handles = g_storeBinHandles;
     for (unsigned int index = 0; index < handles.size(); ++index)
     {
         if (handles[index] == InvalidObjectHandle)

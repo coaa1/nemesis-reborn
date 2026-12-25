@@ -117,13 +117,6 @@ constexpr int ForwardBoundaryPhase = 3;
 constexpr int BackwardBoundaryPhase = 0;
 constexpr int RegionNeighborCount = 4;
 
-struct RegionBuildTile
-{
-    int x;
-    int y;
-    unsigned int distance;
-};
-
 struct RegionNeighborStep
 {
     int x;

@@ -244,7 +244,7 @@ bool VisitPartialMinimapObject(MinimapMarkerVisitor* visitor, CVXMapObj* object)
 
 constexpr int DecorCellSize = 64;
 constexpr unsigned int QueryExcludedFlag = 0x08000000;
-constexpr unsigned int OptionalQueryExcludedFlag = 0x04000000;
+constexpr unsigned int MessengerFlag = 0x04000000;
 
 Rect32 ClipSpatialBounds(Rect32 rectangle, const Rect32& worldBounds)
 {
@@ -1640,7 +1640,7 @@ void World::FindOrCollectFlaggedClassObjectsInArea(RectangleArea* region, Flagge
         const unsigned int flags = object->dwFlags;
         if (flags & QueryExcludedFlag)
             return true;
-        if (query->excludeFlag26 && (flags & OptionalQueryExcludedFlag))
+        if (query->excludeMessengers && (flags & MessengerFlag))
             return true;
         if (!query->collect)
         {

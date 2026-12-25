@@ -53,8 +53,8 @@ public:
     virtual void UpdateDamageState();
     virtual void OnBroken();
     virtual void RefreshAppearance();
-    virtual void SetSettlementLinkedState(int state);
-    virtual void DieIfSettlementLinkedStateIsZero(int unused);
+    virtual void SetSettlementLinkedState(unsigned short unitId);
+    virtual void DieIfSettlementLinkedStateIsZero(unsigned short unitId);
     virtual const char* GetClassName();
     virtual void* CastTo(const char* className);
     CVXBuilding(ScriptClassDefinition* definition);

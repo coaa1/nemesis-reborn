@@ -402,17 +402,15 @@ CBitmap* LoadChannel(const char* root, const char* name, const char* channel, in
 
 // Loads a channel that must have the same grid as the red one; reports the problem and returns null otherwise.
 CBitmap* LoadMatchingChannel(ImportStatus& status, const char* root, const char* name, const char* channel,
-    int expectedVariations, int expectedFrames, const char* loadError, const char* sizeError)
+    int* variations, int* frames, int expectedVariations, int expectedFrames, const char* loadError, const char* sizeError)
 {
-    int variations;
-    int frames;
-    CBitmap* bitmap = LoadChannel(root, name, channel, &variations, &frames);
+    CBitmap* bitmap = LoadChannel(root, name, channel, variations, frames);
     if (!bitmap)
     {
         status.Report(loadError);
         return nullptr;
     }
-    if (variations != expectedVariations || frames != expectedFrames)
+    if (*variations != expectedVariations || *frames != expectedFrames)
     {
         status.Report(sizeError);
         delete bitmap;
@@ -421,14 +419,14 @@ CBitmap* LoadMatchingChannel(ImportStatus& status, const char* root, const char*
     return bitmap;
 }
 
-// Returns the message to report, or null on success.
-const char* SaveTemporaryImage(CVXRLEImage* image, const char* name, const char* suffix, const char* openError)
+// Returns the message to report, or null on success; error receives the file system's own error.
+const char* SaveTemporaryImage(CVXRLEImage* image, const char* name, const char* suffix, const char* openError,
+    const char*& error)
 {
     char path[pathCapacity];
     CopyString(path, "import_temp/");
     AppendString(path, name);
     AppendString(path, suffix);
-    const char* error;
     CFile* file = g_openFile(path, createForWriting, &error);
     if (error)
         return openError;
@@ -1060,12 +1058,11 @@ int UnitImportDialog::HandleEvent(void* event)
     return InterfaceDialog::HandleEvent(event);
 }
 
-// Compiler gap: not proven equal to the original (different: 258 of 275 trials agree. First difference: memory at 0x10308030: original leaves 0x0000009b, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 int UnitImportDialog::ImportAnimation(int controlId, const char* root, const char* name, int* outVariations,
     int* outFrames, int splitWithPrevious)
 {
     CUITextW* statusText = FindImportText(*this, controlId ? controlId + statusTextOffset : mainStatusTextId);
-    Owned<ImportStatus> status(new ImportStatus(statusText, controlId ? "" : name));
+    Owned<ImportStatus> status(new ImportStatus(statusText, controlId ? kEmptyTextLiteral : name));
     status->Report("Processing...");
     g_keyboardInput->ProcessEvents();
 
@@ -1097,20 +1094,22 @@ int UnitImportDialog::ImportAnimation(int controlId, const char* root, const cha
         status->Report("Cannot create red animation bitmap");
         return 0;
     }
+    const int redVariations = variations;
+    const int redFrames = frames;
     if (entity->variationCount == -1)
         entity->variationCount = variations;
     else if (variations != entity->variationCount)
         status->Report("Different number of variations!");
 
-    Owned<CBitmap> green(LoadMatchingChannel(*status, root, name, "/green", variations, frames,
+    Owned<CBitmap> green(LoadMatchingChannel(*status, root, name, "/green", &variations, &frames, redVariations, redFrames,
         "Cannot create green animation bitmap", "Green: wrong number of frames or variations"));
     if (!green)
         return 0;
-    Owned<CBitmap> blue(LoadMatchingChannel(*status, root, name, "/blue", variations, frames,
+    Owned<CBitmap> blue(LoadMatchingChannel(*status, root, name, "/blue", &variations, &frames, redVariations, redFrames,
         "Cannot create blue animation bitmap", "Blue: wrong number of frames or variations"));
     if (!blue)
         return 0;
-    Owned<CBitmap> shadow(LoadMatchingChannel(*status, root, name, "/shadow", variations, frames,
+    Owned<CBitmap> shadow(LoadMatchingChannel(*status, root, name, "/shadow", &variations, &frames, redVariations, redFrames,
         "Cannot create shadow animation bitmap", "Shadow: wrong number of frames or variations"));
     if (!shadow)
         return 0;
@@ -1121,25 +1120,26 @@ int UnitImportDialog::ImportAnimation(int controlId, const char* root, const cha
     ReplaceColorsExcept24(shadow, unshadedColor, shadowColor);
 
     CVXRLEImage* colorImage = new CVXRLEImage;
-    const char* error = colorImage->EncodeColorVariantBitmapCells(red, green, blue, variations, frames)
+    const char* error = colorImage->EncodeColorVariantBitmapCells(red, green, blue, variations, frames);
+    const char* failure = error
         ? "Cannot create the animation RLE image."
-        : SaveTemporaryImage(colorImage, name, ".rle", "Cannot create animation file ");
-    if (error)
+        : SaveTemporaryImage(colorImage, name, ".rle", "Cannot create animation file ", error);
+    if (failure)
     {
         delete colorImage;
-        status->Report(error);
+        status->Report(failure);
         return 0;
     }
     AddImage(*entity, colorImage, name, ".rle", variations, frames, colorDrawMode);
 
     CVXRLEImage* shadowImage = new CVXRLEImage;
-    error = shadowImage->EncodeBitmapCells(shadow, variations, frames)
+    failure = shadowImage->EncodeBitmapCells(shadow, variations, frames)
         ? "Cannot create the shadow RLE image."
-        : SaveTemporaryImage(shadowImage, name, "_shadow.rle", "Cannot create file (import_temp/temp.rle)");
-    if (error)
+        : SaveTemporaryImage(shadowImage, name, "_shadow.rle", "Cannot create file (import_temp/temp.rle)", error);
+    if (failure)
     {
         delete shadowImage;
-        status->Report(error);
+        status->Report(failure);
         return 0;
     }
     AddImage(*entity, shadowImage, name, "_shadow.rle", variations, frames, shadowDrawMode);
@@ -1191,7 +1191,6 @@ void UnitImportDialog::SetAnimationDuration(unsigned int controlId, unsigned int
     interiorDurations[interiorFrameCount] = 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 254 of 268 trials agree. First difference: memory at 0x10008844: original leaves 0x100100f8, rebuilt leaves 0x10016700). The game runs the original machine code for this function.
 int UnitImportDialog::ImportAnimationFolders()
 {
     CUITextW* pathControl = static_cast<CUITextW*>(FindChildOfClass(SourcePathControl, g_cUITextWClassName));
@@ -1251,6 +1250,7 @@ int UnitImportDialog::ImportAnimationFolders()
     DialogFileSearch search;
     const char* searchError = g_findFirst(&search, searchPath);
     stl::string unrecognizedFolders;
+    otherAnimationCount = 0;
     if (searchError)
     {
         g_findClose(&search);

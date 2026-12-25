@@ -269,7 +269,6 @@ stl::string BuildFileExtension(int fileKind)
 }
 }
 
-// Compiler gap: not proven equal to the original (different: 102 of 180 trials agree. First difference: memory at 0x1001e600: original leaves 0x10022300, rebuilt leaves 0x10026400). The game runs the original machine code for this function.
 void ShowFileError(const char* error)
 {
     stl::string message;
@@ -285,10 +284,7 @@ void ShowFileError(const char* error)
     else
     {
         const stl::string prefix("Error (");
-        const stl::string joined = prefix + error;
-        message.reserve(joined.size() + 2);
-        message.assign(joined);
-        message.append(").");
+        message = prefix + error + ").";
     }
     RunModalTextDialog(g_keyboardInput, "MenuIni/TransErr.ini",
         GetTranslatedStringData(g_gameLocalization->TranslateNoteText(message, "")),

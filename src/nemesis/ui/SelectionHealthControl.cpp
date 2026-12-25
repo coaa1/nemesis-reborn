@@ -155,7 +155,7 @@ void ItemInventoryControl::PopulateSelectedObjectItems()
         {
             CVXItem* item = object->GetItem(index);
             QueueDisplayItem entry = {};
-            entry.icon = item->definition->image_24;
+            entry.icon = item->definition->imageBitmap;
             entry.iconColorKeyEnabled = 1;
             entry.overlayBitmap = item == glowSuspended && glowPhase != 0 ? backGlowImage : backImage;
             entry.displayCount = item->remainingUses ? item->remainingUses : UnlimitedItemUses;
@@ -321,7 +321,7 @@ CDDObject* InventoryDragSource::CreateDragObject(Point16* position)
     }
 
     CCursor& cursor = control->dragCursor;
-    CBitmap* bitmap = item->definition->image_24->GetBitmap();
+    CBitmap* bitmap = item->definition->imageBitmap->GetBitmap();
     cursor.image = bitmap;
     cursor.hotspotX = bitmap->width / 2;
     cursor.hotspotY = bitmap->height / 2;

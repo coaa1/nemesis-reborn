@@ -429,7 +429,6 @@ void PlayerProfile::SetPlayers(const stl::vector<PlayerSetupEntry>* source)
     players = *source;
 }
 
-// Compiler gap: not proven equal to the original (different: 20 of 180 trials agree. First difference: call #3: original calls 005cc490, rebuilt calls 004135b0). The game runs the original machine code for this function.
 const char* PlayerProfile::Load(const char* profileDirectory)
 {
     ProfileIniOwner iniOwner;
@@ -493,10 +492,9 @@ const char* PlayerProfile::Load(const char* profileDirectory)
     error = config.ReadString("Player", "mapname", settingsChecksum.mapPath, kUnboundedIniString);
     if (error)
         return error;
-    error = config.ReadInteger("Player", "randommapflags", &value);
+    error = config.ReadInteger("Player", "randommapflags", reinterpret_cast<int*>(&settingsChecksum.disabledFeatures));
     if (error)
         return error;
-    settingsChecksum.disabledFeatures = value;
     error = config.ReadInteger("Player", "mapsize", &settingsChecksum.mapSize);
     if (error)
         return error;
@@ -506,11 +504,10 @@ const char* PlayerProfile::Load(const char* profileDirectory)
     error = config.ReadInteger("Player", "worldpop", &settingsChecksum.worldPopulation);
     if (error)
         return error;
-    error = config.ReadInteger("Player", "maxplayers", &value);
+    // The count is read as an int straight over the player count and the human-player word after it.
+    error = config.ReadInteger("Player", "maxplayers", reinterpret_cast<int*>(&settingsChecksum.playerCount));
     if (error)
         return error;
-    settingsChecksum.playerCount = static_cast<unsigned short>(value);
-    settingsChecksum.playerCountPadding = static_cast<unsigned short>(static_cast<unsigned int>(value) >> 16);
     error = config.ReadString("Player", "victorycond", settingsChecksum.victoryCondition, kUnboundedIniString);
     if (error)
         return error;
@@ -596,7 +593,6 @@ const char* PlayerProfile::Load(const char* profileDirectory)
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 245 of 254 trials agree. First difference: call #4: original calls 005cc490, rebuilt calls 004135b0). The game runs the original machine code for this function.
 const char* PlayerProfile::Save(const char* directory)
 {
     IniFile* parser = new IniFile(kProfileSectionBuckets, kProfileEntryBuckets, g_memoryPointerPool, 0);

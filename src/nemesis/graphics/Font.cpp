@@ -797,11 +797,11 @@ void CSFont::DrawColoredText(CMemoryDC* renderer, unsigned int x, unsigned int y
     DrawFontGlyphs(*this, *renderer, *bitmap, x, y, text, length);
 }
 
-// Compiler gap: not proven equal to the original (different: 141 of 256 trials agree. First difference: return value: original 0xc700, rebuilt 0x0). The game runs the original machine code for this function.
-int DrawAndMeasureWideText(Point16 topLeft, Point16 bottomRight, Point16* extent,
+// Compiler gap: not proven equal to the original (different: 161 of 256 trials agree. First difference: return value: original 0x17, rebuilt 0x8). The game runs the original machine code for this function.
+void DrawAndMeasureWideText(Point16 topLeft, Point16 bottomRight, Point16* extent,
                             void* fontObject, const unsigned short* text, int length,
                             void* surfaceObject, int foreground, int background,
-                            char centered, char rightAligned, char splitNewlines, char wrapWords)
+                            bool centered, bool rightAligned, bool splitNewlines, bool wrapWords)
 {
     ResourceReaderInterface* font = static_cast<ResourceReaderInterface*>(fontObject);
     CDC* surface = static_cast<CDC*>(surfaceObject);
@@ -811,11 +811,11 @@ int DrawAndMeasureWideText(Point16 topLeft, Point16 bottomRight, Point16* extent
         extent->y = 0;
     }
     if (!text || !font || !length || topLeft.x > bottomRight.x || topLeft.y > bottomRight.y)
-        return reinterpret_cast<int>(text);
+        return;
     if (length < 0)
         length = GetWideStringLength(reinterpret_cast<const short*>(text));
     if (length == 0)
-        return 0;
+        return;
 
     const int width = static_cast<short>(bottomRight.x - topLeft.x + 1) - kTextWidthInset;
     ListFontMetrics metrics;
@@ -876,7 +876,6 @@ int DrawAndMeasureWideText(Point16 topLeft, Point16 bottomRight, Point16* extent
         }
         text += newline;
     }
-    return 0;
 }
 
 int DrawAndMeasureDualFontWideText(Point16 origin, Point16 limit, Point16* extent, void* fontObject,

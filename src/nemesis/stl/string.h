@@ -773,14 +773,16 @@ inline string operator+(const string& left, const string& right) {
     return string(result);
 }
 inline string operator+(const string& left, const char* right) {
-    string result(reserve_capacity, left.size() + string_length(right));
+    const string::size_type rightLength = string_length(right);
+    string result(reserve_capacity, left.size() + rightLength);
     result.append(left);
-    result.append(right);
+    result.append(right, right + rightLength);
     return string(result);
 }
 inline string operator+(const char* left, const string& right) {
-    string result(reserve_capacity, string_length(left) + right.size());
-    result.append(left);
+    const string::size_type leftLength = string_length(left);
+    string result(reserve_capacity, leftLength + right.size());
+    result.append(left, left + leftLength);
     result.append(right);
     return string(result);
 }

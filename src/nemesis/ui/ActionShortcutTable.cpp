@@ -101,11 +101,11 @@ unsigned int ActionShortcutTable::FindActionForKeyEvent(
         modifiers |= ShortcutShift;
     }
 
-    HashKey48 characterKey = {modifiers | ShortcutCharacter, static_cast<unsigned short>(lParam)};
+    ActionShortcutKey characterKey = {modifiers | ShortcutCharacter, static_cast<unsigned short>(lParam)};
     auto binding = bindings.find(characterKey);
     if (binding == bindings.end())
     {
-        HashKey48 virtualKey = {modifiers, static_cast<unsigned short>(wParam)};
+        ActionShortcutKey virtualKey = {modifiers, static_cast<unsigned short>(wParam)};
         binding = bindings.find(virtualKey);
         if (binding == bindings.end())
         {
@@ -216,7 +216,7 @@ const char* ActionShortcutTable::ParseTag(unsigned int unused, void* node)
         return kUnrecognizedShortcutActionError;
     }
 
-    HashKey48 shortcut = {modifiers, 0};
+    ActionShortcutKey shortcut = {modifiers, 0};
     const char* key = keyText.c_str();
     const unsigned int length = strlen(key);
     if (length == 1)

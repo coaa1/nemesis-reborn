@@ -57,7 +57,6 @@ ScriptClassDefinition* FindScriptClass(const char* className)
 }
 }
 
-// Compiler gap: not proven equal to the original (different: 6 of 25 trials agree. First difference: memory at 0x10300020: original leaves 0x42168000, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 void* CreateWarehouse()
 {
     return new CVXWarehouse;
@@ -163,14 +162,13 @@ CVXUnit* CVXWarehouse::CreateResourceTransport(int amount, int resourceType, int
     return transport;
 }
 
-// Compiler gap: not proven equal to the original (different: 244 of 269 trials agree. First difference: memory at 0x10002300: original leaves 0x10002300, rebuilt leaves 0x1000c300). The game runs the original machine code for this function.
 void CVXWarehouse::ResetSupplyState(int unused)
 {
     suspend = 0;
     preserve = 0;
     g_userInput->RebuildAvailableActions();
     supplyTarget.warehouseHandle = InvalidWarehouseHandle;
-    suppliedList.resize(0);
+    suppliedList.clear();
     nextSupplied = suppliedList.end();
 
     World* world = g_world;

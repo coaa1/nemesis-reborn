@@ -31,10 +31,10 @@ enum
     controlNotification = 0x12345604,
     controlDisabledFlag = 0x200,
     controlVisibleFlag = 2,
-    relationBit0 = 1,
-    relationBit4 = 0x10,
-    relationBit2 = 4,
-    relationBit5 = 0x20
+    ceaseFireRelation = 1,
+    sharedVisionRelation = 0x10,
+    sharedSupportRelation = 4,
+    sharedControlRelation = 0x20
 };
 
 void MoveDiplomacyFooter(CUIControl* control, short offset)
@@ -213,19 +213,19 @@ void DiplomacyWindow::ApplyDiplomacyChanges()
         int playerId = playerIds[row];
         PlayerState* player = playerId < 16 ? &g_game->players[playerId] : nullptr;
         unsigned int oldFlags = g_game->currentPlayer->diplomacyFlags[player->playerIndex];
-        CUIButton* first = static_cast<CUIButton*>(FindChildOfClass(controlId - 1, g_cUIButtonClassName));
-        CUIButton* second = static_cast<CUIButton*>(FindChildOfClass(controlId, g_cUIButtonClassName));
-        CUIButton* third = static_cast<CUIButton*>(FindChildOfClass(controlId + 1, g_cUIButtonClassName));
-        CUIButton* fourth = static_cast<CUIButton*>(FindChildOfClass(controlId + 2, g_cUIButtonClassName));
+        CUIButton* ceaseFire = static_cast<CUIButton*>(FindChildOfClass(controlId - 1, g_cUIButtonClassName));
+        CUIButton* sharedVision = static_cast<CUIButton*>(FindChildOfClass(controlId, g_cUIButtonClassName));
+        CUIButton* sharedSupport = static_cast<CUIButton*>(FindChildOfClass(controlId + 1, g_cUIButtonClassName));
+        CUIButton* sharedControl = static_cast<CUIButton*>(FindChildOfClass(controlId + 2, g_cUIButtonClassName));
         unsigned int relations = 0;
-        if (first && first->value == 0)
-            relations = relationBit0;
-        if (second && second->value == 0)
-            relations |= relationBit4;
-        if (third && third->value == 0)
-            relations |= relationBit2;
-        if (fourth && fourth->value == 0)
-            relations |= relationBit5;
+        if (ceaseFire && ceaseFire->value == 0)
+            relations = ceaseFireRelation;
+        if (sharedVision && sharedVision->value == 0)
+            relations |= sharedVisionRelation;
+        if (sharedSupport && sharedSupport->value == 0)
+            relations |= sharedSupportRelation;
+        if (sharedControl && sharedControl->value == 0)
+            relations |= sharedControlRelation;
         if (oldFlags == relations)
             continue;
 

@@ -27,7 +27,7 @@ enum
 };
 }
 
-UdpOperationContext* CreateUdpOperationContext(const char* name, const char* text2, const char* text3, int socketCount,
+UdpOperationContext* CreateUdpOperationContext(const char* gameName, const char* engineName, const char* secretKey, int socketCount,
     void (__cdecl *callback)(UdpOperationContext*, int, GameSpyServerBrowser*), unsigned int unused,
     GameSpyServerBrowser* callbackContext)
 {
@@ -40,9 +40,9 @@ UdpOperationContext* CreateUdpOperationContext(const char* name, const char* tex
     const unsigned int socketBytes = socketCount * sizeof(UdpOperationSocket);
     context->sockets = static_cast<UdpOperationSocket*>(malloc(socketBytes));
     memset(context->sockets, 0, socketBytes);
-    strcpy(context->name, name);
-    strcpy(context->thirdCreationText, text3);
-    strcpy(context->secondCreationText, text2);
+    strcpy(context->name, gameName);
+    strcpy(context->secretKey, secretKey);
+    strcpy(context->engineName, engineName);
     context->callbackContext = callbackContext;
     context->callback = callback;
     context->operationText = kEmptyTextLiteral;

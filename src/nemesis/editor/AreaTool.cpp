@@ -1374,7 +1374,6 @@ void VisitCollectedAreaProjectedBounds(AreaBoundsVisitor* visitor, int wholeBoun
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 115 of 269 trials agree. First difference: call #7: the local passed by address starts with 0x10006000 in the original, 0x10022300 in the rebuilt). The game runs the original machine code for this function.
 void DrawCollectedAreaOverlays(CDC* context)
 {
     stl::vector<Point32> outline;
@@ -1389,16 +1388,18 @@ void DrawCollectedAreaOverlays(CDC* context)
         Rect32 projectedBounds;
         if (area->isCircular)
         {
+            Rect32 circleBounds;
             projectedBounds = *ComputeProjectedRadiusBounds(
-                &projectedBounds, area->circle.center.x, area->circle.center.y, area->circle.radius);
+                &circleBounds, area->circle.center.x, area->circle.center.y, area->circle.radius);
             BuildProjectedWorldCircleOutline(
                 area->circle.center.x, area->circle.center.y, area->circle.radius, &outline);
         }
         else
         {
             const Rect32& rectangle = area->rectangle.bounds;
+            Rect32 rectangleBounds;
             projectedBounds = *ComputeProjectedWorldRectangleBounds(
-                &projectedBounds, rectangle.left, rectangle.top, rectangle.right, rectangle.bottom);
+                &rectangleBounds, rectangle.left, rectangle.top, rectangle.right, rectangle.bottom);
             BuildProjectedWorldRectangleOutline(
                 rectangle.left, rectangle.top, rectangle.right, rectangle.bottom, &outline);
         }

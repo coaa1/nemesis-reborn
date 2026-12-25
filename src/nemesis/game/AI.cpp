@@ -957,9 +957,9 @@ unsigned int RunAIScript(CVXAI* ai, const char* filename, const char* declaratio
     return slot;
 }
 
-unsigned int CVXAI::GetGaikaStrategy(unsigned int gaikaId)
+unsigned int CVXAI::GetGaikaStrategy(unsigned short gaikaId)
 {
-    const unsigned short id = static_cast<unsigned short>(gaikaId);
+    const unsigned short id = gaikaId;
     if (!id)
     {
         return 0;

@@ -152,7 +152,6 @@ CHandleObject::~CHandleObject()
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 102 of 173 trials agree. First difference: memory at 0x10006120: original leaves 0x0000000a, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 ThreadManager::ThreadManager(unsigned int bucketCount, unsigned int poolArgument)
     : currentTime(0), bucketCount(bucketCount)
 {

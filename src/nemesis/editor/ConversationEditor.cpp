@@ -391,7 +391,7 @@ int CompileConversationScript(ConversationEditor& dialog, const stl::string& sou
         unsigned int column;
         lexer.TextLexer::GetTokenLocation(&line, &column);
         SetCompilationStatusByPointer(status, g_gameLocalization->TranslateNoteText(
-            stl::string(SkipDiagnosticPrefix(g_scriptCompilerDiagnostics->diagnosticBuffer)), stl::string("")));
+            stl::string(SkipDiagnosticPrefix(g_scriptCompilerDiagnostics->diagnosticBuffer)), stl::string(kEmptyTextLiteral)));
         auto* editor = static_cast<CUITextW*>(dialog.FindChildOfClass(editorControl, g_cUITextWClassName));
         editor->SetCaretRowColumn(line - 1, column - 1, 1, 0);
         static_cast<CDesktop*>(g_uiRootWindow)->SetFocus(editor);
@@ -400,7 +400,7 @@ int CompileConversationScript(ConversationEditor& dialog, const stl::string& sou
     if (reportSuccess)
     {
         SetCompilationStatusByPointer(status, g_gameLocalization->TranslateNoteText(
-            stl::string(successMessage), stl::string("")));
+            stl::string(successMessage), stl::string(kEmptyTextLiteral)));
     }
     GetMemoryPool()->Free(compiled);
     return 1;
@@ -889,7 +889,7 @@ void ConversationEditor::HandlePropertyNotification(const char* notification)
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 153 of 185 trials agree. First difference: call #35: original calls 00000000, rebuilt calls 0070aa80). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 81 of 154 trials agree. First difference: call #29 to 42f3c000: ecx is 0x0 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 void ConversationEditor::SaveAsNewConversation()
 {
     ReadControls();
@@ -929,18 +929,17 @@ void ConversationEditor::SaveAsNewConversation()
     else
     {
         {
-            stl::string title = g_gameLocalization->TranslateNoteText(stl::string("Unnamed"), stl::string(""));
+            stl::string title = g_gameLocalization->TranslateNoteText(stl::string("Unnamed"), stl::string(kEmptyTextLiteral));
             entry->text = new char[strlen(title.c_str()) + 1];
         }
-        stl::string title = g_gameLocalization->TranslateNoteText(stl::string("Unnamed"), stl::string(""));
+        stl::string title = g_gameLocalization->TranslateNoteText(stl::string("Unnamed"), stl::string(kEmptyTextLiteral));
         strcpy(entry->text, title.c_str());
     }
     entry->ReplaceStoredText(path);
     filename = entry->storedText;
 
     CBrowser* browser = entry->GetBrowseToken();
-    ConversationPropertiesEntry* newEntry = new ConversationPropertiesEntry(storageMode);
-    browser->InsertNode(static_cast<CUITreeBrowseable*>(RegisterEditorObject(newEntry)),
+    browser->InsertNode(static_cast<CUITreeBrowseable*>(RegisterEditorObject(new ConversationPropertiesEntry(nullptr, storageMode))),
         static_cast<CUITreeBrowseable*>(entry->GetParentBrowseable()), 3);
     SortBrowseableChildren(entry->GetParentBrowseable(), reinterpret_cast<void*>(1));
     ApplyAndNotifyPropertyChange("SortConv");
@@ -981,7 +980,6 @@ CObject* ConversationEntrySelection::OpenChangedConversationEntry(CBrowseable* i
     return RegisterEditorObject(new ConversationPropertiesEntry(browserText, storedText, storageMode));
 }
 
-// Compiler gap: not proven equal to the original (different: 124 of 254 trials agree. First difference: original: return ; rebuilt: fault too many calls (after 200 calls)). The game runs the original machine code for this function.
 int ConversationEditor::CompileConditionScript(ConversationPhrase* phrase, int reportSuccess)
 {
     if (phrase->conditionScript.empty())
@@ -998,7 +996,7 @@ int ConversationEditor::CompileConditionScript(ConversationPhrase* phrase, int r
         lexer.GetTokenLocation(&line, &column);
         {
             SetCompilationStatus(*status, g_gameLocalization->TranslateNoteText(
-                SkipDiagnosticPrefix(g_scriptCompilerDiagnostics->diagnosticBuffer), ""));
+                SkipDiagnosticPrefix(g_scriptCompilerDiagnostics->diagnosticBuffer), kEmptyTextLiteral));
         }
         auto* editor = static_cast<CUITextW*>(FindChildOfClass(ConditionScriptControl, g_cUITextWClassName));
         editor->SetCaretRowColumn(line - 1, column - 1, 1, 0);
@@ -1007,7 +1005,7 @@ int ConversationEditor::CompileConditionScript(ConversationPhrase* phrase, int r
     }
     if (reportSuccess)
     {
-        SetCompilationStatus(*status, g_gameLocalization->TranslateNoteText("Condition script compiled successfully", ""));
+        SetCompilationStatus(*status, g_gameLocalization->TranslateNoteText("Condition script compiled successfully", kEmptyTextLiteral));
     }
     GetMemoryPool()->Free(compiled);
     return 1;
@@ -1030,7 +1028,6 @@ int ConversationEditor::CompileActionScript(ConversationPhrase* phrase, int repo
         "Action script compiled successfully", reportSuccess);
 }
 
-// Compiler gap: not proven equal to the original (different: 140 of 264 trials agree. First difference: call #5: original calls 0070aa80, rebuilt calls 0041bd40). The game runs the original machine code for this function.
 int ConversationEditor::CompileReturnScript(ConversationPhrase* phrase, int reportSuccess)
 {
     if (phrase->returnScript.empty())

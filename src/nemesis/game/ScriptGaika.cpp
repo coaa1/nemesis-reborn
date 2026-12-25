@@ -216,7 +216,7 @@ LAIKA* FindPlayerLaika(int playerIndex, unsigned short gaikaId)
 
 unsigned short GetGaikaIdAt(const Point32& position)
 {
-    return g_globalAI ? static_cast<unsigned short>(CVXGlobalAI::GetGaikaAtPosition(position.x, position.y)) : 0;
+    return g_globalAI ? static_cast<unsigned short>(g_globalAI->GetGaikaAtPosition(position.x, position.y)) : 0;
 }
 
 unsigned short GetSettlementGaikaId(CVXSettlement* settlement)
@@ -594,7 +594,7 @@ int Script_GetGAIKA_2(ScriptStack& stack)
 {
     const Point32 position = stack.Pop<Point32>();
     const unsigned int region = g_globalAI
-        ? static_cast<unsigned short>(CVXGlobalAI::GetGaikaAtPosition(position.x, position.y)) : 0;
+        ? static_cast<unsigned short>(g_globalAI->GetGaikaAtPosition(position.x, position.y)) : 0;
     stack.Push<unsigned int>(region);
     return 0;
 }
@@ -604,7 +604,7 @@ int Script_GetGAIKA_3(ScriptStack& stack)
     const int y = stack.Pop<int>();
     const int x = stack.Pop<int>();
     const unsigned int region = g_globalAI
-        ? static_cast<unsigned short>(CVXGlobalAI::GetGaikaAtPosition(x, y)) : 0;
+        ? static_cast<unsigned short>(g_globalAI->GetGaikaAtPosition(x, y)) : 0;
     stack.Push<unsigned int>(region);
     return 0;
 }

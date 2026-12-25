@@ -109,7 +109,7 @@ const int kRegionSampleSpacing = 128;
 
 unsigned int FindRegionIndexAt(int x, int y)
 {
-    return g_globalAI ? CVXGlobalAI::GetGaikaAtPosition(x, y) : 0;
+    return g_globalAI ? g_globalAI->GetGaikaAtPosition(x, y) : 0;
 }
 
 GaikaRegion* FindRegion(unsigned int regionIndex)
@@ -239,7 +239,7 @@ void SwapRegionFrequency(unsigned short* ids, unsigned short* counts,
 
 unsigned int GetGaikaRegionAtPoint(unsigned int x, unsigned int y)
 {
-    return g_globalAI ? CVXGlobalAI::GetGaikaAtPosition(x, y) : 0;
+    return g_globalAI ? g_globalAI->GetGaikaAtPosition(x, y) : 0;
 }
 
 void BuildSeededRegions(RegionBuildContext* context)
@@ -1284,7 +1284,7 @@ unsigned int GetObjectGaika(CVXMapObj* object)
         CVXUnit* unit = base ? static_cast<CVXUnit*>(base->CastTo(g_unitClassName)) : nullptr;
         const Point32* target = unit->GetTargetPosition(&position);
         if (g_globalAI)
-            return CVXGlobalAI::GetGaikaAtPosition(target->x, target->y);
+            return g_globalAI->GetGaikaAtPosition(target->x, target->y);
         return 0;
     }
     if (!g_globalAI || object->position.y < 0)

@@ -44,7 +44,7 @@ unsigned short HandleOf(const CVXScriptObj* object)
 // Unassigned builders come first, then each target's builders from nearest to farthest.
 struct SiegeAssignmentOrder
 {
-    bool operator()(const SiegeBuilderAssignment& first, const SiegeBuilderAssignment& second) const
+    bool operator()(const BuilderAssignment& first, const BuilderAssignment& second) const
     {
         if (first.target != second.target)
             return HandleOf(first.target) < HandleOf(second.target);
@@ -371,7 +371,7 @@ bool CSiegePlan::AssignNearestBuilders(CVXScriptObj* target, unsigned int count)
     target->GetTargetPosition(&targetPosition);
     for (unsigned int index = 0; index < assignmentCount; ++index)
     {
-        SiegeBuilderAssignment& assignment = assignments[index];
+        BuilderAssignment& assignment = assignments[index];
         if (assignment.target)
             continue;
 
@@ -401,7 +401,7 @@ int CSiegePlan::Execute(unsigned int squadParameter, ScriptObjectList* unusedBui
     // The empty entry behind the last assignment closes the last target's group.
     for (unsigned int index = 0; index <= assignmentCount; ++index)
     {
-        const SiegeBuilderAssignment& assignment = assignments[index];
+        const BuilderAssignment& assignment = assignments[index];
         if (assignment.target != target)
         {
             stl::deque<unsigned int>* squads = nullptr;

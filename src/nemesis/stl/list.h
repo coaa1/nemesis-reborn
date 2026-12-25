@@ -30,7 +30,7 @@ struct list_iterator {
 
     list_node_base* node;
 
-    list_iterator() : node(0) {}
+    list_iterator() {}
     explicit list_iterator(list_node_base* value) : node(value) {}
     template<class R>
     list_iterator(const list_iterator<T, R, T*>& source) : node(source.node) {}

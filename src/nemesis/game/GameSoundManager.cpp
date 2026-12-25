@@ -229,7 +229,6 @@ GameSoundManager::GameSoundManager()
     stl::fill(categoryEnabled, categoryEnabled + SoundCategoryCount, 1);
 }
 
-// Compiler gap: not proven equal to the original (different: 123 of 269 trials agree. First difference: the original pops 4 bytes of arguments on return, the rebuilt 0). The game runs the original machine code for this function.
 GameSoundManager::~GameSoundManager()
 {
     if (soundDefinitions)

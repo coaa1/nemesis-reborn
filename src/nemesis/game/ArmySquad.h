@@ -82,5 +82,6 @@ const char* GetSquadClassName();
 ArmySquad* GetPlayerSquad(int playerIndex, unsigned int squadIndex);
 ArmySquad* GetUnitSquad(const CVXUnit* unit);
 
+extern const char kNoSquadStrategyName[7];
 extern const char* g_squadClassName;
 extern unsigned int g_squadLookInterval;

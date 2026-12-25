@@ -34,7 +34,7 @@ public:
     virtual void OnDeath();
     virtual int IsDead();
     virtual int CanExecuteCommand(int command);
-    virtual void DieIfSettlementLinkedStateIsZero(int unused);
+    virtual void DieIfSettlementLinkedStateIsZero(unsigned short unitId);
     virtual void CreateTowers(ThreadRecord* thread);
     virtual const char* GetClassName();
     virtual void* CastTo(const char* className);

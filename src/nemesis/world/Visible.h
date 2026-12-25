@@ -96,7 +96,7 @@ public:
     void SetPosition(int x, int y);
     void SetAnimationFrame(int frame);
     void SetLayerOffset(int layerIndex, int x, int y);
-    int HitTest(int x, int y, int* priority, int skipKind4);
+    int HitTest(int x, int y, int* priority, int skipShadowImages);
 
     EntityResource* resource;
     int animationActive;

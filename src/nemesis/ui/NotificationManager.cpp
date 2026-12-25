@@ -475,6 +475,6 @@ NotificationDefinition::~NotificationDefinition()
 {
 }
 
-StringTripleRecord::~StringTripleRecord()
+NotificationDefinitionEntry::~NotificationDefinitionEntry()
 {
 }

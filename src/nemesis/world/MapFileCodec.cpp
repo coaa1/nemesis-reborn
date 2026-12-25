@@ -416,41 +416,43 @@ const char* MapFileCodec::LoadMapGrids(const char* baseName)
     if (error)
         return error;
 
+    const char* laterError;
+
     CopyString(filename, baseName);
     AppendString(filename, ".height.grid");
     {
-        FileHandle file(g_openFile(filename, MapGridReadMode, &error));
-        if (!error)
-            error = map->terrainView->heightGrid.Load(file.stream);
+        FileHandle file(g_openFile(filename, MapGridReadMode, &laterError));
+        if (!laterError)
+            laterError = map->terrainView->heightGrid.Load(file.stream);
     }
-    if (error)
-        return error;
+    if (laterError)
+        return laterError;
 
     CopyString(filename, baseName);
     AppendString(filename, ".trans.grid");
     {
-        FileHandle file(g_openFile(filename, MapGridReadMode, &error));
-        if (!error)
-            error = map->terrainView->auxiliaryGrid.Load(file.stream);
+        FileHandle file(g_openFile(filename, MapGridReadMode, &laterError));
+        if (!laterError)
+            laterError = map->terrainView->auxiliaryGrid.Load(file.stream);
     }
-    if (error)
-        return error;
+    if (laterError)
+        return laterError;
 
     CopyString(filename, baseName);
     AppendString(filename, ".decor.grid");
     {
-        FileHandle file(g_openFile(filename, MapGridReadMode, &error));
-        if (!error)
-            error = map->decorGrid.Load(file.stream);
+        FileHandle file(g_openFile(filename, MapGridReadMode, &laterError));
+        if (!laterError)
+            laterError = map->decorGrid.Load(file.stream);
     }
-    if (error)
-        return error;
+    if (laterError)
+        return laterError;
 
     CopyString(filename, baseName);
     AppendString(filename, ".pass.grid");
-    error = LoadPassabilityGrid(filename);
-    if (error)
-        return error;
+    laterError = LoadPassabilityGrid(filename);
+    if (laterError)
+        return laterError;
     if (g_mapView)
     {
         RebuildVisibleDecor();

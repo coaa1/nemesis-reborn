@@ -21,13 +21,13 @@ public:
     ItemDefinition* Assign(const ItemDefinition* source);
     ~ItemDefinition()
     {
-        ReleaseSharedBitmap(image_24);
+        ReleaseSharedBitmap(imageBitmap);
     }
 
     stl::string id;
     stl::string image;
     stl::string sound;
-    SharedBitmap* image_24;
+    SharedBitmap* imageBitmap;
     stl::string description;
     int level;
     int healthBonus;

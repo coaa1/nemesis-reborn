@@ -328,7 +328,7 @@ void DestroyGlobalSpellNames()
         g_globalSpellNames[index].~string();
 }
 
-// Compiler gap: not proven equal to the original (different: 16 of 180 trials agree. First difference: call #8 to 0070aa80: stack argument 1 is 0x1002e100 in the original, 0xc in the rebuilt). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 172 of 226 trials agree. First difference: original: return ; rebuilt: fault access to 0xc2da4000 (after 8 calls)). The game runs the original machine code for this function.
 void InitializeGlobalSpellConfiguration()
 {
     if (g_globalSpellDurations[0] != kUninitializedSpellDuration)

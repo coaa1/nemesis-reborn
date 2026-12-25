@@ -74,7 +74,8 @@ int GetCommandAffordCount(CVXSettlement* settlement, CommandDefinition* command,
     {
         sprintf(path, "/%s/Settlement%d/ReserveFor%d", g_game->name.c_str(),
             settlement->settlementNumber, settlement->player->playerIndex);
-        if (g_environment->GetString(path) == commandName)
+        const stl::string reservedFor = g_environment->GetString(path);
+        if (reservedFor == commandName)
             useReserve = 0;
     }
     return GetSettlementMaxAffordCount(settlement, command->populationCost,
@@ -548,7 +549,6 @@ int Script_Settlement_IsFull(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 192 of 225 trials agree. First difference: call #1 to 005161b0: stack argument 1 is 0x10010014 in the original, 0x14 in the rebuilt). The game runs the original machine code for this function.
 int Script_Settlement_AddUnits(ScriptStack& stack)
 {
     stack.PopCleanupRecord();
@@ -2522,7 +2522,6 @@ int Script_Settlement_CanAfford(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 215 of 269 trials agree. First difference: call #5 to 006c4bc0: stack argument 5 is 0x1 in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 int Script_Settlement_MaxAffordCount(ScriptStack& stack)
 {
     ScriptString* commandName = stack.PopString();
@@ -2567,7 +2566,6 @@ int Script_Settlement_CanAfford_2(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 205 of 269 trials agree. First difference: call #5 to 006c4bc0: stack argument 5 is 0x1 in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 int Script_Settlement_CanAfford_3(ScriptStack& stack)
 {
     int count = stack.Pop<int>();
@@ -2664,18 +2662,19 @@ int Script_Settlement_CanResearch(ScriptStack& stack)
         stl::string value = ReadNextDelimitedToken(&requirements, &position);
         if (scope == "NamePlr" || scope == "NameSet")
         {
-            // TODO: unverified, no check reaches it: which values of the variable allow the research.
+            // An upgrade that is already researched or being researched cannot be started again.
             value = scope == "NamePlr" ? GetPlayerVariable(settlement->player->playerIndex + 1, name)
                                        : GetSettlementVariable(settlement->settlementNumber, name);
+            const bool available = !(value == "researched" || value == "researching");
             ReleaseScriptString(researchName);
-            stack.Push(value.empty());
+            stack.Push(available);
             return 0;
         }
         if (position == kEndOfText)
         {
-            // TODO: unverified, no check reaches it: the answer for an upgrade without a variable.
+            // Without a player or settlement variable nothing records the upgrade, so it can always be researched.
             ReleaseScriptString(researchName);
-            stack.Push(false);
+            stack.Push(true);
             return 0;
         }
     }

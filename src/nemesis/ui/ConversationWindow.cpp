@@ -711,7 +711,7 @@ void ConversationWindow::ExecutePhraseScripts(int previousPhrase, int phraseInde
             ScriptObjectArgument actor = {speaker, 0};
             ScriptInterpreter script(compiled, previousActor, actor, 1);
             stl::string scriptContext = kDirectorySlashSuffix + GetConversationName() + kDirectorySlashSuffix;
-                script.ReplaceText(scriptContext.c_str());
+            script.ReplaceText(scriptContext.c_str());
             script.Execute(kPhraseScriptInstructionLimit, nullptr, 0);
         }
         else

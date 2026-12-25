@@ -908,7 +908,7 @@ void CVXScriptObj::RunFlaggedInventoryItemScripts(unsigned short subjectHandle, 
         CVXItem* item = static_cast<CVXItem*>(ResolveHandle(itemHandles[index]));
         if (item)
         {
-            item->RunScript5(subjectHandle, targetHandle);
+            item->RunAttachedKillScript(subjectHandle, targetHandle);
         }
     }
 }
@@ -1621,7 +1621,7 @@ void CVXScriptObj::NotifyKillScripts(CVXScriptObj* target)
             CVXItem* item = static_cast<CVXItem*>(ResolveHandle(itemHandles[index]));
             if (item)
             {
-                item->RunScript3(target->Handle);
+                item->RunKillScript(target->Handle);
             }
         }
 

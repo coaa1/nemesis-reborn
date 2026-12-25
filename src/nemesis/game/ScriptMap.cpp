@@ -621,7 +621,7 @@ int Script_RecreateExploration(ScriptStack& stack)
 int Script_point_GetGAIKA(ScriptStack& stack)
 {
     const Point32 point = stack.Pop<Point32>();
-    const unsigned int region = g_globalAI ? CVXGlobalAI::GetGaikaAtPosition(point.x, point.y) : 0;
+    const unsigned int region = g_globalAI ? g_globalAI->GetGaikaAtPosition(point.x, point.y) : 0;
     stack.Push<unsigned int>(region & GaikaIndexMask);
     return 0;
 }

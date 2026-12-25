@@ -103,7 +103,7 @@ public:
     void SetAttackTarget(const short* targetId);
     bool TryAttackTarget(CVXScriptObj* target);
     void ContinueActionAnimation();
-    int EnterHolder(unsigned int holderId, int argument);
+    int EnterHolder(unsigned short holderId, int argument);
     int ExitHolder(int x, int y);
     void GetBaseAndAdjustedMovementSpeed(int* baseSpeed, int* adjustedSpeed);
     unsigned int ExtractEditorPropertyFlag();
@@ -209,7 +209,7 @@ void __stdcall ScheduleUnitFoodSearch(CVXUnit* unit);
 int IsLivingUnit(CVXMapObj* object, unsigned int context);
 void RegisterUnitWithAI(CVXUnit* unit);
 void RegisterPositionedUnitWithAI(CVXUnit* unit, PlayerState* previousPlayer, PlayerState* currentPlayer);
-unsigned int UpdateAIUnitPosition(CVXUnit* unit, int oldX, int oldY, int newX, int newY);
+void UpdateAIUnitPosition(CVXUnit* unit, int oldX, int oldY, int newX, int newY);
 int UpdateAIUnitSquadForDestination(CVXUnit* unit, unsigned int x, unsigned int y);
 void RefreshAIUnitSquad(CVXUnit* unit, CVXHero* hero);
 void RemoveAIUnitStrengthContribution(CVXUnit* unit);

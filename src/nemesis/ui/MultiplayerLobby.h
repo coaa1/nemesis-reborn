@@ -83,8 +83,8 @@ public:
     int noBonus;
     int fogDisabled;
     int explorationDisabled;
-    int allianceRelationFlag32;
-    int allianceRelationFlag4;
+    int sharedControl;
+    int sharedSupport;
     int useProfileRace;
     signed char playerIds[8];
     signed char playerRaces[8];
@@ -169,8 +169,8 @@ struct LobbyConfiguration
     int noBonus;
     int fogDisabled;
     int explorationDisabled;
-    int allianceRelationFlag32;
-    int allianceRelationFlag4;
+    int sharedControl;
+    int sharedSupport;
     int randomMap;
     unsigned char indexMap[8];
     unsigned char lastRaces[8];

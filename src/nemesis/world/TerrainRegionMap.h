@@ -15,7 +15,7 @@ struct TerrainRegion
 {
     explicit TerrainRegion(unsigned short identifier)
         : representativeX(-1), representativeY(-1), regionId(identifier), assignedCellCount(0),
-          repeatedCoarseCellVisits(0), terrain13CellCount(0), sampledCellCount(0), reservedStatistic(0)
+          repeatedCoarseCellVisits(0), deepWaterCellCount(0), sampledCellCount(0), reservedStatistic(0)
     {
     }
 
@@ -24,7 +24,7 @@ struct TerrainRegion
     unsigned short regionId;
     unsigned short assignedCellCount;
     unsigned int repeatedCoarseCellVisits;
-    unsigned int terrain13CellCount;
+    unsigned int deepWaterCellCount;
     unsigned int sampledCellCount;
     unsigned int reservedStatistic;
 };
@@ -44,7 +44,7 @@ public:
     virtual ~TerrainRegionMap();
     unsigned int GetCell(unsigned int x, unsigned int y);
     TerrainRegionMap();
-    void CollectRegionsByTerrain(int selectTerrain13, SpatialBitGrid* mask, unsigned int argument);
+    void CollectRegionsByTerrain(int collectDeepWater, SpatialBitGrid* mask, unsigned int argument);
     void AllocateCellGrids(const SpatialBitGrid* dimensions);
     void BuildRegions(const char* slotFilename, const char* detailFilename);
     void BuildRegionGraph();

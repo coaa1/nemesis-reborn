@@ -32,7 +32,7 @@ enum
 {
     RegionSampleSpacing = 16,
     MinimumRegionRepeatedVisits = 256,
-    SelectedTerrain = 13,
+    DeepWaterTerrain = 13,
     BlackRegionColor = 0,
     WhiteRegionColor = 0xffffff,
     MarkerColor = 0xffff00,
@@ -61,8 +61,8 @@ void EnqueueUnmarkedSample(stl::deque<RegionSample>& samples, SpatialBitGrid* ma
 
 const unsigned int kRegionCellCenter = 64;
 const unsigned int kRegionCellSpacing = 128;
-const int kTerrain13Region = 1;
-const int kOtherTerrainRegion = 2;
+const int kWaterRegion = 1;
+const int kLandRegion = 2;
 const unsigned short kUnreachableRegionDistance = 0xffff;
 
 __declspec(noinline) static SpatialBitGrid* CopyRegionCoverageMask(const SpatialBitGrid& coverage)
@@ -75,7 +75,6 @@ __declspec(noinline) static SpatialBitGrid* CopyRegionCoverageMask(const Spatial
 
 enum
 {
-    kTerrain13 = 13,
     kRegionPlayerCount = 16,
     kRegionDirectionCount = 8
 };
@@ -250,7 +249,7 @@ TerrainRegion* FloodFillTerrainRegion(unsigned short startX, unsigned short star
     return region;
 }
 
-void TerrainRegionMap::CollectRegionsByTerrain(int matchSelectedTerrain, SpatialBitGrid* mask, unsigned int argument)
+void TerrainRegionMap::CollectRegionsByTerrain(int collectDeepWater, SpatialBitGrid* mask, unsigned int argument)
 {
     PackedGrid64x8& terrain = g_world->terrainView->terrainGrid;
     unsigned int regionIndex = regions.size();
@@ -268,7 +267,7 @@ void TerrainRegionMap::CollectRegionsByTerrain(int matchSelectedTerrain, Spatial
             unsigned int terrainWord = terrain.data[(centerY >> 6) * terrain.rowStrideWords + (centerX >> 8)];
             unsigned char terrainValue = static_cast<unsigned char>(
                 terrainWord >> (((centerX >> 6) & 3) << 3));
-            if (matchSelectedTerrain ? terrainValue != SelectedTerrain : terrainValue == SelectedTerrain)
+            if (collectDeepWater ? terrainValue != DeepWaterTerrain : terrainValue == DeepWaterTerrain)
                 continue;
             TerrainRegion* volatile region = FloodFillTerrainRegion(static_cast<unsigned short>(x),
                 static_cast<unsigned short>(y), static_cast<unsigned short>(regionIndex), mask, this, argument);
@@ -332,7 +331,6 @@ void TerrainRegionMap::BuildRegions(const char* slotFilename, const char* detail
     regionsReady = 1;
 }
 
-// Compiler gap: not proven equal to the original (different: 70 of 238 trials agree. First difference: call #0: original calls 006eb3f0, rebuilt calls 0070aa80). The game runs the original machine code for this function.
 void TerrainRegionMap::BuildRegionGraph()
 {
     const unsigned int regionCount = regions.size();
@@ -358,9 +356,9 @@ void TerrainRegionMap::BuildRegionGraph()
             {
                 continue;
             }
-            if (SampleTerrainAtRegionCell(worldX, worldY) == kTerrain13)
+            if (SampleTerrainAtRegionCell(worldX, worldY) == DeepWaterTerrain)
             {
-                ++regions[regionId]->terrain13CellCount;
+                ++regions[regionId]->deepWaterCellCount;
             }
             ++regions[regionId]->sampledCellCount;
         }
@@ -370,11 +368,11 @@ void TerrainRegionMap::BuildRegionGraph()
     {
         TerrainRegion& source = *regions[regionId];
         LsaRegion& region = graph[regionId];
-        region.category = (source.sampledCellCount >> 1) < source.terrain13CellCount
-            ? kTerrain13Region : kOtherTerrainRegion;
+        region.category = (source.sampledCellCount >> 1) < source.deepWaterCellCount
+            ? kWaterRegion : kLandRegion;
         region.repeatedCoarseCellVisits = source.repeatedCoarseCellVisits;
         region.neighborCount = 0;
-        if (region.category == kTerrain13Region)
+        if (region.category == kWaterRegion)
         {
             stl::fill_n(region.categoryValues, static_cast<unsigned int>(kRegionPlayerCount), 0u);
             stl::fill_n(region.unitCounters, static_cast<unsigned int>(kRegionPlayerCount), 0u);

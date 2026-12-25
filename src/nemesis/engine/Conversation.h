@@ -116,17 +116,17 @@ public:
     {
     }
 
-    stl::string group1String1;
-    stl::string group1String2;
-    stl::string group1String3;
+    stl::string name;
+    stl::string choiceText;
+    stl::string text;
     int speakerIndex;
-    stl::string group2String1;
-    stl::string group2String2;
-    stl::string group2String3;
+    stl::string conditionScript;
+    stl::string actionScript;
+    stl::string returnScript;
     int followUp;
-    stl::string group3String1;
-    stl::string group3String2;
-    stl::string group3String3;
+    stl::string followUps;
+    stl::string comments;
+    stl::string additionalText;
 };
 
 // An XML attribute name and value.

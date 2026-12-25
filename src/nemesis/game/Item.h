@@ -31,17 +31,12 @@ public:
     virtual const char* GetClassName();
     virtual void* CastTo(const char* className);
     CVXHolder(unsigned short settlement, unsigned int capacity);
-    int AddUnit(unsigned int unitHandle, int force);
-    stl::deque<unsigned short>::iterator RemoveUnit(unsigned int unitHandle);
+    int AddUnit(unsigned short unitHandle, int force);
+    stl::deque<unsigned short>::iterator* RemoveUnit(stl::deque<unsigned short>::iterator* position, unsigned short unitHandle);
     unsigned int CalculateRepairRate();
     void SetShip(unsigned short shipHandle);
     CVXShip* GetShip();
     CVXHolder() : CHandleObject(0), settlementId(0xffff), ship(0xffff), pointLists{SpacedPointList(0), SpacedPointList(0), SpacedPointList(0), SpacedPointList(0)} {}
-    stl::deque<unsigned short>::iterator* RemoveUnit(stl::deque<unsigned short>::iterator* output, unsigned int unitHandle)
-    {
-        *output = RemoveUnit(unitHandle);
-        return output;
-    }
 
     unsigned short settlementId;
     unsigned short ship;
@@ -65,9 +60,9 @@ public:
     const char* Use();
     const char* UseAtPoint(unsigned int x, unsigned int y);
     const char* UseOnObject(unsigned short targetHandle);
-    const char* RunScript3(unsigned short targetHandle);
+    const char* RunKillScript(unsigned short victimHandle);
     const char* OnOwnerDeath();
-    const char* RunScript5(unsigned short firstHandle, unsigned short secondHandle);
+    const char* RunAttachedKillScript(unsigned short attachedHandle, unsigned short victimHandle);
     const char* RunTargetedUseScript(unsigned short targetId);
     const char* RunAddScript();
     const char* RunRemoveScript();

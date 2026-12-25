@@ -165,7 +165,7 @@ const char* AddTranslatedChoice(CUIComboBox* combo, const char* label)
 {
     return combo->listControl->InsertItem(
         AllocateStringCopy(GetTranslatedStringData(
-            g_gameLocalization->TranslateNoteText(MakeText(label), MakeText("")))),
+            g_gameLocalization->TranslateNoteText(MakeText(label), MakeText(kEmptyTextLiteral)))),
         nullptr, 0, 0, -1, 1);
 }
 
@@ -268,7 +268,6 @@ void PlayerPropertiesDialog::PopulateAIProfiles(CUISList* list)
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 228 of 251 trials agree. First difference: call #2 to 004a0320: stack argument 3 is 0x1000c106 in the original, 0x1000c105 in the rebuilt). The game runs the original machine code for this function.
 int PlayerPropertiesDialog::Initialize()
 {
     auto* nationCombo = static_cast<CVXUIPlayerComboBox*>(

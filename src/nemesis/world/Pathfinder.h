@@ -30,7 +30,7 @@ class CVXPathfinder : public CVXPersistent, virtual public CObject
 {
 public:
     virtual ~CVXPathfinder();
-    virtual unsigned int FindPath(int x, int y, unsigned int directPathOption3, unsigned int directPathOption4, CVXUnit* unit, CVXPath* resultPath) = 0;
+    virtual unsigned int FindPath(int x, int y, unsigned int primaryClearance, unsigned int secondaryClearance, CVXUnit* unit, CVXPath* resultPath) = 0;
     virtual void RemoveObstacle(void* obstacle) = 0;
     virtual void AddObstacle(void* obstacle) = 0;
     virtual const char* GetClassName();
@@ -65,13 +65,13 @@ class CVXTilePathfinder : public CVXPathfinder, virtual public CObject
 public:
     virtual ~CVXTilePathfinder();
     virtual void Persist(CVXPersistStream* stream);
-    virtual unsigned int FindPath(int x, int y, unsigned int directPathOption3, unsigned int directPathOption4, CVXUnit* unit, CVXPath* resultPath);
+    virtual unsigned int FindPath(int x, int y, unsigned int primaryClearance, unsigned int secondaryClearance, CVXUnit* unit, CVXPath* resultPath);
     virtual void RemoveObstacle(void* obstacle);
     virtual void AddObstacle(void* obstacle);
     virtual const char* GetClassName();
     virtual void* CastTo(const char* className);
     CVXTilePathfinder();
-    void SearchPath(int startX, int startY, unsigned int unusedOption3, unsigned int unusedOption4, CVXUnit* unit, stl::vector<Point32>* path);
+    void SearchPath(int startX, int startY, unsigned int primaryClearance, unsigned int secondaryClearance, CVXUnit* unit, stl::vector<Point32>* path);
     CVXTilePathfinder(unsigned int sideLength)
     {
         constexpr unsigned int BlockSideShift = 3;

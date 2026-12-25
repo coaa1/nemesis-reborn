@@ -129,7 +129,7 @@ public:
         return error;
     }
 
-    void Indent(unsigned int depth)
+    __forceinline void Indent(unsigned int depth)
     {
         if (!error)
         {
@@ -138,7 +138,7 @@ public:
         }
     }
 
-    void WriteTag(const char* format, const ScenarioXmlElement& element)
+    __forceinline void WriteTag(const char* format, const ScenarioXmlElement& element)
     {
         if (!error)
         {
@@ -146,7 +146,7 @@ public:
         }
     }
 
-    void WriteAttribute(const char* attributeName, const stl::string& value)
+    __forceinline void WriteAttribute(const char* attributeName, const stl::string& value)
     {
         if (BeginAttributeLine())
         {
@@ -155,7 +155,7 @@ public:
         }
     }
 
-    void WriteAttribute(const char* attributeName, int value)
+    __forceinline void WriteAttribute(const char* attributeName, int value)
     {
         if (BeginAttributeLine())
         {
@@ -165,13 +165,13 @@ public:
     }
 
 private:
-    void Write(unsigned int length)
+    __forceinline void Write(unsigned int length)
     {
         error = output->Write(buffer, length, nullptr);
     }
 
     // Every attribute starts on its own line, three levels deep.
-    bool BeginAttributeLine()
+    __forceinline bool BeginAttributeLine()
     {
         if (!error)
         {
@@ -183,7 +183,7 @@ private:
     }
 
     // The unescaped value is expected in the buffer.
-    void WriteEscapedAttribute(const char* attributeName)
+    __forceinline void WriteEscapedAttribute(const char* attributeName)
     {
         sprintf(buffer, "%s=\"%s\"", attributeName, EscapeXmlText(buffer).c_str());
         Write(strlen(buffer));
@@ -194,7 +194,7 @@ private:
     char buffer[kXmlLineBufferSize];
 };
 
-void WriteScenarioProperties(ScenarioXmlWriter& writer, const ScenarioSettings& settings,
+__forceinline void WriteScenarioProperties(ScenarioXmlWriter& writer, const ScenarioSettings& settings,
                                     const stl::string& seasonName)
 {
     const ScenarioXmlElement properties("properties");
@@ -838,7 +838,6 @@ const char* ScenarioSettings::ParseTag(unsigned int unused, void* node)
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 74 of 276 trials agree. First difference: call #2: original calls 000000fb, rebuilt calls 00000000). The game runs the original machine code for this function.
 const char* ScenarioSettings::SaveXml(const char* filename)
 {
     const char* openError = nullptr;
@@ -955,7 +954,7 @@ void PlayerData::ApplyToPlayer(PlayerState* player)
     BuildRgb555SaturationValuePalette(color, player->colorPalette);
 }
 
-// Compiler gap: not proven equal to the original (different: 220 of 261 trials agree. First difference: call #19 to 0070aa80: stack argument 1 is 0x10008008 in the original, 0x1001000b in the rebuilt). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 230 of 259 trials agree. First difference: call #19 to 0070aa80: stack argument 1 is 0x10008008 in the original, 0x1001000b in the rebuilt). The game runs the original machine code for this function.
 const char* PlayerData::SaveXml(CFile* stream)
 {
     stl::string raceText;

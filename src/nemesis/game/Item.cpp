@@ -398,7 +398,7 @@ void CVXHolder::Persist(CVXPersistStream* stream)
     }
 }
 
-int CVXHolder::AddUnit(unsigned int unitHandle, int force)
+int CVXHolder::AddUnit(unsigned short unitHandle, int force)
 {
     stl::deque<unsigned short>& unitHandles = containedUnits.objectIds;
     if (FindHandle(unitHandles, unitHandle) != unitHandles.end())
@@ -416,15 +416,16 @@ int CVXHolder::AddUnit(unsigned int unitHandle, int force)
     return true;
 }
 
-stl::deque<unsigned short>::iterator CVXHolder::RemoveUnit(unsigned int unitHandle)
+stl::deque<unsigned short>::iterator* CVXHolder::RemoveUnit(stl::deque<unsigned short>::iterator* position,
+    unsigned short unitHandle)
 {
     auto& unitHandles = containedUnits.objectIds;
-    auto position = unitHandles.begin();
-    for (; position != unitHandles.end(); ++position)
+    auto found = unitHandles.begin();
+    for (; found != unitHandles.end(); ++found)
     {
-        if (*position == static_cast<unsigned short>(unitHandle))
+        if (*found == unitHandle)
         {
-            position = unitHandles.erase(position);
+            found = unitHandles.erase(found);
             --units;
             break;
         }
@@ -434,6 +435,7 @@ stl::deque<unsigned short>::iterator CVXHolder::RemoveUnit(unsigned int unitHand
         auto settlement = static_cast<CVXSettlement*>(ResolveHandle(settlementId));
         settlement->NotifyUnitRemoved(unitHandle);
     }
+    *position = found;
     return position;
 }
 
@@ -717,7 +719,7 @@ const char* CVXItem::UseOnObject(unsigned short targetHandle)
     return error;
 }
 
-const char* CVXItem::RunScript3(unsigned short targetHandle)
+const char* CVXItem::RunKillScript(unsigned short targetHandle)
 {
     if (!definition || definition->scripts.target.empty() || scriptIds[TargetScript] != InvalidItemScriptId)
     {
@@ -753,7 +755,7 @@ const char* CVXItem::OnOwnerDeath()
     return error;
 }
 
-const char* CVXItem::RunScript5(unsigned short firstHandle, unsigned short secondHandle)
+const char* CVXItem::RunAttachedKillScript(unsigned short firstHandle, unsigned short secondHandle)
 {
     if (!definition || definition->scripts.twoObjects.empty() ||
         scriptIds[TwoObjectScript] != InvalidItemScriptHandle)

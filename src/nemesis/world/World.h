@@ -124,7 +124,7 @@ struct FlaggedClassAreaQuery
     ScriptClassDefinition* classInfo;
     int collect;
     int found;
-    int excludeFlag26;
+    int excludeMessengers;
 };
 
 // Object mask and destination for flagged spatial objects.

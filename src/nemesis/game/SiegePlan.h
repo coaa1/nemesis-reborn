@@ -4,15 +4,15 @@
 #include "game/Unit.h"
 #include "world/MapObject.h"
 
+struct BuilderAssignment;
 class CVXMapObj;
 class CVXScriptObj;
 class CVXUnit;
 class ScriptObjectList;
-struct SiegeBuilderAssignment;
 
 #pragma pack(push, 2)
-// Builder pointer, construction target pointer, and squared assignment distance.
-struct SiegeBuilderAssignment
+// A siege builder paired with a target and their squared distance, sorted by target then distance.
+struct BuilderAssignment
 {
 
     CVXUnit* builder;
@@ -31,7 +31,7 @@ public:
     {
     }
 
-    stl::vector<SiegeBuilderAssignment> assignments;
+    stl::vector<BuilderAssignment> assignments;
     unsigned int assignmentCount;
     unsigned int builderCapacity;
     unsigned int remainingBuilderCount;

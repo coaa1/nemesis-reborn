@@ -458,8 +458,8 @@ constexpr int kMessageTextControlId = 0x1002;
 
 enum PlayerSlotKind
 {
-    kOccupiedSlotKind1 = 1,
-    kOccupiedSlotKind2 = 2,
+    kComputerPlayerSlotKind = 1,
+    kClosedPlayerSlotKind = 2,
     kHumanPlayerSlotKind = 3
 };
 
@@ -480,8 +480,8 @@ GameSettings ReadLocalLobbySettings(const CVXUIMultiplayerGame& menu)
     configuration.noBonus = menu.noBonus;
     configuration.noFog = menu.fogDisabled;
     configuration.noExploration = menu.explorationDisabled;
-    configuration.sharedControl = menu.allianceRelationFlag32;
-    configuration.sharedSupport = menu.allianceRelationFlag4;
+    configuration.sharedControl = menu.sharedControl;
+    configuration.sharedSupport = menu.sharedSupport;
     configuration.randomMap = menu.useProfileRace;
     configuration.disabledFeatures = menu.randomMapFlags;
     configuration.randomSeed = menu.syncSeed;
@@ -509,8 +509,8 @@ void StoreLocalLobbySettings(CVXUIMultiplayerGame& menu, const GameSettings& con
     menu.noBonus = configuration.noBonus;
     menu.fogDisabled = configuration.noFog;
     menu.explorationDisabled = configuration.noExploration;
-    menu.allianceRelationFlag32 = configuration.sharedControl;
-    menu.allianceRelationFlag4 = configuration.sharedSupport;
+    menu.sharedControl = configuration.sharedControl;
+    menu.sharedSupport = configuration.sharedSupport;
     menu.useProfileRace = configuration.randomMap;
     menu.randomMapFlags = configuration.disabledFeatures;
     menu.syncSeed = configuration.randomSeed;
@@ -577,7 +577,7 @@ void RecountLobbyPlayers(CVXUIMultiplayerGame& menu)
 
         if (kind == kHumanPlayerSlotKind)
             ++humanCount;
-        else if (kind == kOccupiedSlotKind1 || kind == kOccupiedSlotKind2)
+        else if (kind == kComputerPlayerSlotKind || kind == kClosedPlayerSlotKind)
             --humanCapacity;
     }
 
@@ -602,7 +602,8 @@ void RecountLobbyPlayers(CVXUIMultiplayerGame& menu)
 
 __forceinline bool IsMapFileMissing(const char* mapName)
 {
-    const stl::string filename = stl::string(mapName) + ".bfhp";
+    const stl::string name(mapName);
+    const stl::string filename = name + ".bfhp";
     return !g_fileExists(filename.c_str());
 }
 
@@ -823,7 +824,7 @@ const unsigned char kComputerSlotControl = 2;
 
 void PublishLobbySettings(CVXUIMultiplayerGame& menu)
 {
-    unsigned int checksum = menu.allianceRelationFlag32 + 2u * menu.allianceRelationFlag4;
+    unsigned int checksum = menu.sharedControl + 2u * menu.sharedSupport;
     checksum = menu.useProfileRace + 2u * checksum;
     checksum = menu.fogDisabled + 2u * checksum;
     checksum = menu.explorationDisabled + 2u * checksum;
@@ -971,8 +972,8 @@ enum
     kExcludeWildlife = 0x100,
     kExcludeItemHolders = 0x200,
     kAllianceBaseRelations = 0x11,
-    kAllianceOptionalRelation32 = 0x20,
-    kAllianceOptionalRelation4 = 4
+    kAllianceSharedControlRelation = 0x20,
+    kAllianceSharedSupportRelation = 4
 };
 
 const char* const kRandomMapPack = "Packs/RandomMap";
@@ -1161,8 +1162,8 @@ bool AreTeammates(const signed char* teams, int first, int second)
 
 void ApplyAlliances(PlayerData* players, const signed char* teams, const LobbyConfiguration& lobby)
 {
-    const unsigned int allied = kAlliedRelation + (lobby.allianceRelationFlag32 ? kSharedControlRelation : 0)
-        + (lobby.allianceRelationFlag4 ? kSharedSupportRelation : 0);
+    const unsigned int allied = kAlliedRelation + (lobby.sharedControl ? kSharedControlRelation : 0)
+        + (lobby.sharedSupport ? kSharedSupportRelation : 0);
     for (int first = 0; first < kPlayerCount - 1; ++first)
     {
         for (int second = first + 1; second < kPlayerCount; ++second)
@@ -2234,7 +2235,6 @@ void CVXUIMultiplayerGame::UpdatePlayerCountsAndRefreshSlot(unsigned int slot)
     UpdateStartButton();
 }
 
-// Compiler gap: not proven equal to the original (different: 148 of 247 trials agree. First difference: memory at 0x10020300: original leaves 0x10020200, rebuilt leaves 0x00000009). The game runs the original machine code for this function.
 void CVXUIMultiplayerGame::RefreshMapDescription()
 {
     CUITextW* description = static_cast<CUITextW*>(FindChildOfClass(kMapDescriptionControlId, g_cUITextWClassName));

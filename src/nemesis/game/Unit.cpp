@@ -169,7 +169,7 @@ void QueueUnitUntilAIStarts(CVXUnit* unit)
 
 void RemoveDeadUnitsFromStoreBin()
 {
-    stl::deque<unsigned short>& storeBin = g_scriptObjectStoreBin_8c6b30;
+    stl::deque<unsigned short>& storeBin = g_storeBinHandles;
     stl::deque<unsigned short>::iterator entry = storeBin.begin();
     while (entry != storeBin.end())
     {
@@ -215,7 +215,7 @@ StoreBinIterator FindInStoreBin(StoreBinIterator first, StoreBinIterator last, c
 
 bool IsInStoreBin(unsigned short unitHandle)
 {
-    stl::deque<unsigned short>& storeBin = g_scriptObjectStoreBin_8c6b30;
+    stl::deque<unsigned short>& storeBin = g_storeBinHandles;
     StoreBinIterator end = storeBin.end();
     return FindInStoreBin(storeBin.begin(), storeBin.end(), unitHandle) != end;
 }
@@ -933,7 +933,7 @@ bool IsSameAiCell(int oldX, int oldY, int newX, int newY)
 
 unsigned short FindGaikaAt(int x, int y)
 {
-    return g_globalAI ? CVXGlobalAI::GetGaikaAtPosition(x, y) : 0;
+    return g_globalAI ? g_globalAI->GetGaikaAtPosition(x, y) : 0;
 }
 
 void MoveSquadToGaika(unsigned short squadId, unsigned short oldGaika, unsigned short newGaika)
@@ -1058,7 +1058,7 @@ void CVXUnit::AddToStoreBin()
 {
     RemoveDeadUnitsFromStoreBin();
     if (!IsInStoreBin(Handle))
-        g_scriptObjectStoreBin_8c6b30.push_back(Handle);
+        g_storeBinHandles.push_back(Handle);
 }
 
 void CVXUnit::RemoveFromStoreBin()
@@ -1894,7 +1894,6 @@ void CVXUnit::OnDeath()
     CVXScriptObj::OnDeath();
 }
 
-// Compiler gap: not proven equal to the original (different: 30 of 49 trials agree. First difference: call #1 to 004e9940: stack argument 2 is 0x10020014 in the original, 0x14 in the rebuilt). The game runs the original machine code for this function.
 void CVXUnit::SetPosition(Point32* newPosition, unsigned int refreshVisible, unsigned int updateVisible)
 {
     Point32 previousPosition;
@@ -1903,7 +1902,8 @@ void CVXUnit::SetPosition(Point32* newPosition, unsigned int refreshVisible, uns
         (newPosition->x != g_invalidPosition.x || newPosition->y != g_invalidPosition.y))
     {
         CVXHolder* holder = static_cast<CVXHolder*>(ResolveHandle(holderId));
-        holder->RemoveUnit(Handle);
+        stl::deque<unsigned short>::iterator removedPosition;
+        holder->RemoveUnit(&removedPosition, Handle);
         holderId = kInvalidObjectHandle;
     }
     CVXScriptObj::SetPosition(newPosition, refreshVisible, updateVisible);
@@ -2541,7 +2541,7 @@ Point32* CVXUnit::GetTargetPosition(Point32* output)
     return output;
 }
 
-int CVXUnit::EnterHolder(unsigned int newHolderId, int argument)
+int CVXUnit::EnterHolder(unsigned short newHolderId, int argument)
 {
     Point32 previousPosition;
     GetTargetPosition(&previousPosition);
@@ -2549,11 +2549,14 @@ int CVXUnit::EnterHolder(unsigned int newHolderId, int argument)
     {
         CVXHolder* previousHolder = static_cast<CVXHolder*>(ResolveHandle(holderId));
         if (previousHolder)
-            previousHolder->RemoveUnit(Handle);
+        {
+            stl::deque<unsigned short>::iterator removedPosition;
+            previousHolder->RemoveUnit(&removedPosition, Handle);
+        }
     }
 
     CVXHolder* newHolder = static_cast<CVXHolder*>(ResolveHandle(newHolderId));
-    int entered = newHolder->AddUnit((newHolderId & 0xffff0000u) | Handle, argument);
+    int entered = newHolder->AddUnit(Handle, argument);
     if (!entered)
         return entered;
 
@@ -2563,7 +2566,7 @@ int CVXUnit::EnterHolder(unsigned int newHolderId, int argument)
     if (visibleObject)
         static_cast<CVXVisibleEntity*>(visibleObject)->InvalidateView();
     StopAnimation();
-    holderId = static_cast<unsigned short>(newHolderId);
+    holderId = newHolderId;
     Point32 currentPosition;
     Point32* resolvedPosition = GetTargetPosition(&currentPosition);
     UpdateAIUnitPosition(this, previousPosition.x, previousPosition.y, resolvedPosition->x, resolvedPosition->y);
@@ -3072,20 +3075,20 @@ void RegisterPositionedUnitWithAI(CVXUnit* unit)
         RegisterUnitWithAI(unit);
 }
 
-// Compiler gap: not proven equal to the original (different: 52 of 270 trials agree. First difference: return value: original 0xd, rebuilt 0x0 (the original is void in effect: EAX holds leftovers, read only by ). The game runs the original machine code for this function.
-unsigned int UpdateAIUnitPosition(CVXUnit* unit, int oldX, int oldY, int newX, int newY)
+// Compiler gap: not proven equal to the original (different: 122 of 270 trials agree. First difference: return value: original 0x0, rebuilt 0x10010700). The game runs the original machine code for this function.
+void UpdateAIUnitPosition(CVXUnit* unit, int oldX, int oldY, int newX, int newY)
 {
     if (!g_aiUnitTrackingEnabled || IsNullOrDead(unit) || (unit->dwFlags & kAiTrackingExcludedMapFlag))
-        return 0;
+        return;
     if (unit->GetUnitFlags(kAiTrackingExcludedUnitFlag) || !unit->player)
-        return 0;
+        return;
     if (!unit->squadId)
     {
         RegisterUnitWithAI(unit);
-        return 0;
+        return;
     }
     if (IsSameAiCell(oldX, oldY, newX, newY))
-        return 0;
+        return;
 
     const unsigned short oldGaika = FindGaikaAt(oldX, oldY);
     const unsigned short newGaika = FindGaikaAt(newX, newY);
@@ -3112,7 +3115,6 @@ unsigned int UpdateAIUnitPosition(CVXUnit* unit, int oldX, int oldY, int newX, i
         UpdateGaikaVisibility(oldGaika);
         UpdateGaikaVisibility(newGaika);
     }
-    return 0;
 }
 
 int UpdateAIUnitSquadForDestination(CVXUnit* unit, unsigned int x, unsigned int y)
@@ -3130,7 +3132,7 @@ int UpdateAIUnitSquadForDestination(CVXUnit* unit, unsigned int x, unsigned int 
     if (!unit->squadId || !unit->player)
         return 0;
 
-    unsigned int region = g_globalAI ? CVXGlobalAI::GetGaikaAtPosition(x, y) : 0;
+    unsigned int region = g_globalAI ? g_globalAI->GetGaikaAtPosition(x, y) : 0;
     return reinterpret_cast<int>(AssignUnitToSquad(unit, region));
 }
 

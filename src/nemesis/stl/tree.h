@@ -385,12 +385,14 @@ public:
     tree(const tree& other) : compare_(other.compare_) {
         allocate_header();
         preserve_compare_bytes(other.compare_);
-        header_->color_ = tree_red;
         if (other.root()) {
-            root() = clone_subtree(other.root(), header_);
+            header_->color_ = tree_red;
+            tree_node_base* copiedRoot = clone_subtree(other.root(), header_);
+            root() = copiedRoot;
             header_->left_ = tree_node_base::minimum(root());
             header_->right_ = tree_node_base::maximum(root());
         } else {
+            header_->color_ = tree_red;
             root() = 0;
             header_->left_ = header_;
             header_->right_ = header_;

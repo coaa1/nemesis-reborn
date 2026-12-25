@@ -941,7 +941,7 @@ unsigned char CommandDefinition::CompareNameToRepair()
     return strcmp(actionName.c_str(), kRepairCommandName) == 0;
 }
 
-bool ComparePendingCommandRegistrations(const CommandRegistrationData* left, const CommandRegistrationData* right)
+bool ComparePendingCommandRegistrations(const CommandRegistrationNameKey* left, const CommandRegistrationNameKey* right)
 {
     if (left->id != right->id)
     {
@@ -1206,7 +1206,7 @@ void CCmdRegistry::ReloadButtonImages(stl::string prefix)
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 196 of 200 trials agree. First difference: memory at 0x1002a610: original leaves 0x1002a500, rebuilt leaves 0x0002a500). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 219 of 221 trials agree. First difference: memory at 0x10002420: original leaves 0x10f40000, rebuilt leaves 0x10000000). The game runs the original machine code for this function.
 const char* CCmdRegistry::ParseTag(unsigned int unused, void* node)
 {
     const XmlElement* tag = static_cast<const XmlElement*>(node);
@@ -1485,39 +1485,24 @@ void CCmdRegistry::AddPendingRegistration(unsigned int id, const char* name, uns
     position->second.push_back(value);
 }
 
-// Compiler gap: not proven equal to the original (different: 100 of 101 trials agree. First difference: call #0: original calls 00568730, rebuilt calls 0070aa80). The game runs the original machine code for this function.
 void CCmdRegistry::ResolvePendingRegistrations(stl::map<stl::string, unsigned int>* nameLookup)
 {
-    for (const auto& pending : pendingRegistrations)
+    for (auto pending = pendingRegistrations.begin(); pending != pendingRegistrations.end(); ++pending)
     {
-        const CommandRegistrationNameKey& source = pending.first;
-        stl::string name(source.text);
-        auto found = nameLookup->find(stl::string(name.c_str()));
+        const CommandRegistrationNameKey source = pending->first;
+        auto found = nameLookup->find(stl::string(source.text.c_str()));
         unsigned int mappedValue = found == nameLookup->end() ? 0 : found->second;
-        for (unsigned int value : pending.second)
+        for (auto value = pending->second.begin(); value != pending->second.end(); ++value)
         {
             auto key = stl::make_pair(GetRegistrationPointer<ScriptClassDefinition>(source.id), source.flag);
             auto position = registrationTrees.lower_bound(key);
             if (position == registrationTrees.end() || RegistrationTreeKeyPrecedes(source, position->first))
             {
-                PendingRegistrationPrefix prefix;
-                prefix.id = source.id;
-                prefix.flag = source.flag;
-                stl::map<unsigned int, stl::vector<unsigned int>> values;
-                PendingRegistrationTree entry(&prefix, &values);
-                stl::map<ScriptClassDefinition*, stl::vector<CommandDefinition*>> commandsByTarget;
-                for (const auto& target : entry.values)
-                {
-                    auto& definitions = commandsByTarget[GetRegistrationPointer<ScriptClassDefinition>(target.first)];
-                    for (unsigned int commandId : target.second)
-                    {
-                        definitions.push_back(GetRegistrationPointer<CommandDefinition>(commandId));
-                    }
-                }
-                position = registrationTrees.insert(position, stl::make_pair(key, commandsByTarget));
+                stl::map<ScriptClassDefinition*, stl::vector<CommandDefinition*>> noTargets;
+                position = registrationTrees.insert(position, stl::make_pair(key, noTargets));
             }
             position->second[GetRegistrationPointer<ScriptClassDefinition>(mappedValue)].push_back(
-                GetRegistrationPointer<CommandDefinition>(value));
+                GetRegistrationPointer<CommandDefinition>(*value));
         }
     }
     pendingRegistrations.clear();
@@ -1552,23 +1537,18 @@ StringPairRecord::StringPairRecord(const stl::string* sourceText, const stl::pai
     secondText = CopyOwnedText(second);
 }
 
-// Compiler gap: not proven equal to the original (different: 69 of 70 trials agree. First difference: memory at 0x10: original leaves 0x00010000, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 PendingRegistrationTree::PendingRegistrationTree(
     const PendingRegistrationPrefix* prefix, const stl::map<unsigned int, stl::vector<unsigned int>>* source)
     : id(prefix->id), flag(prefix->flag), values(*source)
 {
 }
 
-// Compiler gap: not proven equal to the original (different: 57 of 58 trials agree. First difference: memory at 0x20: original leaves 0x00c17b10, rebuilt leaves 0x00c17810). The game runs the original machine code for this function.
 CommandRegistrationData::CommandRegistrationData(
     CommandRegistrationNameKey* source, stl::vector<unsigned int>* registrationValues)
-    : text(source->text.data(), source->text.size()), values(*registrationValues)
+    : key(*source), values(*registrationValues)
 {
-    id = source->id;
-    flag = source->flag;
 }
 
-// Compiler gap: not proven equal to the original (different: 81 of 115 trials agree. First difference: original: return ; rebuilt: fault access to 0x1000 (after 0 calls)). The game runs the original machine code for this function.
 UintVectorRecord::UintVectorRecord(const UintVectorRecord& source)
     : value(source.value), values(source.values)
 {
@@ -1582,7 +1562,6 @@ void CopyConstructOwnedStringPairRecord(OwnedStringPairRecord* destination, cons
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 263 of 265 trials agree. First difference: memory at 0x8: original leaves 0x00040000, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 void CopyConstructUintTreeRecord(PendingRegistrationTree* destination, const PendingRegistrationTree* source)
 {
     if (!destination)
@@ -1593,7 +1572,6 @@ void CopyConstructUintTreeRecord(PendingRegistrationTree* destination, const Pen
     new (destination) PendingRegistrationTree(*source);
 }
 
-// Compiler gap: not proven equal to the original (different: 66 of 68 trials agree. First difference: original: return ; rebuilt: still running (a loop the original does not have, such as clearing a buffer it l). The game runs the original machine code for this function.
 void CopyConstructStringVectorRecord(CommandRegistrationData* destination, const CommandRegistrationData* source)
 {
     if (!destination)
@@ -1601,14 +1579,7 @@ void CopyConstructStringVectorRecord(CommandRegistrationData* destination, const
         return;
     }
 
-    new (&destination->text) stl::string(source->text.c_str(), source->text.size());
-    destination->id = source->id;
-    destination->flag = source->flag;
-
-    const unsigned int valueCount = source->values.size();
-    new (&destination->values) stl::vector<unsigned int>;
-    destination->values.reserve(valueCount);
-    destination->values.insert(destination->values.end(), source->values.begin(), source->values.end());
+    new (destination) CommandRegistrationData(*source);
 }
 
 OwnedTextRecord::OwnedTextRecord(const OwnedTextRecord& source)

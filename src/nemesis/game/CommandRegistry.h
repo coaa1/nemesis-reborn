@@ -31,6 +31,7 @@ struct OwnedStringPairRecord;
 struct PendingRegistrationPrefix;
 struct PendingRegistrationTree;
 class Point32;
+struct RegistrationTreeKeyLess;
 struct ScriptBytecodeHeader;
 class ScriptClassDefinition;
 class ScriptObjectList;
@@ -193,6 +194,11 @@ struct CommandRegistrationNameKey
         : id(registrationId), text(name), flag(registrationFlag)
     {
     }
+    CommandRegistrationNameKey(const CommandRegistrationNameKey& source) : text(source.text)
+    {
+        id = source.id;
+        flag = source.flag;
+    }
     bool operator<(const CommandRegistrationNameKey& other) const
     {
         if (id != other.id)
@@ -227,6 +233,23 @@ struct CommandFactory
     CVXCmdBase* (*create)();
 };
 
+#pragma pack(push, 1)
+// Orders registration-tree keys the way CompareCommandRegistrationKeys does: unflagged keys first, then by class.
+struct RegistrationTreeKeyLess
+{
+    bool operator()(const stl::pair<ScriptClassDefinition*, unsigned char>& left, const stl::pair<ScriptClassDefinition*, unsigned char>& right) const
+    {
+        const bool leftFlagged = left.second != 0;
+        const bool rightFlagged = right.second != 0;
+        if (leftFlagged != rightFlagged)
+        {
+            return rightFlagged;
+        }
+        return left.first < right.first;
+    }
+};
+#pragma pack(pop)
+
 // All commands of the game, read from the command definition files.
 class CCmdRegistry : virtual public CommandCatalog, virtual public XmlTagHandler
 {
@@ -250,7 +273,7 @@ public:
     virtual int GetCommandCount();
 
     stl::map<stl::string, stl::map<unsigned int, CommandSource>> classCommandLists;
-    stl::map<stl::pair<ScriptClassDefinition*, unsigned char>, stl::map<ScriptClassDefinition*, stl::vector<CommandDefinition*>>> registrationTrees;
+    stl::map<stl::pair<ScriptClassDefinition*, unsigned char>, stl::map<ScriptClassDefinition*, stl::vector<CommandDefinition*>>, RegistrationTreeKeyLess> registrationTrees;
     stl::map<CommandRegistrationNameKey, stl::vector<unsigned int>> pendingRegistrations;
     unsigned int checksumFactor;
     unsigned int checksumTerm;
@@ -266,23 +289,20 @@ class CommandRegistrationData
 {
 public:
     CommandRegistrationData(CommandRegistrationNameKey* source, stl::vector<unsigned int>* values);
-    CommandRegistrationData(const CommandRegistrationData& source)
-        : id(source.id), text(source.text.data(), source.text.size()), flag(source.flag), values(source.values)
+    CommandRegistrationData(const CommandRegistrationData& source) : key(source.key), values(source.values)
     {
     }
-    CommandRegistrationData(unsigned int registrationId, const char* name, unsigned char registrationFlag) : id(registrationId), text(name), flag(registrationFlag) {}
+    CommandRegistrationData(unsigned int registrationId, const char* name, unsigned char registrationFlag) : key(registrationId, name, registrationFlag) {}
     ~CommandRegistrationData()
     {
     }
     unsigned char CopyIdAndReadFlag(const CommandRegistrationData& source)
     {
-        id = source.id;
-        return source.flag;
+        key.id = source.key.id;
+        return source.key.flag;
     }
 
-    unsigned int id;
-    stl::string text;
-    unsigned char flag;
+    CommandRegistrationNameKey key;
     stl::vector<unsigned int> values;
 };
 

@@ -47,7 +47,7 @@ class CVXGlobalAI
 public:
     void Persist(CVXPersistStream* archive);
     GaikaRegion* GetGaika(unsigned short index);
-    static unsigned int __stdcall GetGaikaAtPosition(int x, int y);
+    unsigned int GetGaikaAtPosition(int x, int y);
     void RecordMaika(unsigned short source, unsigned short destination, unsigned short maika);
     void UpdateSquadRegionRegistration(unsigned int squadHandle, unsigned int oldRegion, unsigned int newRegion);
     void UpdateObjectGaika(unsigned int objectId, unsigned int oldGaika, unsigned int newGaika);

@@ -146,8 +146,8 @@ enum
     PackedBitsPerPixel = 16,
     TrueColorBitsPerPixel = 24,
     DirectColorBitsPerPixel = 32,
-    CirclePixelFormat3 = 3,
-    CirclePixelFormat6 = 6
+    CircleRgb555PixelFormat = 3,
+    CircleRgb565PixelFormat = 6
 };
 
 Rect16 TranslateAndClip(const Rect16& rectangle, short originX, short originY,
@@ -963,7 +963,7 @@ void CMemoryDC::DrawCircle(int centerX, int centerY, short radius, unsigned int 
         }
         return;
     }
-    if (bitmap->pixelFormat != CirclePixelFormat3 && bitmap->pixelFormat != CirclePixelFormat6)
+    if (bitmap->pixelFormat != CircleRgb555PixelFormat && bitmap->pixelFormat != CircleRgb565PixelFormat)
     {
         return;
     }

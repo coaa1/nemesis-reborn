@@ -345,13 +345,13 @@ enum PropertyControlId
     settlementMaxPopulation = 0x03000014,
 
     unitHealthPercent = 0x04000003,
-    objectFlag27Toggle = 0x04000006,
-    objectFlag26Toggle = 0x04000008,
-    objectFlag19Toggle = 0x0400000a,
+    templateUnitToggle = 0x04000006,
+    messengerToggle = 0x04000008,
+    partyMemberToggle = 0x0400000a,
     unitLevel = 0x0400000b,
     wagonAmount = 0x0400001b,
-    unitFlag18Toggle = 0x0400001f,
-    unitFlag17InverseToggle = 0x04000021,
+    noAiControlToggle = 0x0400001f,
+    doesNotEatToggle = 0x04000021,
     firstCargoTypeButton = 0x04020021,
     secondCargoTypeButton = 0x04020022,
 
@@ -365,17 +365,17 @@ enum PropertyControlId
 
 enum MapObjectFlag
 {
-    objectFlag19 = 1 << 19,
+    partyMemberObjectFlag = 1 << 19,
     mapUnitObjectFlag = 1 << 22,
     mapBuildingObjectFlag = 1 << 23,
-    objectFlag26 = 1 << 26,
-    objectFlag27 = 1 << 27
+    messengerObjectFlag = 1 << 26,
+    templateObjectFlag = 1 << 27
 };
 
 enum UnitFlag
 {
-    unitFlag17 = 1 << 17,
-    unitFlag18 = 1 << 18
+    eatsFoodUnitFlag = 1 << 17,
+    noAiControlUnitFlag = 1 << 18
 };
 
 enum PropertyPageMode
@@ -695,20 +695,20 @@ bool HandleControlActivation(CObjPropsDlg& dialog, unsigned int controlId, unsig
     case removeFromGroup:
         ChangeGroupMembership(dialog, controlId == addToGroup);
         return true;
-    case objectFlag27Toggle:
-        ApplyObjectFlagToggle(dialog, controlId, objectFlag27);
+    case templateUnitToggle:
+        ApplyObjectFlagToggle(dialog, controlId, templateObjectFlag);
         return true;
-    case objectFlag26Toggle:
-        ApplyObjectFlagToggle(dialog, controlId, objectFlag26);
+    case messengerToggle:
+        ApplyObjectFlagToggle(dialog, controlId, messengerObjectFlag);
         return true;
-    case objectFlag19Toggle:
-        ApplyObjectFlagToggle(dialog, controlId, objectFlag19);
+    case partyMemberToggle:
+        ApplyObjectFlagToggle(dialog, controlId, partyMemberObjectFlag);
         return true;
-    case unitFlag18Toggle:
-        ApplyUnitFlagToggle(dialog, controlId, unitFlag18, false);
+    case noAiControlToggle:
+        ApplyUnitFlagToggle(dialog, controlId, noAiControlUnitFlag, false);
         return true;
-    case unitFlag17InverseToggle:
-        ApplyUnitFlagToggle(dialog, controlId, unitFlag17, true);
+    case doesNotEatToggle:
+        ApplyUnitFlagToggle(dialog, controlId, eatsFoodUnitFlag, true);
         return true;
     case firstCargoTypeButton:
         SetWagonCargoType(dialog, buttonValue != 0);
@@ -1000,11 +1000,11 @@ enum : unsigned int
     settlementFood = 0x300000b,
     populationControlsFirst = 0x300000c,
     unitHealth = 0x4000003,
-    unitFlag27Button = 0x4000006,
-    unitFlag26Button = 0x4000008,
-    unitPropertyFlagButton = 0x400000a,
-    unitOrder18Button = 0x400001f,
-    unitInverseOrder17Button = 0x4000021,
+    templateUnitButton = 0x4000006,
+    messengerButton = 0x4000008,
+    partyMemberButton = 0x400000a,
+    noAiControlButton = 0x400001f,
+    doesNotEatButton = 0x4000021,
     wagonCargoZeroButton = 0x4020021,
     wagonCargoOtherButton = 0x4020022
 };
@@ -1059,10 +1059,10 @@ void SetPropertyCheckValue(CObjPropsDlg& dialog, unsigned int id, int value)
         button->SetValue(value == noSelectionValue ? mixedCheckValue : value, 1);
 }
 
-constexpr unsigned int unitPropertyBit27Mask = 1u << 27;
-constexpr unsigned int unitPropertyBit26Mask = 1u << 26;
-constexpr unsigned int unitOrderBit18Mask = 1u << 18;
-constexpr unsigned int unitOrderBit17Mask = 1u << 17;
+constexpr unsigned int templateUnitMask = 1u << 27;
+constexpr unsigned int messengerMask = 1u << 26;
+constexpr unsigned int noAiControlMask = 1u << 18;
+constexpr unsigned int eatsFoodMask = 1u << 17;
 
 struct PropertyText
 {
@@ -1698,11 +1698,11 @@ void CObjPropsDlg::RefreshUnitProperties()
 
     int percentage = noSelectionValue;
     int level = noSelectionValue;
-    int propertyBit27CheckState = noSelectionValue;
-    int propertyBit26CheckState = noSelectionValue;
-    int editorPropertyFlag = noSelectionValue;
-    int orderBit18CheckState = noSelectionValue;
-    int orderBit17ClearCheckState = noSelectionValue;
+    int templateUnitCheckState = noSelectionValue;
+    int messengerCheckState = noSelectionValue;
+    int partyMemberCheckState = noSelectionValue;
+    int noAiControlCheckState = noSelectionValue;
+    int doesNotEatCheckState = noSelectionValue;
 
     for (auto selected = selectedObjects.objectIds.begin(); selected != selectedObjects.objectIds.end(); ++selected)
     {
@@ -1722,12 +1722,12 @@ void CObjPropsDlg::RefreshUnitProperties()
         unsigned int flags = unit->dwFlags;
         if (flags & unitObjectFlag)
         {
-            MergeCheckValue(propertyBit27CheckState, (flags & unitPropertyBit27Mask) != 0);
-            MergeCheckValue(propertyBit26CheckState, (flags & unitPropertyBit26Mask) != 0);
-            MergeCheckValue(editorPropertyFlag, unit->ExtractEditorPropertyFlag() != 0);
+            MergeCheckValue(templateUnitCheckState, (flags & templateUnitMask) != 0);
+            MergeCheckValue(messengerCheckState, (flags & messengerMask) != 0);
+            MergeCheckValue(partyMemberCheckState, unit->ExtractEditorPropertyFlag() != 0);
             unsigned int orders = unit->unitFlags;
-            MergeCheckValue(orderBit18CheckState, (orders & unitOrderBit18Mask) != 0);
-            MergeCheckValue(orderBit17ClearCheckState, (orders & unitOrderBit17Mask) == 0);
+            MergeCheckValue(noAiControlCheckState, (orders & noAiControlMask) != 0);
+            MergeCheckValue(doesNotEatCheckState, (orders & eatsFoodMask) == 0);
         }
     }
 
@@ -1769,11 +1769,11 @@ void CObjPropsDlg::RefreshUnitProperties()
         }
     }
 
-    SetPropertyCheckValue(*this, unitFlag27Button, propertyBit27CheckState);
-    SetPropertyCheckValue(*this, unitFlag26Button, propertyBit26CheckState);
-    SetPropertyCheckValue(*this, unitPropertyFlagButton, editorPropertyFlag);
-    SetPropertyCheckValue(*this, unitOrder18Button, orderBit18CheckState);
-    SetPropertyCheckValue(*this, unitInverseOrder17Button, orderBit17ClearCheckState);
+    SetPropertyCheckValue(*this, templateUnitButton, templateUnitCheckState);
+    SetPropertyCheckValue(*this, messengerButton, messengerCheckState);
+    SetPropertyCheckValue(*this, partyMemberButton, partyMemberCheckState);
+    SetPropertyCheckValue(*this, noAiControlButton, noAiControlCheckState);
+    SetPropertyCheckValue(*this, doesNotEatButton, doesNotEatCheckState);
 }
 
 void CObjPropsDlg::RefreshUnitEntitySelection()

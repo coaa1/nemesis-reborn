@@ -640,7 +640,7 @@ bool CatapultEscapeSearch::ConsiderThreat(CVXMapObj* candidate)
     return true;
 }
 
-void CVXCatapult::DieIfSettlementLinkedStateIsZero(int unused)
+void CVXCatapult::DieIfSettlementLinkedStateIsZero(unsigned short unitId)
 {
     CVXSettlement* settlement = static_cast<CVXSettlement*>(ResolveHandle(settlementId));
     CVXHolder* holder = static_cast<CVXHolder*>(ResolveHandle(settlement->unitHolderId));

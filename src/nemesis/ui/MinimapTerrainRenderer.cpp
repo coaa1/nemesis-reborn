@@ -234,7 +234,7 @@ void InitializeCollector(MiniMapImageCollector& collector, const Rect32& scaledS
     collector.outputOriginY = scaledScreen.top;
 }
 
-void CollectObjectImages(MiniMapImageCollector& collector, World& world)
+__forceinline void CollectObjectImages(MiniMapImageCollector& collector, World& world)
 {
     RectangleArea area(world.bounds);
     Rect32 scan = area.bounds;

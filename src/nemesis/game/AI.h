@@ -43,7 +43,7 @@ public:
     void SetGaikaPriority(unsigned short entryIndex, int priority);
     void Update(ThreadRecord* thread);
     void WriteStoredIntegerToScriptThreadText(int threadId);
-    unsigned int GetGaikaStrategy(unsigned int gaikaId);
+    unsigned int GetGaikaStrategy(unsigned short gaikaId);
     void RunGaikaStrategy(unsigned short gaikaId, unsigned int strategy);
     unsigned short GetSettlementEconomyScript(CVXSettlement* settlement);
     void RunSettlementEconomyScript(CVXSettlement* settlement, unsigned int script);

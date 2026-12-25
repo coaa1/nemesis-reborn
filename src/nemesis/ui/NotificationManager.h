@@ -87,16 +87,21 @@ public:
     Point32 lastNotificationPosition;
 };
 
-// Owned strings at offsets zero, sixteen, and twenty-eight; unidentified intervening word.
-class StringTripleRecord
+// Value type of NotificationManager::definitions: the notification identifier followed by the NotificationDefinition members, flat because the original pair destructor inlines the definition destructor.
+struct NotificationDefinitionEntry
 {
-public:
-    ~StringTripleRecord();
+    ~NotificationDefinitionEntry();
 
-    stl::string primary;
+    stl::string key;
     CVXImage* animation;
-    stl::string secondary;
-    stl::string tertiary;
+    stl::string sound;
+    stl::string text;
+    unsigned int suspendRadius;
+    unsigned int activeTime;
+    int changePositionTime;
+    int frameChangeTime;
+    int objectNotifyTime;
+    int priority;
 };
 #pragma pack(pop)
 

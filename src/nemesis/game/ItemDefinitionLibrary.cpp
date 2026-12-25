@@ -554,7 +554,7 @@ int FindDefinitionIndex(const ItemDefinitionLibrary& library, const char* id)
 }
 
 ItemDefinition::ItemDefinition()
-    : image_24(nullptr),
+    : imageBitmap(nullptr),
       level(0),
       healthBonus(0),
       maxAttackBonus(0),
@@ -637,7 +637,7 @@ const char* ItemDefinitionLibrary::ParseTag(unsigned int context, void* element)
                 reinterpret_cast<const unsigned char*>("yes")) == 0;
 
         const char* imageError;
-        currentDefinition->image_24 = AcquireSharedBitmap(currentDefinition->image.c_str(), &imageError);
+        currentDefinition->imageBitmap = AcquireSharedBitmap(currentDefinition->image.c_str(), &imageError);
         if (imageError)
         {
             LogItemError("can't load Item image");
@@ -731,7 +731,7 @@ void* ItemDefinitionLibrary::LoadXml(const char* filename)
     return reader.ParseFile(filename, kTranslationTemplateBufferSize);
 }
 
-// Compiler gap: not proven equal to the original (different: 177 of 202 trials agree. First difference: memory at 0x10016604: original leaves 0x0000fa73, rebuilt leaves 0x00760073). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 206 of 207 trials agree. First difference: call #7: original calls 0070aa80, rebuilt calls 10040000). The game runs the original machine code for this function.
 const char* ItemDefinitionLibrary::SaveXml(const char* filename)
 {
     const char* openError = nullptr;
@@ -803,7 +803,7 @@ ItemDefinition* ItemDefinition::Assign(const ItemDefinition* source)
     id = source->id;
     image = source->image;
     sound = source->sound;
-    image_24 = source->image_24;
+    imageBitmap = source->imageBitmap;
     description = source->description;
     level = source->level;
     healthBonus = source->healthBonus;

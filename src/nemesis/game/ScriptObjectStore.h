@@ -18,7 +18,7 @@ void PersistObjectDeque(CVXPersistStream* stream, stl::deque<CVXCmd*>* objects, 
 
 extern ScriptObjectList g_scriptObjectStoreBin;
 extern const int* g_scriptObjectStoreBinVirtualBaseTable;
-extern stl::deque<unsigned short> g_scriptObjectStoreBin_8c6b30;
+extern stl::deque<unsigned short> g_storeBinHandles;
 extern unsigned short* g_storeBinBeginBlockStart;
 extern unsigned short* g_storeBinBeginBlockEnd;
 extern unsigned short** g_storeBinBeginMapEntry;

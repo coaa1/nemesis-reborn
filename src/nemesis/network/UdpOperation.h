@@ -26,8 +26,8 @@ struct UdpOperationContext
     void* operationArray;
     UdpOperationSocket* sockets;
     char name[32];
-    char thirdCreationText[32];
-    char secondCreationText[32];
+    char secretKey[32];
+    char engineName[32];
     int socketCount;
     int startupBookkeeping[2];
     void (__cdecl *callback)(UdpOperationContext*, int, GameSpyServerBrowser*);
@@ -54,7 +54,7 @@ struct UdpOperationContext
 };
 #pragma pack(pop)
 
-UdpOperationContext* CreateUdpOperationContext(const char* name, const char* text2, const char* text3, int socketCount, void (__cdecl *callback)(UdpOperationContext*, int, GameSpyServerBrowser*), unsigned int unused, GameSpyServerBrowser* callbackContext);
+UdpOperationContext* CreateUdpOperationContext(const char* gameName, const char* engineName, const char* secretKey, int socketCount, void (__cdecl *callback)(UdpOperationContext*, int, GameSpyServerBrowser*), unsigned int unused, GameSpyServerBrowser* callbackContext);
 void DestroyUdpOperationContext(UdpOperationContext* context);
 int OpenUdpOperationSockets(UdpOperationContext* context);
 void StoreArgumentAndInvokeRegisteredCallback(UdpOperationContext* context, unsigned int argument);

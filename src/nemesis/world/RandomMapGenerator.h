@@ -317,6 +317,13 @@ public:
     RandomMapGenerator* generator;
     int currentRace;
 };
+
+// Placement score of one candidate start position for each of the eight random-map players.
+struct PlayerPlacementScoreSet
+{
+
+    float values[8];
+};
 #pragma pack(pop)
 
 int GenerateRandomMapFromString(char* source, World** map);

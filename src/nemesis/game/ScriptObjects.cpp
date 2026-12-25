@@ -2476,7 +2476,6 @@ int Script_Obj_IsHeirOf(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 103 of 142 trials agree. First difference: memory at 0x10: original leaves 0x00000000, rebuilt leaves 0x00000017). The game runs the original machine code for this function.
 int Script_Obj_AddToStoreBin(ScriptStack& stack)
 {
     CVXScriptObj* object = stack.PopObject<CVXScriptObj>();

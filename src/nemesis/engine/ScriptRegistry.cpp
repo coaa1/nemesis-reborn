@@ -676,13 +676,6 @@ void InitializeGlobalScriptBindingRegistry()
 // Compiler gap: not proven equal to the original (different: 199 of 210 trials agree. First difference: memory at 0x10010208: original leaves 0x1001c500, rebuilt leaves 0x10010000). The game runs the original machine code for this function.
 void ScriptBindingRegistry::SetScriptBindingByteForKey(unsigned int key, unsigned char byteToStore)
 {
-    const auto binding = bindingBytes->find(key);
-    if (binding != bindingBytes->end())
-    {
-        binding->second = byteToStore;
-        return;
-    }
-    bindingBytes->resize(bindingBytes->size() + 1);
     (*bindingBytes)[key] = byteToStore;
 }
 

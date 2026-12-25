@@ -397,7 +397,7 @@ const char* CVXGameAdv::Update()
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 8 of 99 trials agree. First difference: call #1: original calls 00404960, rebuilt calls 005768b0). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 8 of 117 trials agree. First difference: call #1: original calls 00404960, rebuilt calls 005768b0). The game runs the original machine code for this function.
 void CVXGameAdv::CapturePartyAndApplyTransfer(stl::string transferText)
 {
     mapTransferState = new CVXPartyList;

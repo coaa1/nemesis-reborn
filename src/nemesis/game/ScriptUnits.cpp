@@ -3804,7 +3804,7 @@ int Script_ESG(ScriptStack& stack)
     Point32 center;
     UnprojectTerrainPoint(&center, WrappedMidpoint(g_mapView->viewport.right, g_mapView->viewport.left),
         WrappedMidpoint(g_mapView->viewport.bottom, g_mapView->viewport.top));
-    unsigned int regionId = CVXGlobalAI::GetGaikaAtPosition(center.x, center.y);
+    unsigned int regionId = g_globalAI->GetGaikaAtPosition(center.x, center.y);
     GaikaRegion* region = g_globalAI->GetGaika(regionId);
     EnemySquadCounter counter = {static_cast<unsigned int>(referencePlayer), 0};
     int regionIndex = g_globalAI ? static_cast<int>(region - g_globalAI->regions) : 0;
@@ -3827,7 +3827,7 @@ int Script_ESG(ScriptStack& stack)
                 break;
         }
     }
-    unsigned int finalRegionId = CVXGlobalAI::GetGaikaAtPosition(center.x, center.y) & kRegionIdMask;
+    unsigned int finalRegionId = g_globalAI->GetGaikaAtPosition(center.x, center.y) & kRegionIdMask;
     PrintConsoleFormatted(g_game->console, "Enemy squads in GAIKA %d = %d", finalRegionId, counter.count);
     return 0;
 }
@@ -3838,7 +3838,7 @@ int Script_GS(ScriptStack& stack)
     Point32 position;
     UnprojectTerrainPoint(&position, WrappedMidpoint(g_mapView->viewport.right, g_mapView->viewport.left),
         WrappedMidpoint(g_mapView->viewport.bottom, g_mapView->viewport.top));
-    unsigned int regionId = CVXGlobalAI::GetGaikaAtPosition(position.x, position.y);
+    unsigned int regionId = g_globalAI->GetGaikaAtPosition(position.x, position.y);
     unsigned int strategy = static_cast<CVXAI*>(static_cast<void*>(g_game->players[playerIndex].ai))->GetGaikaStrategy(regionId);
     const char* name = GetAIStateConstantName(strategy);
     PrintConsoleFormatted(g_game->console, "GAIKA %d is running %s", regionId & kRegionIdMask, name);

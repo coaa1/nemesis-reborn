@@ -45,14 +45,33 @@ public:
             push_back(*first);
     }
 
-    vector(const vector& source) : begin_(0), end_(0), capacity_end_(0) {
-        allocate_storage(source.size());
+    // The copy takes the source's size before it clears its own pointers, as STLport's base does with the size it is given.
+    vector(const vector& source) : vector(source.size(), source, copy_tag()) {}
+
+private:
+    struct copy_tag {};
+
+    vector(size_type count, const vector& source, copy_tag) : begin_(0), end_(0), capacity_end_(0) {
+        allocate_storage(count);
+        if (scalar_transfer()) {                         // STLport's trivial copy: the end follows from what memmove returns
+            const_pointer first = source.begin_;
+            const_pointer last = source.end_;
+            if (first == last) {
+                end_ = begin_;
+                return;
+            }
+            size_type bytes = byte_distance(first, last);
+            unsigned char* moved = static_cast<unsigned char*>(::memmove(begin_, first, bytes));
+            end_ = static_cast<pointer>(static_cast<void*>(moved + bytes));
+            return;
+        }
         pointer destination = begin_;
         for (const_iterator current = source.begin_; current != source.end_; ++current, ++destination)
             construct(destination, *current);
         end_ = destination;
     }
 
+public:
     ~vector() {
         destroy(begin_, end_);
         release_storage();
@@ -181,6 +200,45 @@ public:
             for (; position != old_end; ++position)
                 *position = saved;
         }
+    }
+
+    // A range of elements of the same type goes in all at once, as the library inserts forward iterators.
+    void insert(iterator position, pointer first, pointer last) { insert_range(position, first, last); }
+    void insert(iterator position, const_pointer first, const_pointer last) { insert_range(position, first, last); }
+
+    void insert_range(iterator position, const_pointer first, const_pointer last) {
+        if (first == last)
+            return;
+        size_type count = static_cast<size_type>(last - first);
+        if (static_cast<size_type>(capacity_end_ - end_) >= count) {
+            size_type tail = static_cast<size_type>(end_ - position);
+            pointer old_end = end_;
+            if (tail > count) {
+                uninitialized_copy_range(end_ - count, end_, end_);
+                end_ += count;
+                assign_backward(position, old_end - count, old_end);
+                assign_range(first, last, position);
+            } else {
+                const_pointer middle = first + tail;
+                uninitialized_copy_range(middle, last, end_);
+                end_ += count - tail;
+                uninitialized_copy_range(position, old_end, end_);
+                end_ += tail;
+                assign_range(first, middle, position);
+            }
+            return;
+        }
+        size_type old_size = size();
+        size_type new_capacity = old_size + (old_size < count ? count : old_size);
+        pointer storage = allocate(new_capacity);
+        pointer finish = uninitialized_copy_range(begin_, position, storage);
+        finish = uninitialized_copy_range(first, last, finish);
+        finish = uninitialized_copy_range(position, end_, finish);
+        destroy(begin_, end_);
+        release_storage();
+        begin_ = storage;
+        end_ = finish;
+        capacity_end_ = storage + new_capacity;
     }
 
     template<class InputIterator>

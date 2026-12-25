@@ -177,7 +177,8 @@ void RegisterSquad(SquadList& squadList, unsigned int squadHandle)
 enum
 {
     kWorldUnitsPerSlot = 128,
-    kRegionIndexMask = 0xffff
+    kRegionIndexMask = 0xffff,
+    kNoPosition = -1
 };
 
 unsigned short GetSquadAssignmentRegion(ArmySquad& squad)
@@ -242,7 +243,7 @@ unsigned int ReadGaikaRegionCodeAtPosition(unsigned int x, unsigned int y)
     GaikaRegion* region = nullptr;
     if (g_globalAI)
     {
-        unsigned short index = static_cast<unsigned short>(CVXGlobalAI::GetGaikaAtPosition(x, y));
+        unsigned short index = static_cast<unsigned short>(g_globalAI->GetGaikaAtPosition(x, y));
         if (g_globalAI)
             region = g_globalAI->GetGaika(index);
     }
@@ -256,7 +257,7 @@ unsigned int ReadGaikaRegionCodeAtObjectPosition(const CVXMapObj* object)
     GaikaRegion* region = nullptr;
     if (g_globalAI)
     {
-        unsigned short index = static_cast<unsigned short>(CVXGlobalAI::GetGaikaAtPosition(x, y));
+        unsigned short index = static_cast<unsigned short>(g_globalAI->GetGaikaAtPosition(x, y));
         if (g_globalAI)
             region = g_globalAI->GetGaika(index);
     }
@@ -498,17 +499,16 @@ GaikaRegion* CVXGlobalAI::GetGaika(unsigned short index)
     return &regions[index];
 }
 
-// Compiler gap: not proven equal to the original (different: 239 of 256 trials agree. First difference: original: return ; rebuilt: fault access to 0x5b39 (after 0 calls)). The game runs the original machine code for this function.
-unsigned int __stdcall CVXGlobalAI::GetGaikaAtPosition(int x, int y)
+unsigned int CVXGlobalAI::GetGaikaAtPosition(int x, int y)
 {
-    if (x < 0 || y < 0)
+    if (x == kNoPosition && y == kNoPosition || x < 0 || y < 0)
     {
         return 0;
     }
 
     const unsigned int column = (static_cast<unsigned int>(x) / kWorldUnitsPerSlot) & kRegionIndexMask;
     const unsigned int row = (static_cast<unsigned int>(y) / kWorldUnitsPerSlot) & kRegionIndexMask;
-    return g_globalAI->objectRegionIndices.regionLabels[row * g_globalAI->objectRegionIndices.width + column];
+    return objectRegionIndices.regionLabels[row * objectRegionIndices.width + column];
 }
 
 void CVXGlobalAI::RecordMaika(unsigned short source, unsigned short destination, unsigned short maika)

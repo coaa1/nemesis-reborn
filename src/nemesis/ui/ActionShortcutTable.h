@@ -1,27 +1,12 @@
 #pragma once
 #include "stl/hash_map.h"
 #include "resource/XmlParser.h"
+#include "unsorted/Types.h"
 
-struct HashKey48;
+struct ActionShortcutKey;
 class XmlTagHandler;
 
 #pragma pack(push, 2)
-// Packed composite key containing a thirty-two-bit and sixteen-bit component.
-struct HashKey48
-{
-    bool operator==(const HashKey48& other) const
-    {
-        return modifiers == other.modifiers && key == other.key;
-    }
-    explicit operator unsigned int() const
-    {
-        return modifiers ^ (static_cast<unsigned int>(key) << 8);
-    }
-
-    unsigned int modifiers;
-    unsigned short key;
-};
-
 // Polymorphic XML shortcut handler containing loaded state and key-to-action hash table.
 class ActionShortcutTable : public XmlTagHandler
 {
@@ -41,7 +26,7 @@ public:
     }
 
     int loaded;
-    stl::hash_map<HashKey48, unsigned int> bindings;
+    stl::hash_map<ActionShortcutKey, unsigned int> bindings;
 };
 
 // Packed shortcut lookup key containing modifier flags and a sixteen-bit key.

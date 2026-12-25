@@ -339,7 +339,6 @@ void CVXSequenceManager::RunReadySequences()
 }
 #pragma optimize("", on)
 
-// Compiler gap: not proven equal to the original (different: 220 of 270 trials agree. First difference: memory at 0x28: original leaves 0x00000000, rebuilt leaves 0x00000001). The game runs the original machine code for this function.
 const char* CVXSequenceManager::ParseTag(unsigned int unused, void* node)
 {
     const XmlElement& element = *static_cast<const XmlElement*>(node);
@@ -364,8 +363,8 @@ const char* CVXSequenceManager::ParseTag(unsigned int unused, void* node)
                     if (GetSequenceLogger()->reportInvalidThread)
                     {
                         LogFormatted(GetSequenceLogger(), "\r\n ");
-                        stl::string sequenceName = UnescapeXmlText(element.attributes[index].value);
-                        LogFormattedWithContinuationPrefix(GetSequenceLogger(), "%s duplicate sequence name", sequenceName.c_str());
+                        LogFormattedWithContinuationPrefix(GetSequenceLogger(), "%s duplicate sequence name",
+                            UnescapeXmlText(element.attributes[index].value).c_str());
                     }
                     delete currentSequence;
                     currentSequence = &fallbackSequence;

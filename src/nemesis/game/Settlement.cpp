@@ -389,12 +389,6 @@ enum
 
 const unsigned int AllSettlementObjectFlags = ~0u;
 
-struct SettlementRaceOrigin
-{
-    Point32 position;
-    unsigned int race;
-};
-
 void CollectMutableSettlements(MutableSettlementCollector& collector)
 {
     RectangleArea area(g_world->bounds);
@@ -1241,7 +1235,7 @@ unsigned int CVXSettlement::GetBuildingAttackCooldown()
     return elapsed > interval ? 0 : interval - elapsed;
 }
 
-void CVXSettlement::NotifyUnitAdded(unsigned int unitId)
+void CVXSettlement::NotifyUnitAdded(unsigned short unitId)
 {
     for (auto buildingId = areaObjectIds.begin(); buildingId != areaObjectIds.end(); ++buildingId)
     {
@@ -1251,7 +1245,7 @@ void CVXSettlement::NotifyUnitAdded(unsigned int unitId)
     }
 }
 
-void CVXSettlement::NotifyUnitRemoved(unsigned int unitId)
+void CVXSettlement::NotifyUnitRemoved(unsigned short unitId)
 {
     for (auto buildingId = areaObjectIds.begin(); buildingId != areaObjectIds.end(); ++buildingId)
     {

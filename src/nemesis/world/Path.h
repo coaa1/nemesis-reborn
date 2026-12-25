@@ -93,7 +93,7 @@ public:
     int UpdatePathToObject(int force, CVXScriptObj* target, int range, int minRange, CVXFormObj* formation, int enable);
     void ResetPath(CVXFormObj* formation);
     void SetPath(CVXPath* path);
-    unsigned int FindPath(int destinationX, int destinationY, int maximumRange, int minimumRange, int startX, int startY, int clearance1, int clearance2, CVXUnit* unit, CVXPath** path, stl::vector<PathGateEntry>* intersections);
+    unsigned int FindPath(int destinationX, int destinationY, int maximumRange, int minimumRange, int startX, int startY, int primaryClearance, int secondaryClearance, CVXUnit* unit, CVXPath** path, stl::vector<PathGateEntry>* intersections);
     Point32 GetDestinationPosition();
     int RecastPathfind(int startX, int startY);
     int HasTargetMovedAwayFromPath();

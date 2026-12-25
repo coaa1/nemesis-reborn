@@ -100,5 +100,6 @@ public:
 
 MapNoteData* FindNoteDefinition(stl::string name);
 
+extern const char kNoteTag[5];
 extern const char kNotesTag[6];
 extern TranslationTable* g_noteLoadTranslations;

@@ -697,13 +697,16 @@ int GameMapsPropertyDialog::HandleEvent(void* event)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 101 of 109 trials agree. First difference: call #0 to 00000000: stack argument 3 is 0x26000000 in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
+static short RowHeight(const Rect16& bounds)
+{
+    return static_cast<short>(bounds.bottom - bounds.top + 1);
+}
+
 void DrawMapListItem(CUISList* list, int index, void* renderer, void* bounds)
 {
     const Rect16& itemBounds = *static_cast<const Rect16*>(bounds);
     ListEntry& item = list->items[index];
     CFont* font = item.image ? list->alternateFont : list->font;
-    const short rowHeight = static_cast<short>(itemBounds.bottom - itemBounds.top + 1);
 
     if (item.image && list->HasFlags(showListImages))
     {
@@ -717,7 +720,7 @@ void DrawMapListItem(CUISList* list, int index, void* renderer, void* bounds)
         }
 
         const short x = static_cast<short>(list->imageSpacing + itemBounds.left);
-        const short y = static_cast<short>(itemBounds.top + (rowHeight - item.image->height) / 2);
+        const short y = static_cast<short>(itemBounds.top + (RowHeight(itemBounds) - item.image->height) / 2);
         static_cast<CDC*>(renderer)->DrawBitmapRegion(item.image, x, y, width, maximumBitmapCopyHeight,
             sourceX, 0, -1, 0);
     }
@@ -735,16 +738,17 @@ void DrawMapListItem(CUISList* list, int index, void* renderer, void* bounds)
     metrics = *font->GetListMetrics(&metrics);
     const unsigned char* text = reinterpret_cast<const unsigned char*>(item.text);
     const int length = CountUtf8Characters(text);
-    stl::vector<unsigned short> wideText(length + 1);
-    DecodeUtf8ToUcs2(wideText.data(), length, text, length);
+    unsigned short* wideText = new unsigned short[length + 1];
+    DecodeUtf8ToUcs2(wideText, length, text, length);
     wideText[length] = 0;
 
     Rect16 textBounds = itemBounds;
     textBounds.left = static_cast<short>(textBounds.left + list->textSpacing + 2);
-    textBounds.top = static_cast<short>(textBounds.top + (rowHeight - static_cast<int>(metrics.height)) / 2);
+    textBounds.top = static_cast<short>(textBounds.top + (RowHeight(itemBounds) - static_cast<int>(metrics.height)) / 2);
     DrawAndMeasureWideText(Point16{textBounds.left, textBounds.top}, Point16{textBounds.right, textBounds.bottom},
-        nullptr, font, wideText.data(), length, renderer, list->textColors[state],
+        nullptr, font, wideText, length, renderer, list->textColors[state],
         list->textBackgroundColors[state], 0, 0, 1, 1);
+    delete[] wideText;
 }
 
 void MeasureMapListItem(CUISList* list, int index, Point16* size)

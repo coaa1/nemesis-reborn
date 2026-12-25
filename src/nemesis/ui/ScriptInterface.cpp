@@ -1805,7 +1805,7 @@ int Script_ViewGAIKA(ScriptStack& stack)
     const int centerY = (viewport.top + viewport.bottom) / 2;
     Point32 worldPosition;
     UnprojectTerrainPoint(&worldPosition, centerX, centerY);
-    unsigned int gaika = CVXGlobalAI::GetGaikaAtPosition(worldPosition.x, worldPosition.y);
+    unsigned int gaika = g_globalAI->GetGaikaAtPosition(worldPosition.x, worldPosition.y);
     stack.Push<unsigned int>(static_cast<unsigned short>(gaika));
     return 0;
 }

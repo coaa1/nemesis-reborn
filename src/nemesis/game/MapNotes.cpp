@@ -144,9 +144,9 @@ struct MapNoteXmlWriter
 
     bool WriteNote(const stl::string& id, const MapNoteData& data)
     {
-        stl::string noteTag("note", "note" + strlen("note"));
+        stl::string noteTag(kNoteTag, kNoteTag + strlen(kNoteTag));
         return WriteTabs(MapNoteIndent)
-            && WriteTag("<%s", "note")
+            && WriteTag("<%s", kNoteTag)
             && WriteLineBreak()
             && WriteTabs(MapNoteAttributeIndent)
             && WriteAttribute("id", "%s", id.c_str())
@@ -165,7 +165,7 @@ struct MapNoteXmlWriter
             && WriteLineBreak()
             && WriteTabs(MapNoteAttributeIndent)
             && WriteAttribute("locationy", "%d", data.location.y)
-            && WriteTag("/>\r\n", "note");
+            && WriteTag("/>\r\n", kNoteTag);
     }
 };
 
@@ -181,14 +181,13 @@ void MapNoteData::Persist(CVXPersistStream* stream)
     stream->SerializeInt(&noteId, "key");
 }
 
-// Compiler gap: not proven equal to the original (different: 241 of 267 trials agree. First difference: call #36 to 004a0320: stack argument 6 is 0x2b in the original, 0x2a in the rebuilt). The game runs the original machine code for this function.
 const char* MapNoteXmlParser::ParseTag(unsigned int unused, void* element)
 {
     MapNoteData note;
     note.noteId = 0;
     stl::string id;
     const XmlElement& node = *static_cast<const XmlElement*>(element);
-    if (stricmp(node.name, "note") != 0)
+    if (stricmp(node.name, kNoteTag) != 0)
     {
         return nullptr;
     }
@@ -204,7 +203,7 @@ const char* MapNoteXmlParser::ParseTag(unsigned int unused, void* element)
             }
             if (g_noteLoadTranslations)
             {
-                AssignMapNoteString(note.text, g_noteLoadTranslations->TranslateNoteText(note.text, stl::string("")));
+                AssignMapNoteString(note.text, g_noteLoadTranslations->TranslateNoteText(note.text, stl::string(kEmptyTextLiteral)));
             }
             if (++index >= node.attributeCount)
             {
@@ -295,7 +294,7 @@ MapNoteCollection::~MapNoteCollection()
     translations = nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 202 of 281 trials agree. First difference: memory at 0x10000104: original leaves 0x10000173, rebuilt leaves 0x10020073). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 232 of 290 trials agree. First difference: original: return ; rebuilt: fault too many calls (after 200 calls)). The game runs the original machine code for this function.
 const char* MapNoteCollection::SaveXml(const char* filename, int useSequence)
 {
     MapNoteXmlWriter writer(filename);
