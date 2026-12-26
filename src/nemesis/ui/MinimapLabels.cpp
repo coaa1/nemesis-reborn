@@ -95,6 +95,12 @@ public:
         return file->Write(line, length, nullptr);
     }
 
+    const char* WriteLineBreak()
+    {
+        sprintf(line, "\r\n");
+        return file->Write(line, strlen(line), nullptr);
+    }
+
     const char* WriteAttribute(const char* name, const char* value)
     {
         sprintf(line, "%s", value);
@@ -111,8 +117,8 @@ private:
     // The unescaped value is expected in the line buffer, which then receives the whole attribute.
     const char* WriteFormattedAttribute(const char* name)
     {
-        int length = sprintf(line, "%s=\"%s\"", name, EscapeXmlText(line).c_str());
-        return file->Write(line, length, nullptr);
+        sprintf(line, "%s=\"%s\"", name, EscapeXmlText(line).c_str());
+        return file->Write(line, strlen(line), nullptr);
     }
 
     CFile* file;
@@ -122,7 +128,7 @@ private:
 template <typename Value>
 static const char* WriteAttributeLine(LabelFileWriter& writer, const char* name, Value value)
 {
-    if (const char* error = writer.WriteFormatted("\r\n"))
+    if (const char* error = writer.WriteLineBreak())
         return error;
     if (const char* error = writer.WriteIndent(kAttributeIndent))
         return error;
@@ -142,7 +148,7 @@ const char* WriteLabel(LabelFileWriter& writer, const MinimapLabel& label)
         return error;
     if (const char* error = WriteAttributeLine(writer, kCoordinateYText, label.y))
         return error;
-    return writer.WriteFormatted("/>\r\n");
+    return writer.WriteFormatted("/>\r\n", kLabelTag);
 }
 }
 

@@ -583,7 +583,6 @@ ArmySquad::ArmySquad(const unsigned int& squadId)
     g_squadLookInterval = lookInterval;
 }
 
-// Compiler gap: not proven equal to the original (different: 161 of 178 trials agree. First difference: call #17: the local passed by address starts with 0x700ffff in the original, 0xffff in the rebuilt). The game runs the original machine code for this function.
 void ArmySquad::Persist(CVXPersistStream* stream)
 {
     PersistTagScope squad(stream, "squad");

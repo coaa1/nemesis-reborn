@@ -342,7 +342,6 @@ int EntityShrinkContext::ProcessEntityFile(stl::string filename)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 266 of 269 trials agree. First difference: call #0: the local passed by address starts with ' as.ent.xmlû%s (%d)\n' in the original, 0x10028000 in th). The game runs the original machine code for this function.
 stl::string EntityNameNormalizer::Normalize(const char* filename)
 {
     char name[512];

@@ -688,7 +688,6 @@ void* CVXPartyList::CastTo(const char* className)
     return CObject::CastTo(className);
 }
 
-// Compiler gap: not proven equal to the original (different: 18 of 20 trials agree. First difference: memory at 0xc: original leaves 0x73b3ec00, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 CVXPartyList::CVXPartyList()
     : queryMemberships(stl::less<CVXUnit*>()), heroAttachments(stl::less<CVXUnit*>())
 {

@@ -382,7 +382,6 @@ void AdventurePropertiesEntry::CreatePropertyDialog()
     CUIAdvBrowseable::CreatePropertyDialog();
 }
 
-// Compiler gap: not proven equal to the original (different: 186 of 199 trials agree. First difference: original: return ; rebuilt: fault access to 0x6e00 (after 4 calls)). The game runs the original machine code for this function.
 int AdventureSettingsDialog::Initialize()
 {
     CVXUIPlayerComboBox* players = FindComboBox(*this, playerChoicesControl);

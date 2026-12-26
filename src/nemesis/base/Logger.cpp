@@ -120,7 +120,6 @@ void LogFormatted(Logger* logger, const char* format, ...)
     EmitLogMessage(logger, logger->messageBuffer);
 }
 
-// Compiler gap: not proven equal to the original (different: 229 of 271 trials agree. First difference: return value: original 0x0, rebuilt 0xc000). The game runs the original machine code for this function.
 void LogFormattedWithContinuationPrefix(Logger* logger, const char* format, ...)
 {
     va_list arguments;

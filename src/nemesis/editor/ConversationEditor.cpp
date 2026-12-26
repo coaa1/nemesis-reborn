@@ -565,12 +565,9 @@ const int kDefaultPhraseFollowUp = 2;
 
 void AppendConversationRowLabel(stl::string& row, const char* label, const char* prefix)
 {
-    const stl::string translated = g_gameLocalization->TranslateNoteText(stl::string(label), stl::string(""));
-    const char* labelText = GetTranslatedStringData(translated);
-    stl::string header(prefix);
-    header.append(labelText);
-    header.append(kConversationHeaderTextSuffix);
-    row.append(header);
+    row += prefix
+        + stl::string(GetTranslatedStringData(g_gameLocalization->TranslateNoteText(stl::string(label), stl::string(""))))
+        + kConversationHeaderTextSuffix;
 }
 
 void AppendConversationRowField(stl::string& row, const char* label, const stl::string& value)
@@ -778,7 +775,7 @@ const char* ConversationNameReader::EndTag(unsigned int context, void* element)
     return nullptr;
 }
 
-const char* GetConversationSelectionModeName(unsigned int selectionMode)
+__declspec(noinline) const char* GetConversationSelectionModeName(unsigned int selectionMode)
 {
     switch (selectionMode)
     {
@@ -851,8 +848,9 @@ int ConversationEditor::ApplyChanges()
             || (error = WriteConversationTag(output, buffer, ">\r\n", nullptr)))
             return ConversationFileError(error);
 
-        for (const stl::string& actor : conversationData.actorNames)
+        for (unsigned int index = 0; index < conversationData.actorNames.size(); ++index)
         {
+            const stl::string& actor = conversationData.actorNames[index];
             stl::string tag("actor");
             if ((error = WriteConversationIndent(output, buffer, 2))
                 || (error = WriteConversationTag(output, buffer, "<%s", "actor"))
@@ -861,9 +859,9 @@ int ConversationEditor::ApplyChanges()
                 return ConversationFileError(error);
         }
 
-        for (const ConversationPhrase& phrase : conversationData.phrases)
+        for (unsigned int index = 0; index < conversationData.phrases.size(); ++index)
         {
-            error = WriteConversationPhrase(output, buffer, phrase, conversationData.actorNames);
+            error = WriteConversationPhrase(output, buffer, conversationData.phrases[index], conversationData.actorNames);
             if (error)
                 return ConversationFileError(error);
         }
@@ -1400,9 +1398,8 @@ void ConversationEditor::RefreshPhraseList()
         if (phrase.followUp != kDefaultPhraseFollowUp || !phrase.followUps.empty())
         {
             AppendConversationRowLabel(row, "Follow-up:", kConversationMultilineLabelPrefix);
-            const char* selectionModeName = GetConversationSelectionModeName(phrase.followUp);
             const stl::string translated = g_gameLocalization->TranslateNoteText(
-                stl::string(selectionModeName), stl::string("conv editor"));
+                stl::string(GetConversationSelectionModeName(phrase.followUp)), stl::string("conv editor"));
             row += translated;
 
             if (!phrase.followUps.empty())

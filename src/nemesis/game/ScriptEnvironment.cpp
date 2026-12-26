@@ -769,7 +769,6 @@ int Script_EnvWriteString_4(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 236 of 240 trials agree. First difference: original: return ; rebuilt: fault access to 0x85000000 (after 2 calls)). The game runs the original machine code for this function.
 int Script_EnvWriteInt_4(ScriptStack& stack)
 {
     const int value = stack.Pop<int>();

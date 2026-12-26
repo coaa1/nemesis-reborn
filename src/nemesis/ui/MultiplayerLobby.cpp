@@ -1466,7 +1466,6 @@ void CVXUIMultiplayerGame::HandleInputMessage(unsigned int message, unsigned int
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 101 of 134 trials agree. First difference: call #114 to 004a0320: stack argument 6 is 0x7377581d in the original, 0x7377581e in the rebuilt). The game runs the original machine code for this function.
 void CVXUIMultiplayerGame::PopulateAIProfileList(CUISList* list)
 {
     const unsigned int profileCount = g_aiProfileNamesEnd - g_aiProfileNamesBegin;

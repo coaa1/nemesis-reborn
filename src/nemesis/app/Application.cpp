@@ -963,7 +963,6 @@ void InitializeGameRuntime()
     InitializeGameSubsystems();
 }
 
-// Compiler gap: not proven equal to the original (different: 191 of 269 trials agree. First difference: call #5 to 006f3810: stack argument 3 is 0x4 in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 void ShutdownApplicationSubsystems(const char* configFilename)
 {
     ShutdownGameSubsystems();

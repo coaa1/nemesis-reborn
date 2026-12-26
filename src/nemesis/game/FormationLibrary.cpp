@@ -134,7 +134,6 @@ FormationDefinition* ReadFormationDefinition(const XmlElement& element)
 }
 }
 
-// Compiler gap: not proven equal to the original (different: 189 of 205 trials agree. First difference: memory at 0x4: original leaves 0x0073b050, rebuilt leaves 0x00000100). The game runs the original machine code for this function.
 FormationDefinition::FormationDefinition()
 {
     width = 1;
@@ -244,7 +243,6 @@ const char* FormationDefinition::ParseTag(unsigned int unused, void* node)
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 172 of 184 trials agree. First difference: memory at 0x14: original leaves 0xb0580000, rebuilt leaves 0x0d000000). The game runs the original machine code for this function.
 FormationLibrary::FormationLibrary()
     : defaultName(), formations(stl::less<stl::string>())
 {

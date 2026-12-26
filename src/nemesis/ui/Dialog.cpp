@@ -220,6 +220,7 @@ void SaveColorVariants(CBitmap* red, CBitmap* green, CBitmap* blue)
     SaveBitmapToFile("import_temp//blue.bmp", blue, -1);
 }
 
+// Returns the message to show when the image could not be written to the temporary folder.
 const char* SaveImportedImage(CVXRLEImage* image, const char* name)
 {
     char path[ImportPathCapacity];
@@ -230,11 +231,11 @@ const char* SaveImportedImage(CVXRLEImage* image, const char* name)
     CFile* output = g_openFile(path, CreateFileMode, &error);
     if (error)
     {
-        return error;
+        return "Cannot create animation file ";
     }
     error = image->SaveToStream(output, 0);
     delete output;
-    return error;
+    return error ? "Cannot write to the temp folder (import_temp/)" : nullptr;
 }
 
 void ShowImportSummary(CUITextW* status, int variations, int frames)
@@ -997,10 +998,10 @@ CVXRLEImage* InterfaceDialog::ImportShadowImage(
     delete shadow;
     *sequenceOut = LoadSequence(path, variations, frames);
 
-    if (SaveImportedImage(image, name))
+    if (const char* message = SaveImportedImage(image, name))
     {
         delete image;
-        status->SetText("Cannot write to the temp folder (import_temp/)", 1);
+        status->SetText(message, 1);
         return nullptr;
     }
     ShowImportSummary(status, *variations, *frames);
@@ -1033,10 +1034,10 @@ CVXRLEImage* InterfaceDialog::ImportLayerImage(
         status->SetText("Cannot load images for this layer", 1);
         return nullptr;
     }
-    if (SaveImportedImage(image, layerName))
+    if (const char* message = SaveImportedImage(image, layerName))
     {
         delete image;
-        status->SetText("Cannot write to the temp folder (import_temp/)", 1);
+        status->SetText(message, 1);
         return nullptr;
     }
     ShowImportSummary(status, *variations, *frames);

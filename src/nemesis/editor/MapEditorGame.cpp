@@ -145,30 +145,10 @@ bool IsEmptyTemplate(const stl::string& archiveName)
     return _stricmp(archiveName.c_str(), "packs/emptyadv") == 0 || _stricmp(archiveName.c_str(), "packs/emptyscn") == 0;
 }
 
-stl::string JoinMapDirectory(const stl::string& prefix, const char* mapName, unsigned int nameLength)
-{
-    stl::string joined;
-    joined.reserve(prefix.size() + nameLength);
-    joined.append(prefix);
-    joined.append(mapName, nameLength);
-    return stl::string(joined);
-}
-
-stl::string AppendMapDirectorySlash(const stl::string& path)
-{
-    stl::string withSlash;
-    withSlash.reserve(path.size() + 1);
-    withSlash.append(path);
-    withSlash.push_back('/');
-    return stl::string(withSlash);
-}
-
 stl::string BuildCurrentMapDirectory(const char* mapName)
 {
     const stl::string prefix(g_currentGameMapsFolder);
-    const unsigned int nameLength = strlen(mapName);
-    const stl::string path = JoinMapDirectory(prefix, mapName, nameLength);
-    return AppendMapDirectorySlash(path);
+    return prefix + mapName + '/';
 }
 
 const int kCommandBarHeight = 80;

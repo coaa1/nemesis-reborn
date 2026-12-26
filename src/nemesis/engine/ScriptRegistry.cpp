@@ -706,14 +706,19 @@ void ScriptNameRegistry::RegisterTypeSignatures(unsigned int type, const char* n
 {
     registryData->typeNames[static_cast<unsigned short>(type)] = name;
 
-    // The default constructor is listed with a blank signature.
-    registryData->signatures[static_cast<unsigned short>(firstBindingId + DefaultConstructorBinding)] = "";
+    // The original declares a second working string that no statement ever uses.
+    const stl::string unusedText;
+    stl::string signature;
 
-    stl::string signature = QualifiedTypeName(registryData, type) + kOpeningParenthesisText + name
+    signature = QualifiedTypeName(registryData, type) + kEmptyArgumentListText;
+    registryData->signatures[static_cast<unsigned short>(firstBindingId + DefaultConstructorBinding)] =
+        signature.c_str();
+
+    signature = QualifiedTypeName(registryData, type) + kOpeningParenthesisText + stl::string(name)
         + kReferenceArgumentSuffix;
     AssignScriptSignatureText(static_cast<unsigned short>(firstBindingId + CopyConstructorBinding), signature.c_str());
 
-    signature = kTildeSignaturePrefix + ScriptNameRegistryStorage::FormatTypeName(registryData, type)
+    signature = stl::string(kTildeSignaturePrefix) + ScriptNameRegistryStorage::FormatTypeName(registryData, type)
         + kEmptyArgumentListText;
     AssignScriptSignatureText(static_cast<unsigned short>(firstBindingId + DestructorBinding), signature.c_str());
 
@@ -736,7 +741,8 @@ void ScriptNameRegistry::RegisterConversionSignature(
     AssignScriptSignatureText(static_cast<unsigned short>(bindingId), signature.c_str());
 }
 
-void ScriptNameRegistry::AssignScriptSignatureText(unsigned short key, const char* text)
+// Stays out of line: every signature slot is stored through this one call.
+__declspec(noinline) void ScriptNameRegistry::AssignScriptSignatureText(unsigned short key, const char* text)
 {
     registryData->signatures[key] = text;
 }

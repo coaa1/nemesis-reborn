@@ -374,7 +374,6 @@ ScriptStringMap::ScriptStringMap(ScriptStringMap* source)
     baseHandle = *AllocateAsyncHandle(&allocatedHandle, values.data());
 }
 
-// Compiler gap: not proven equal to the original (different: 13 of 14 trials agree. First difference: memory at 0x4: original leaves 0xbb8c0000, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 ScriptStringMap::ScriptStringMap(const unsigned int& initialValue)
     : baseHandle(kInvalidScriptHandle), nameIndices(stl::less<StringReference>())
 {

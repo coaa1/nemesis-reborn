@@ -294,7 +294,6 @@ MapNoteCollection::~MapNoteCollection()
     translations = nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 232 of 290 trials agree. First difference: original: return ; rebuilt: fault too many calls (after 200 calls)). The game runs the original machine code for this function.
 const char* MapNoteCollection::SaveXml(const char* filename, int useSequence)
 {
     MapNoteXmlWriter writer(filename);

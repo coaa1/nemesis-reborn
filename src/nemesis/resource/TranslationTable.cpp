@@ -453,7 +453,6 @@ stl::string TranslationTable::CanonicalizeTranslationKey(stl::string input)
     return stl::string(normalized.begin(), normalized.end());
 }
 
-// Compiler gap: not proven equal to the original (different: 198 of 269 trials agree. First difference: memory at 0x120: original leaves 0x00000013, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 TranslationDateLog::TranslationDateLog(const char* filename)
     : datesByText(stl::less<stl::string>())
 {

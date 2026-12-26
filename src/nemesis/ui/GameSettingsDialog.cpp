@@ -110,19 +110,22 @@ const char* GetPopulationLevelName(int population)
     return kPopulationNames[static_cast<unsigned int>(population) / kPopulationLevelStep - 1];
 }
 
-const char* GetMapSizeName(int width)
+stl::string GetMapSizeName(int width)
 {
+    stl::string name;
     switch (width)
     {
     case kSmallMapWidth:
-        return kMapSizeNames[0];
+        name = kMapSizeNames[0];
+        break;
     case kNormalMapWidth:
-        return kMapSizeNames[1];
+        name = kMapSizeNames[1];
+        break;
     case kHugeMapWidth:
-        return kMapSizeNames[2];
-    default:
-        return "";
+        name = kMapSizeNames[2];
+        break;
     }
+    return name;
 }
 
 enum
@@ -921,7 +924,6 @@ char* SplitGameSettingOption(char* option)
 }
 }
 
-// Compiler gap: not proven equal to the original (different: 17 of 77 trials agree. First difference: call #9: original calls 0070aa8b, rebuilt calls 004a0760). The game runs the original machine code for this function.
 stl::string __cdecl BuildGameSettingsDescription(GameSettings* settings, unsigned char loadFlag)
 {
     char features[1024] = "";
@@ -951,8 +953,10 @@ stl::string __cdecl BuildGameSettingsDescription(GameSettings* settings, unsigne
     if (settings->randomMap)
     {
         stl::string description;
-        stl::string templateName = RandomMapTemplateMetadata::GetDisplayName(stl::string(settings->mapPath));
-        description += FormatSettingLine("Random map: %s1", templateName.c_str());
+        char templateLine[1024];
+        TranslateFormat(g_gameLocalization, templateLine, "Random map: %s1",
+                        RandomMapTemplateMetadata::GetDisplayName(stl::string(settings->mapPath)).c_str());
+        description += stl::string(templateLine) + kDumpLineBreak;
         stl::string mapSize = g_gameLocalization->TranslateNoteText(kMapSizeNames[settings->mapSize], "mapsize");
         description += FormatSettingLine("Map size: %s1", mapSize.c_str());
         description += FormatSettingLine("Victory: %s1", victoryName);
@@ -972,8 +976,11 @@ stl::string __cdecl BuildGameSettingsDescription(GameSettings* settings, unsigne
     if (CreateGameSettingsFromArchive(settings->mapPath, &mapSettings, loadFlag != 0, &metadata))
         return "";
 
-    stl::string description = FormatSettingLine("Map: %s1", mapSettings->scenario.name.c_str());
-    description += FormatSettingLine("Map size: %s1", GetMapSizeName(metadata.width));
+    const stl::string mapName = mapSettings->scenario.name;
+    const stl::string mapSize = GetMapSizeName(metadata.width);
+    stl::string description = "";
+    description += FormatSettingLine("Map: %s1", mapName.c_str());
+    description += FormatSettingLine("Map size: %s1", mapSize.c_str());
     description += FormatSettingLine("Victory: %s1", victoryName);
     description += g_gameLocalization->TranslateNoteText(limit, "") + kDumpLineBreak;
     description += FormatSettingLine("World pop: %s1", GetPopulationLevelName(settings->worldPopulation));

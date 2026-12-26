@@ -251,7 +251,6 @@ const char* SaveViewportPreviewBitmap(stl::string filename)
     return SaveBitmapToFile(filename.c_str(), resources.preview, kAutomaticBitmapSaveMode);
 }
 
-// Compiler gap: not proven equal to the original (different: 184 of 269 trials agree. First difference: original: return ; rebuilt: fault access to 0xffffffff (after 12 calls)). The game runs the original machine code for this function.
 const char* SaveScreenshotPreview(const char* filename)
 {
     CBitmap* fullSize = new CBitmap;
@@ -271,9 +270,9 @@ const char* SaveScreenshotPreview(const char* filename)
     ResampleRgb555Bitmap(preview, Point16(0, 0), Point16(kPreviewWidth - 1, kPreviewHeight - 1),
         fullSize, &sourceBounds, &sourceBounds);
     const char* error = SaveBitmapToFile(filename, preview, kAutomaticBitmapSaveMode);
-    delete drawing;
-    delete preview;
-    delete fullSize;
+    Release(drawing);
+    Release(preview);
+    Release(fullSize);
     return error;
 }
 

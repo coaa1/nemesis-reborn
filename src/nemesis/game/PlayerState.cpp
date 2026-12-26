@@ -393,7 +393,6 @@ PlayerState::PlayerState()
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 55 of 57 trials agree. First difference: memory at 0x79cc44: original leaves 0x00000000, rebuilt leaves 0x000073b8). The game runs the original machine code for this function.
 PlayerSelection::PlayerSelection(PlayerState* newPlayer)
     : selectionKind(0), control(1), player(newPlayer)
 {

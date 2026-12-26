@@ -363,7 +363,6 @@ void RefineSquadRegionClassification(
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 74 of 76 trials agree. First difference: call #43 to 0070aa80: stack argument 1 is 0x10004000 in the original, 0x65001000 in the rebuilt). The game runs the original machine code for this function.
 void PersistLsaRegion(CVXPersistStream* archive, LsaRegion* region)
 {
     int type;

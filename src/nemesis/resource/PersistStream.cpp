@@ -1130,7 +1130,6 @@ void PersistTaggedObjectPointerVector(CVXPersistStream* stream, stl::vector<CVXP
     PersistPointerEntries(stream, objects, tag, objectType);
 }
 
-// Compiler gap: not proven equal to the original (different: 41 of 123 trials agree. First difference: call #7: original calls 0070aa80, rebuilt calls 00487c60). The game runs the original machine code for this function.
 void PersistTaggedObjectPointerSequence(CVXPersistStream* stream, stl::vector<CVXPersistent*>* objects,
             const char* tag, const char* objectType)
 {

@@ -906,7 +906,6 @@ unsigned int CommandHotkeyCharacter(unsigned short key, unsigned int keyData)
 }
 }
 
-// Compiler gap: not proven equal to the original (different: 12 of 13 trials agree. First difference: original: return ; rebuilt: fault access to 0xe8f18b56 (after 0 calls)). The game runs the original machine code for this function.
 UserInput::UserInput()
 {
     interfaceBar = nullptr;

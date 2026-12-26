@@ -829,7 +829,6 @@ void ItemTypePropertiesDialog::HandlePropertyNotification(const char* notificati
         SortBrowseableChildren(browseable->GetParentBrowseable(1), nullptr);
 }
 
-// Compiler gap: not proven equal to the original (different: 201 of 206 trials agree. First difference: call #7: original calls 00000000, rebuilt calls 00000016). The game runs the original machine code for this function.
 void ItemTypePropertiesDialog::Refresh()
 {
     if (!IsNewItemType(*this))

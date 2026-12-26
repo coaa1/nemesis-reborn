@@ -794,7 +794,6 @@ void CSFont::DrawColoredText(CMemoryDC* renderer, unsigned int x, unsigned int y
     DrawFontGlyphs(*this, *renderer, *bitmap, x, y, text, length);
 }
 
-// Compiler gap: not proven equal to the original (different: 161 of 256 trials agree. First difference: return value: original 0x17, rebuilt 0x8). The game runs the original machine code for this function.
 void DrawAndMeasureWideText(Point16 topLeft, Point16 bottomRight, Point16* extent,
                             void* fontObject, const unsigned short* text, int length,
                             void* surfaceObject, int foreground, int background,

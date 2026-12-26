@@ -464,7 +464,6 @@ void HandleScriptObjectDeath(CVXScriptObj* object)
     object->Died = 1;
 }
 
-// Compiler gap: not proven equal to the original (different: 32 of 37 trials agree. First difference: memory at 0x4: original leaves 0x61766e49, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 ScriptClassDefinition::ScriptClassDefinition()
     : XmlTagHandler(), entityNames(), behaviorScripts(), resourceStorage()
 {
