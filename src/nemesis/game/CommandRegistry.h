@@ -182,6 +182,10 @@ public:
 // How a unit class offers one command: normally, sticky or not at all.
 struct CommandSource
 {
+    CommandSource() = default;
+    CommandSource(const CommandSource& source) : mode(source.mode)
+    {
+    }
 
     unsigned char mode;
 };

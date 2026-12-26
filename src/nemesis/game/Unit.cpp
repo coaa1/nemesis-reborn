@@ -925,6 +925,7 @@ void PersistFeedingBucket(stl::list<CVXUnit*>& bucket, CVXPersistStream* stream)
 const unsigned short kSquadUpdateSuppressedFlag = 8;
 const int kSquadPlayerBits = 4;
 const int kSquadPlayerMask = (1 << kSquadPlayerBits) - 1;
+const unsigned int kSquadIndexMask = 0xfff;
 
 bool IsSameAiCell(int oldX, int oldY, int newX, int newY)
 {
@@ -936,14 +937,14 @@ unsigned short FindGaikaAt(int x, int y)
     return g_globalAI ? g_globalAI->GetGaikaAtPosition(x, y) : 0;
 }
 
-void MoveSquadToGaika(unsigned short squadId, unsigned short oldGaika, unsigned short newGaika)
+void MoveSquadToGaika(unsigned int squadReference, unsigned short oldGaika, unsigned short newGaika)
 {
-    ArmySquad* squad = GetPlayerSquad(squadId & kSquadPlayerMask, squadId >> kSquadPlayerBits);
+    ArmySquad* squad = GetPlayerSquad(squadReference & kSquadPlayerMask, (squadReference >> kSquadPlayerBits) & kSquadIndexMask);
     if (!squad)
     {
         return;
     }
-    g_globalAI->UpdateObjectGaika(squadId, oldGaika, newGaika);
+    g_globalAI->UpdateObjectGaika(squadReference, oldGaika, newGaika);
     if (!squad->sourceGaika)
     {
         squad->sourceGaika = squad->gaikaIn;
@@ -3075,7 +3076,7 @@ void RegisterPositionedUnitWithAI(CVXUnit* unit)
         RegisterUnitWithAI(unit);
 }
 
-// Compiler gap: not proven equal to the original (different: 122 of 270 trials agree. First difference: return value: original 0x0, rebuilt 0x10010700). The game runs the original machine code for this function.
+// Compiler gap: not proven equal to the original (different: 268 of 270 trials agree. First difference: call #6: original calls 006e3d10, rebuilt calls 00000000). The game runs the original machine code for this function.
 void UpdateAIUnitPosition(CVXUnit* unit, int oldX, int oldY, int newX, int newY)
 {
     if (!g_aiUnitTrackingEnabled || IsNullOrDead(unit) || (unit->dwFlags & kAiTrackingExcludedMapFlag))
@@ -3100,7 +3101,7 @@ void UpdateAIUnitPosition(CVXUnit* unit, int oldX, int oldY, int newX, int newY)
     AssignUnitToSquad(unit, targetGaika);
 
     if (g_globalAI && oldGaika != newGaika && previousSquadId == unit->squadId && wasLeader)
-        MoveSquadToGaika(unit->squadId, oldGaika, newGaika);
+        MoveSquadToGaika(unit->squadId | (static_cast<unsigned int>(unit->squadReferenceUpperBits) << 16), oldGaika, newGaika);
 
     if (CVXShip* ship = static_cast<CVXShip*>(unit->CastTo(g_cvxShipClassName)))
     {

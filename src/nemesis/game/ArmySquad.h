@@ -72,7 +72,7 @@ public:
 };
 #pragma pack(pop)
 
-void UpdateUnassignedSquadRegionRegistration(unsigned int packedSquadId, unsigned int previousGaika, unsigned int newGaika);
+void UpdateUnassignedSquadRegionRegistration(unsigned int packedSquadId, unsigned short previousGaika, unsigned short newGaika);
 void UpdateSquadRegionRegistrationWithDefaults(unsigned int packedSquadId, unsigned int from, unsigned int to);
 void UpdateSquadGaikaAndInitializeRegionWord(unsigned int packedSquadId, unsigned int oldGaika, unsigned int newGaika);
 void DumpSquad(PackedSquadId squad);

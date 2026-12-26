@@ -378,7 +378,6 @@ unsigned int __stdcall NotificationManager::LoadDefinitions(stl::string filename
     return reinterpret_cast<unsigned int>(parser.ParseFile(filename.c_str(), 2048));
 }
 
-// Compiler gap: not proven equal to the original (different: 67 of 226 trials agree. First difference: call #106 to 0070aa80: stack argument 1 is 0x10004100 in the original, 0x1000e300 in the rebuilt). The game runs the original machine code for this function.
 const char* NotificationManager::ParseTag(unsigned int unused, void* node)
 {
     ParsedNotificationAttributes parsed;
@@ -471,10 +470,3 @@ NotificationDefinition::NotificationDefinition()
 {
 }
 
-NotificationDefinition::~NotificationDefinition()
-{
-}
-
-NotificationDefinitionEntry::~NotificationDefinitionEntry()
-{
-}

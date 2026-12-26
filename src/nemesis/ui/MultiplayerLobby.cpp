@@ -1546,7 +1546,6 @@ void* CVXUIMultiplayerGame::GetGameSettings()
     return &SessionLobbySettings(*networkShell);
 }
 
-// Compiler gap: not proven equal to the original (different: 237 of 272 trials agree. First difference: call #22 to 00000000: stack argument 1 is 0x10010001 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 void CVXUIMultiplayerGame::RefreshPlayerSlot(unsigned int slot)
 {
     if (!initialized)

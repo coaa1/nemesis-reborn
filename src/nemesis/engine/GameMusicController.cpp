@@ -68,7 +68,6 @@ void GameMusicController::DispatchThread(void* context)
     LogFormattedWithContinuationPrefix(EnsureMusicLogger(), "Invalid thread ID: %d", thread->id);
 }
 
-// Compiler gap: not proven equal to the original (different: 88 of 193 trials agree. First difference: return value: original 0x10000300, rebuilt 0x5955555). The game runs the original machine code for this function.
 void GameMusicController::InitializeThreads()
 {
     CVXThreadable::InitializeThreads();

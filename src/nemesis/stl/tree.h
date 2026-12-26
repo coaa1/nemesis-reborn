@@ -594,6 +594,24 @@ public:
         return candidate == end() || compare_(search, key(candidate.node_)) ? end() : candidate;
     }
     const_iterator find(const Key& search) const { return const_iterator(const_cast<tree*>(this)->find(search)); }
+    // Searches with a key of another type when the order says it accepts one: each comparison converts the key again, the
+    // way the original's member template find did.
+    template<class SearchKey, class Order = Compare, class = typename Order::is_transparent>
+    iterator find(const SearchKey& search) {
+        tree_node_base* candidate = header_;
+        tree_node_base* current = root();
+        while (current) {
+            if (compare_(key(current), search)) {
+                current = current->right_;
+            } else {
+                candidate = current;
+                current = current->left_;
+            }
+        }
+        return candidate == header_ || compare_(search, key(candidate)) ? end() : iterator(candidate);
+    }
+    template<class SearchKey, class Order = Compare, class = typename Order::is_transparent>
+    const_iterator find(const SearchKey& search) const { return const_iterator(const_cast<tree*>(this)->find(search)); }
     pair<iterator, iterator> equal_range(const Key& search) {
         return pair<iterator, iterator>(lower_bound(search), upper_bound(search));
     }

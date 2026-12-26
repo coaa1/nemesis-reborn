@@ -2290,7 +2290,6 @@ int IndexedTextControl::HitTest(const void* point)
     return CWindow::HitTest(point);
 }
 
-// Compiler gap: not proven equal to the original (different: 180 of 183 trials agree. First difference: call #2 to 005f92d0: stack argument 2 is 0x1000c000 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 void IndexedTextControl::Draw(void* renderer, Rect16* bounds)
 {
     if (g_editorMode || !g_userInput)
@@ -2324,9 +2323,9 @@ void IndexedTextControl::Draw(void* renderer, Rect16* bounds)
         subjectArgument.payload = 0;
 
         unsigned char scriptText[256];
-        ScriptInterpreter interpreter(textScript, kEmptyTextLiteral, subjectArgument);
-        interpreter.Execute(kTextScriptInstructionLimit, nullptr, 0);
-        interpreter.DecodeFirstOutputParameter(scriptText);
+        ScopedScriptInterpreter interpreter(textScript, kEmptyTextLiteral, subjectArgument);
+        interpreter->Execute(kTextScriptInstructionLimit, nullptr, 0);
+        interpreter->DecodeFirstOutputParameter(scriptText);
         SetText(scriptText, 0);
     }
     else

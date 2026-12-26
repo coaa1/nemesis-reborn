@@ -706,7 +706,6 @@ const char* LoadUIPlayerComboBoxFromProperties(CWindow** output, CWindow* parent
     return LoadUIComboBoxFromProperties(output, parent, reader);
 }
 
-// Compiler gap: not proven equal to the original (different: 231 of 269 trials agree. First difference: call #4 to 00000011: stack argument 2 is 0x10006600 in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 const char* LoadUIBmpScrollCtlFromProperties(
     CVXUIBmpScrollCtl** control, CWindow* parent, TemplatePropertyReader* config)
 {

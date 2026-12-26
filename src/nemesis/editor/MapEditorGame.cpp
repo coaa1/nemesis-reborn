@@ -720,7 +720,6 @@ const char* MapEditorGame::InitializeGameResources()
     return error;
 }
 
-// Compiler gap: not proven equal to the original (different: 268 of 271 trials agree. First difference: memory at 0x3c: original leaves 0x73807400, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 const char* MapEditorGame::DestroyGameResources()
 {
     delete settlementLibrary;
@@ -865,7 +864,6 @@ const char* MapEditorGame::InitializeGameFromSettings(TVXBasicGameSettings* sett
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 207 of 266 trials agree. First difference: call #13 to 0070aa80: stack argument 1 is 0xaed80073 in the original, 0x73 in the rebuilt). The game runs the original machine code for this function.
 const char* MapEditorGame::EndGame()
 {
     if (settlementLibrary)

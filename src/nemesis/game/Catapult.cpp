@@ -354,7 +354,6 @@ void CVXCatapult::PlayAnimationSound()
     CVXMapObj::PlayAnimationSound();
 }
 
-// Compiler gap: not proven equal to the original (different: 2 of 269 trials agree. First difference: return value: original 0x22001001, rebuilt 0x40b0c001). The game runs the original machine code for this function.
 bool CVXCatapult::HasFoodSearchDelayElapsed()
 {
     return static_cast<unsigned int>(threadManager->currentTime) - static_cast<unsigned int>(auxiliaryState) >=

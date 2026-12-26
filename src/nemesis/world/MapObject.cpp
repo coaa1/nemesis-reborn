@@ -1818,7 +1818,6 @@ int CVXScriptObj::GetSelectionCircleColor()
     return -1;
 }
 
-// Compiler gap: not proven equal to the original (different: 275 of 276 trials agree. First difference: memory at 0x44: original leaves 0x007c0110, rebuilt leaves 0x00000f10). The game runs the original machine code for this function.
 void CVXScriptObj::UpdateVisibleObject()
 {
     CVXMapObj::UpdateVisibleObject();

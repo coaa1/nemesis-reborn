@@ -536,11 +536,9 @@ void CVXGlobalAI::RecordMaika(unsigned short source, unsigned short destination,
     maikaHistory.push_front(entry);
 }
 
-void CVXGlobalAI::UpdateSquadRegionRegistration(unsigned int squadHandle, unsigned int oldRegion,
-                                                unsigned int newRegion)
+void CVXGlobalAI::UpdateSquadRegionRegistration(unsigned int squadHandle, unsigned short previousRegion,
+                                                unsigned short nextRegion)
 {
-    const unsigned short previousRegion = static_cast<unsigned short>(oldRegion);
-    const unsigned short nextRegion = static_cast<unsigned short>(newRegion);
     if (previousRegion == nextRegion)
     {
         return;
@@ -561,10 +559,8 @@ void CVXGlobalAI::UpdateSquadRegionRegistration(unsigned int squadHandle, unsign
     }
 }
 
-void CVXGlobalAI::UpdateObjectGaika(unsigned int objectId, unsigned int oldGaika, unsigned int newGaika)
+void CVXGlobalAI::UpdateObjectGaika(unsigned int objectId, unsigned short oldRegion, unsigned short newRegion)
 {
-    const unsigned short oldRegion = static_cast<unsigned short>(oldGaika);
-    const unsigned short newRegion = static_cast<unsigned short>(newGaika);
     if (oldRegion == newRegion)
     {
         return;

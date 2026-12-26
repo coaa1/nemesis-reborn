@@ -19,7 +19,7 @@ class WindowEventDispatcher;
 struct PixelBlitter
 {
 
-    void (__cdecl *draw)(const unsigned char*, unsigned char*, short, short, int, int, unsigned int, unsigned int, CPalette*, CPalette*);
+    void (__cdecl *draw)(const unsigned char*, unsigned char*, short, short, short, short, unsigned int, unsigned int, CPalette*, CPalette*);
 };
 
 class CDC : public CObject
@@ -40,14 +40,14 @@ public:
     virtual void LocalToSurface(const void* localPoint, void* surfacePoint);
     virtual void SurfaceToLocal(const void* surfacePoint, void* localPoint);
     virtual unsigned int GetPixel(int x, int y);
-    virtual void DrawPixel(int x, int y, unsigned int color);
-    virtual void DrawLine(int startX, int startY, int endX, int endY, unsigned int color, int style);
+    virtual void DrawPixel(short x, short y, unsigned int color);
+    virtual void DrawLine(short startX, short startY, short endX, short endY, unsigned int color, int style);
     virtual void FillRect(const void* rectangle, unsigned int color);
     virtual void DrawCircle(int centerX, int centerY, short radius, unsigned int color);
     virtual void DrawText(CBitmap* source, short destinationX, short destinationY, short width, short height, short sourceX, short sourceY);
-    virtual void DrawBitmapRegion(CBitmap* sourceBitmap, int destinationX, int destinationY, int copyWidth, int copyHeight, int sourceX, int sourceY, unsigned int options, unsigned int transparentColor);
+    virtual void DrawBitmapRegion(CBitmap* sourceBitmap, short destinationX, short destinationY, short copyWidth, short copyHeight, short sourceX, short sourceY, unsigned int options, unsigned int transparentColor);
     virtual void BlitTransparentBitmap(CBitmap* bitmap, const void* position);
-    virtual void IgnoreTenDrawingArguments(CBitmap* sourceBitmap, PixelBlitter* blitTable, int destinationX, int destinationY, int copyWidth, int copyHeight, int sourceX, int sourceY, unsigned int options, unsigned int transparentColor);
+    virtual void IgnoreTenDrawingArguments(CBitmap* sourceBitmap, PixelBlitter* blitTable, short destinationX, short destinationY, short copyWidth, short copyHeight, short sourceX, short sourceY, unsigned int options, unsigned int transparentColor);
     virtual void StretchBitmap(CBitmap* bitmap, const void* sourceRect, const void* destinationRect, unsigned int flags);
     virtual void SetColorTable(const void* colorTable);
     virtual CBitmap* GetBackingBitmap();
@@ -79,13 +79,13 @@ public:
     virtual void LocalToSurface(const void* localPoint, void* surfacePoint);
     virtual void SurfaceToLocal(const void* surfacePoint, void* localPoint);
     virtual unsigned int GetPixel(int x, int y);
-    virtual void DrawPixel(int x, int y, unsigned int color);
-    virtual void DrawLine(int startX, int startY, int endX, int endY, unsigned int color, int style);
+    virtual void DrawPixel(short x, short y, unsigned int color);
+    virtual void DrawLine(short startX, short startY, short endX, short endY, unsigned int color, int style);
     virtual void FillRect(const void* rectangle, unsigned int color);
     virtual void DrawCircle(int centerX, int centerY, short radius, unsigned int color);
     virtual void DrawText(CBitmap* source, short destinationX, short destinationY, short width, short height, short sourceX, short sourceY);
-    virtual void DrawBitmapRegion(CBitmap* sourceBitmap, int destinationX, int destinationY, int copyWidth, int copyHeight, int sourceX, int sourceY, unsigned int options, unsigned int transparentColor);
-    virtual void IgnoreTenDrawingArguments(CBitmap* sourceBitmap, PixelBlitter* blitTable, int destinationX, int destinationY, int copyWidth, int copyHeight, int sourceX, int sourceY, unsigned int options, unsigned int transparentColor);
+    virtual void DrawBitmapRegion(CBitmap* sourceBitmap, short destinationX, short destinationY, short copyWidth, short copyHeight, short sourceX, short sourceY, unsigned int options, unsigned int transparentColor);
+    virtual void IgnoreTenDrawingArguments(CBitmap* sourceBitmap, PixelBlitter* blitTable, short destinationX, short destinationY, short copyWidth, short copyHeight, short sourceX, short sourceY, unsigned int options, unsigned int transparentColor);
     virtual CBitmap* GetBackingBitmap();
     virtual void TileImageRegion(unsigned int first, unsigned int last, CBitmap* image, const void* sourceRectangle, unsigned int option1, unsigned int option2, short phaseX, short phaseY);
     CMemoryDC(CBitmap* bitmap);
@@ -98,10 +98,10 @@ class GdiDrawingContext : public CDC
 {
 public:
     virtual ~GdiDrawingContext();
-    virtual void DrawPixel(int x, int y, unsigned int color);
-    virtual void DrawLine(int startX, int startY, int endX, int endY, unsigned int color, int style);
+    virtual void DrawPixel(short x, short y, unsigned int color);
+    virtual void DrawLine(short startX, short startY, short endX, short endY, unsigned int color, int style);
     virtual void FillRect(const void* rectangle, unsigned int color);
-    virtual void DrawBitmapRegion(CBitmap* sourceBitmap, int destinationX, int destinationY, int copyWidth, int copyHeight, int sourceX, int sourceY, unsigned int options, unsigned int transparentColor);
+    virtual void DrawBitmapRegion(CBitmap* sourceBitmap, short destinationX, short destinationY, short copyWidth, short copyHeight, short sourceX, short sourceY, unsigned int options, unsigned int transparentColor);
     GdiDrawingContext(HDC dc, const Rect16& bounds, WindowEventDispatcher& dispatcher, unsigned int& startStamp)
     {
         deviceContext = dc;

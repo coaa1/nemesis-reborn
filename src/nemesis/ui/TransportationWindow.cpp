@@ -199,7 +199,6 @@ TransportationWindow::~TransportationWindow()
     DeleteTransportationImage(hoveredInnImage);
 }
 
-// Compiler gap: not proven equal to the original (different: 79 of 269 trials agree. First difference: call #1 to 00000000: stack argument 4 is 0x10020000 in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 void TransportationWindow::DrawContents(void* drawingContext, Rect16* clip)
 {
     CUIControl* control = static_cast<CUIControl*>(FindChildOfClass(MapControlId, g_uiControlClassName));

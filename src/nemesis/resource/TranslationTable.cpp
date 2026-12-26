@@ -165,7 +165,6 @@ TranslationTable::TranslationTable()
     missingTranslationListener = nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 0 of 15 trials agree. First difference: memory at this+0x10 or 0x10040010: original leaves 0x10000000, rebuilt leaves 0x10100000). The game runs the original machine code for this function.
 TranslationTable::TranslationTable(const char* filename)
     : loadFailed(0),
       translations(InitialTranslationBuckets, TranslationDictionary::hasher{}, TranslationDictionary::key_equal{},
@@ -237,7 +236,6 @@ char* TranslationTable::TranslateInPlace(char* buffer, unsigned int bufferSize, 
     return buffer;
 }
 
-// Compiler gap: not proven equal to the original (different: 39 of 58 trials agree. First difference: call #5: original calls 0070aa80, rebuilt calls 00596ad0). The game runs the original machine code for this function.
 stl::string TranslationTable::TranslateNoteText(stl::string input, stl::string suffix)
 {
     translationStatus = 0;

@@ -115,7 +115,6 @@ const char* CompositeFileService::RemoveDirectory(const char* parentPath, const 
     return error;
 }
 
-// Compiler gap: not proven equal to the original (different: 268 of 269 trials agree. First difference: memory at 0x4: original leaves 0x00000000, rebuilt leaves 0x00000001). The game runs the original machine code for this function.
 const char* CompositeFileService::FindFirst(void* searchState, const char* path)
 {
     strcpy(searchPattern, path);
@@ -144,7 +143,6 @@ const char* CompositeFileService::FindFirst(void* searchState, const char* path)
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 269 of 271 trials agree. First difference: call #78 to 0070da00: stack argument 1 is 0xa0000000 in the original, 0xa0000 in the rebuilt). The game runs the original machine code for this function.
 const char* CompositeFileService::FindNext(void* searchState)
 {
     DialogFileSearch& search = *static_cast<DialogFileSearch*>(searchState);

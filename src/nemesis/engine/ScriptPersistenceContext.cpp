@@ -37,17 +37,9 @@ void ScriptPersistenceContext::RegisterScriptObject(const char* name, ScriptInte
         reinterpret_cast<ScriptBytecodeHeader*>(object->code - sizeof(ScriptBytecodeHeader));
 }
 
-// Compiler gap: not proven equal to the original (different: 91 of 241 trials agree. First difference: return value: original 0x40, rebuilt 0x0). The game runs the original machine code for this function.
 void ScriptPersistenceContext::RegisterNamedValue(const char* name, ScriptInterpreter* value)
 {
-    const char* nameEnd = name;
-    while (*nameEnd)
-    {
-        ++nameEnd;
-    }
-    stl::pair<ScriptInterpreter*, stl::string> binding;
-    binding.first = value;
-    binding.second = stl::string(name, nameEnd);
+    const stl::pair<ScriptInterpreter*, stl::string> binding(stl::make_pair(value, name));
     bindings.insert(bindings.end(), binding);
 }
 

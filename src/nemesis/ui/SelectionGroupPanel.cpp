@@ -466,7 +466,6 @@ struct QueueSelectionFrameOptions
 #pragma pack(pop)
 }
 
-// Compiler gap: not proven equal to the original (different: 7 of 146 trials agree. First difference: memory at this+0x1b8 or 0x100401b8: original leaves 0x421d1d1d, rebuilt leaves 0x42400000). The game runs the original machine code for this function.
 SelectionGroupPanel::SelectionGroupPanel(CWindow* parent)
     : QueuedActionControl(parent), displaySettings()
 {

@@ -455,7 +455,6 @@ int SequenceEditorDialog::ApplyChanges()
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 62 of 243 trials agree. First difference: call #55: original calls 1002a600, rebuilt calls 00000000). The game runs the original machine code for this function.
 void SequenceEditorDialog::CreateSequence()
 {
     SequenceRecord* created = new SequenceRecord;

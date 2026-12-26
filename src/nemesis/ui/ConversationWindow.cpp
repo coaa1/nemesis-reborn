@@ -195,14 +195,14 @@ bool IsPhraseConditionMet(const ConversationWindow& window, int phraseIndex, int
 
     // The script writes its answer through a handle; without an answer the phrase stays available.
     bool accepted = true;
-    unsigned short resultHandle;
-    AllocateAsyncHandle(&resultHandle, &accepted);
+    unsigned short allocatedHandle;
+    const unsigned short resultHandle = *AllocateAsyncHandle(&allocatedHandle, &accepted);
     ScriptObjectArgument result = {resultHandle, 0};
     {
-        ScriptInterpreter script(compiled, result, previousActor, actor, 1);
+        ScopedScriptInterpreter script(compiled, result, previousActor, actor, 1);
         stl::string scriptContext = kDirectorySlashSuffix + window.GetConversationName() + kDirectorySlashSuffix;
-        script.ReplaceText(scriptContext.c_str());
-        script.Execute(kConditionInstructionLimit, nullptr, 0);
+        script->ReplaceText(scriptContext.c_str());
+        script->Execute(kConditionInstructionLimit, nullptr, 0);
     }
     ReleaseHandle(resultHandle);
     return accepted;
@@ -516,7 +516,6 @@ ConversationWindow::~ConversationWindow()
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 22 of 24 trials agree. First difference: call #2 to 005f92d0: stack argument 2 is 0x1001c400 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 __declspec(noinline) void ConversationWindow::AppendPhraseCandidate(stl::vector<unsigned int>* output, unsigned int phraseIndex,
     int previousPhraseIndex)
 {
@@ -693,7 +692,6 @@ int ConversationWindow::AddPhraseText(Point16* position, unsigned int color, con
         g_soundManager->PlaySound(speechSound.c_str(), kSpeechPriority, kSpeechChannel, -1, -1, 0, kSpeechVolume));
 }
 
-// Compiler gap: not proven equal to the original (different: 15 of 19 trials agree. First difference: call #1 to 005f92d0: stack argument 2 is 0x1002a600 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 void ConversationWindow::ExecutePhraseScripts(int previousPhrase, int phraseIndex)
 {
     const unsigned short previousSpeaker = GetSpeakerHandle(*this, previousPhrase);
@@ -709,10 +707,10 @@ void ConversationWindow::ExecutePhraseScripts(int previousPhrase, int phraseInde
         {
             ScriptObjectArgument previousActor = {previousSpeaker, 0};
             ScriptObjectArgument actor = {speaker, 0};
-            ScriptInterpreter script(compiled, previousActor, actor, 1);
+            ScopedScriptInterpreter script(compiled, previousActor, actor, 1);
             stl::string scriptContext = kDirectorySlashSuffix + GetConversationName() + kDirectorySlashSuffix;
-            script.ReplaceText(scriptContext.c_str());
-            script.Execute(kPhraseScriptInstructionLimit, nullptr, 0);
+            script->ReplaceText(scriptContext.c_str());
+            script->Execute(kPhraseScriptInstructionLimit, nullptr, 0);
         }
         else
         {
@@ -732,12 +730,12 @@ void ConversationWindow::ExecutePhraseScripts(int previousPhrase, int phraseInde
     }
     ScriptObjectArgument previousActor = {previousSpeaker, 0};
     ScriptObjectArgument actor = {speaker, 0};
-    ScriptInterpreter script(compiled, "", previousActor, actor, 1);
+    ScopedScriptInterpreter script(compiled, "", previousActor, actor, 1);
     stl::string scriptContext = kDirectorySlashSuffix + GetConversationName() + kDirectorySlashSuffix;
-    script.ReplaceText(scriptContext.c_str());
-    script.Execute(kPhraseScriptInstructionLimit, nullptr, 0);
+    script->ReplaceText(scriptContext.c_str());
+    script->Execute(kPhraseScriptInstructionLimit, nullptr, 0);
     char returnValue[kReturnValueCapacity];
-    script.DecodeFirstOutputParameter(reinterpret_cast<unsigned char*>(returnValue));
+    script->DecodeFirstOutputParameter(reinterpret_cast<unsigned char*>(returnValue));
     g_environment->SetString((kDirectorySlashSuffix + GetConversationName() + "/Return Value").c_str(), returnValue);
 }
 

@@ -36,7 +36,7 @@ public:
     virtual const char* Create(short bitmapWidth, short bitmapHeight, short format, CPalette* ownedPalette, int orientation, unsigned int extraBytes);
     virtual int SetOrientation(short direction);
     virtual const char* ConvertRGB555ToRGB565();
-    virtual void* GetPixelAddress(int x, int y);
+    virtual void* GetPixelAddress(short x, short y);
     CBitmap();
     CBitmap(const CBitmap& source);
     unsigned int GetPixel(int x, int y);

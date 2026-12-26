@@ -1112,7 +1112,6 @@ void CUITree::HandleKeyEvent(unsigned int message, unsigned int key, unsigned in
     CUIControl::HandleKeyEvent(message, key, keyData);
 }
 
-// Compiler gap: not proven equal to the original (different: 37 of 269 trials agree. First difference: call #0 to 1002c300: stack argument 2 is 0x2000000 in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 void CUITree::DrawNodeRow(void* surface, void* node, int depth, int row)
 {
     const UITreeNode* item = static_cast<UITreeNode*>(node);

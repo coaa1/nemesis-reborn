@@ -34,7 +34,7 @@ class ScriptInterpreter : public CVXPersistent
 public:
     virtual ~ScriptInterpreter();
     virtual void Persist(CVXPersistStream* stream);
-    ScriptInterpreter(const ScriptBytecodeHeader* header, ...);
+    ScriptInterpreter* Construct(const ScriptBytecodeHeader* header, ...);
     const char* EncodeArguments(const ScriptBytecodeHeader* header, unsigned char* arguments);
     ScriptInterpreter(void* handlers, const ScriptBytecodeHeader* header);
     unsigned int Initialize(const ScriptBytecodeHeader* header, void* handlers);
@@ -96,6 +96,31 @@ struct ScriptValueHandlers
     int (__cdecl*destroyValue)(unsigned char**, ...);
     int (__cdecl*booleanConversion)(unsigned char**, ...);
     const char* (__cdecl*serialize)(unsigned char**, CVXPersistStream*);
+};
+
+// A ScriptInterpreter on the stack, built through ScriptInterpreter::Construct the way the game's variadic constructor built it, and destroyed at the end of its scope.
+class ScopedScriptInterpreter
+{
+public:
+    template<class... Arguments>
+    ScopedScriptInterpreter(const ScriptBytecodeHeader* header, const Arguments&... arguments)
+    {
+        interpreter.Construct(header, arguments...);
+    }
+    ~ScopedScriptInterpreter()
+    {
+        interpreter.ScriptInterpreter::~ScriptInterpreter();
+    }
+    ScriptInterpreter* operator->()
+    {
+        return &interpreter;
+    }
+
+    // Built by ScriptInterpreter::Construct, not by a constructor of this class.
+    union
+    {
+        ScriptInterpreter interpreter;
+    };
 };
 #pragma pack(pop)
 

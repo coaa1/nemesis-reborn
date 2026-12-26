@@ -987,7 +987,6 @@ GameSettingsDialog::GameSettingsDialog(CWindow* owner)
     g_gameSettingsDialog = this;
 }
 
-// Compiler gap: not proven equal to the original (different: 18 of 130 trials agree. First difference: original makes 113 calls, rebuilt 109; the original also calls 00439150). The game runs the original machine code for this function.
 int GameSettingsDialog::Initialize()
 {
     int labelWidth;

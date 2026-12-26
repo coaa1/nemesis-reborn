@@ -956,7 +956,7 @@ void CVXArmy::Persist(CVXPersistStream* stream)
     PersistStringIntegerProperties(stream, &classCounts, "ClassCount", "UC");
 }
 
-ArmySquad* AssignUnitToSquad(CVXUnit* unit, unsigned int destinationGaika)
+ArmySquad* AssignUnitToSquad(CVXUnit* unit, unsigned short destinationGaika)
 {
     if (unit->GetUnitFlags(UnitExcludedFromSquads))
         return nullptr;

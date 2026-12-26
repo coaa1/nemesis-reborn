@@ -1499,7 +1499,6 @@ __declspec(noinline) void AppendDebugOutputPathComponent(stl::string component)
     g_sessionOutputStem += component;
 }
 
-// Compiler gap: not proven equal to the original (different: 86 of 87 trials agree. First difference: original: exit ; rebuilt: fault Unhandled CPU exception (UC_ERR_EXCEPTION) (after 2 calls)). The game runs the original machine code for this function.
 void CopyFileToDebugDirectory(const char* filename)
 {
     if (g_globalLogPath.empty())

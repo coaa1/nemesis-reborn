@@ -199,7 +199,6 @@ void* CVXSequenceManager::CastTo(const char* className)
     return CVXScriptable::CastTo(className);
 }
 
-// Compiler gap: not proven equal to the original (different: 59 of 180 trials agree. First difference: memory at this+0x74 or 0x10040074: original leaves 0x01011031, rebuilt leaves 0x10011031). The game runs the original machine code for this function.
 CVXSequenceManager::CVXSequenceManager(ThreadManager* manager)
     : CVXScriptable(manager, kUseHashedScripts, kSkipHandleAllocation, kSynchronousHandle)
 {
@@ -736,7 +735,6 @@ const char* SequenceXmlReader::EndTag(unsigned int context, void* element)
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 254 of 269 trials agree. First difference: call #7: original calls 0070aa80, rebuilt calls 00000000). The game runs the original machine code for this function.
 const char* SaveSequences(stl::deque<SequenceRecord>* sequences, int destination)
 {
     const char* error = nullptr;

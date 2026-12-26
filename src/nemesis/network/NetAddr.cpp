@@ -64,6 +64,10 @@ CTCPAddr::CTCPAddr(unsigned int address, unsigned short port) : CNetAddr()
     memcpy(&addressFamily, &ipv4, sizeof(ipv4));
 }
 
+CTCPAddr::~CTCPAddr()
+{
+}
+
 unsigned long CTCPAddr::GetIPAddress()
 {
     sockaddr_in ipv4;
@@ -240,4 +244,8 @@ CNetAddr* CNetAddr::Assign(const CNetAddr* source)
     port = source->port;
     addressPadding = source->addressPadding;
     return this;
+}
+
+CTCPAddr::CTCPAddr(const CTCPAddr& address) : CNetAddr(address)
+{
 }

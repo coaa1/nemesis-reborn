@@ -474,7 +474,6 @@ int CBMPFont::Save(CFile* stream)
     return reinterpret_cast<int>(SaveBitmapToStream(stream, bitmap, kDefaultBitmapSaveMode));
 }
 
-// Compiler gap: not proven equal to the original (different: 197 of 260 trials agree. First difference: call #4: original calls 0000000f, rebuilt calls 00000000). The game runs the original machine code for this function.
 void CBMPFont::DrawText(CMemoryDC* target, int x, int y, const unsigned char* text, int count,
                        const FontTextStyle* style)
 {
@@ -506,7 +505,6 @@ void CBMPFont::DrawTextWithEncodedColors(CMemoryDC* dc, unsigned int x, unsigned
     DrawColoredText(dc, x, y, text, length, colors, count);
 }
 
-// Compiler gap: not proven equal to the original (different: 268 of 269 trials agree. First difference: call #9: original calls 10026500, rebuilt calls 00000000). The game runs the original machine code for this function.
 void CBMPFont::DrawColoredText(CMemoryDC* renderer, unsigned int x, unsigned int y, const unsigned char* text,
                               int length, const unsigned int* colors, unsigned int colorCount)
 {
@@ -736,7 +734,6 @@ void CSFont::DrawText(CMemoryDC* target, int x, int y, const unsigned char* text
     DrawFontGlyphs(*this, *target, *bitmap, x, y, text, count);
 }
 
-// Compiler gap: not proven equal to the original (different: 222 of 265 trials agree. First difference: call #15 to 00000000: stack argument 1 is 0xe75b4d1b in the original, 0x10064d1b in the rebuilt). The game runs the original machine code for this function.
 void CSFont::DrawTextWithEncodedColors(CMemoryDC* dc, unsigned int x, unsigned int y, const unsigned char* text,
                                        int length, const unsigned int* color, unsigned int drawParameter)
 {

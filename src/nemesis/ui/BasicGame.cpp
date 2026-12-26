@@ -918,7 +918,6 @@ void CVXBasicGame::DestroyViewResources()
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 163 of 269 trials agree. First difference: call #5 to 00472880: stack argument 1 is 0x10300000 in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 const char* CVXBasicGame::CreateGameInterface()
 {
     Point16 topLeft(g_uiRootWindow->bounds[0], g_uiRootWindow->bounds[1]);

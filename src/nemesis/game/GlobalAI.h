@@ -49,8 +49,8 @@ public:
     GaikaRegion* GetGaika(unsigned short index);
     unsigned int GetGaikaAtPosition(int x, int y);
     void RecordMaika(unsigned short source, unsigned short destination, unsigned short maika);
-    void UpdateSquadRegionRegistration(unsigned int squadHandle, unsigned int oldRegion, unsigned int newRegion);
-    void UpdateObjectGaika(unsigned int objectId, unsigned int oldGaika, unsigned int newGaika);
+    void UpdateSquadRegionRegistration(unsigned int squadHandle, unsigned short previousRegion, unsigned short nextRegion);
+    void UpdateObjectGaika(unsigned int objectId, unsigned short oldRegion, unsigned short newRegion);
     unsigned int ReadAIRegionCounter(int column, unsigned int row);
     void WriteAIRegionCounter(int column, unsigned int row, unsigned int count);
     unsigned int ReadRegionTagAtWorldPosition(int x, int y);

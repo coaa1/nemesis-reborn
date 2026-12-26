@@ -248,7 +248,7 @@ __imp__ShowWindow@8              00735370
 __imp__SetFocus@4                00735374
 
 [replace]
-?DrawLine@CMemoryDC@@UAEXHHHHIH@Z                                              0041dbd0    # public: virtual void __thiscall CMemoryDC::DrawLine(int,int,int,int,unsigned int,int)
+?DrawLine@CMemoryDC@@UAEXFFFFIH@Z                                              0041dbd0    # public: virtual void __thiscall CMemoryDC::DrawLine(short,short,short,short,unsigned int,int)
 ?Draw@CUIButton@@UAEXPAXPAVRect16@@@Z                                          00434a50    # public: virtual void __thiscall CUIButton::Draw(void *,class Rect16 *)
 ?LoadControlProperties@@YAPBDPAPAVCWindow@@PAV1@PAVTemplatePropertyReader@@@Z  0043d300    # char const * __cdecl LoadControlProperties(class CWindow * *,class CWindow *,class TemplatePropertyReader *)
 ?LoadFromFile@InterfaceDialog@@UAEPBDPBD00I@Z                                  004430d0    # public: virtual char const * __thiscall InterfaceDialog::LoadFromFile(char const *,char const *,char const *,unsigned int)
@@ -260,7 +260,7 @@ __imp__SetFocus@4                00735374
 ?LocalToScreen@OSWindow@@UAEXPAVPoint16@@@Z                                    0044d140    # public: virtual void __thiscall OSWindow::LocalToScreen(class Point16 *)
 ?SetBounds@OSWindow@@UAEHPBVRect16@@H@Z                                        0044d280    # public: virtual int __thiscall OSWindow::SetBounds(class Rect16 const *,int)
 ?WindowProc@@YGJPAUHWND__@@IIJ@Z                                               0044dd50    # long __stdcall WindowProc(struct HWND__ *,unsigned int,unsigned int,long)
-?DrawBitmapRegion@GdiDrawingContext@@UAEXPAVCBitmap@@HHHHHHII@Z                0044f7a0    # public: virtual void __thiscall GdiDrawingContext::DrawBitmapRegion(class CBitmap *,int,int,int,int,int,int,unsigned int,unsigned int)
+?DrawBitmapRegion@GdiDrawingContext@@UAEXPAVCBitmap@@FFFFFFII@Z                0044f7a0    # public: virtual void __thiscall GdiDrawingContext::DrawBitmapRegion(class CBitmap *,short,short,short,short,short,short,unsigned int,unsigned int)
 ?HandleHotkey@ZoomMapView@@UAEXIII@Z                                           00456510    # public: virtual void __thiscall ZoomMapView::HandleHotkey(unsigned int,unsigned int,unsigned int)
 ?ApplyTerrainIntervalMask@ZoomMapView@@QAEXHHHH@Z                              00457130    # public: void __thiscall ZoomMapView::ApplyTerrainIntervalMask(int,int,int,int)
 ?Move16BitSurfaceRectangle@@YAXPAVCBitmap@@HHHHII@Z                            0046c110    # void __cdecl Move16BitSurfaceRectangle(class CBitmap *,int,int,int,int,unsigned int,unsigned int)

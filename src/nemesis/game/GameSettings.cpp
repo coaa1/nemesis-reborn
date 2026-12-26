@@ -954,7 +954,6 @@ void PlayerData::ApplyToPlayer(PlayerState* player)
     BuildRgb555SaturationValuePalette(color, player->colorPalette);
 }
 
-// Compiler gap: not proven equal to the original (different: 230 of 259 trials agree. First difference: call #19 to 0070aa80: stack argument 1 is 0x10008008 in the original, 0x1001000b in the rebuilt). The game runs the original machine code for this function.
 const char* PlayerData::SaveXml(CFile* stream)
 {
     stl::string raceText;

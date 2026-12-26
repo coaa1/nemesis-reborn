@@ -179,7 +179,6 @@ stl::string GetInnDisplayName(stl::string prefix)
     return g_environment->GetString(prefix + kInnDisplayNameProperty);
 }
 
-// Compiler gap: not proven equal to the original (different: 49 of 59 trials agree. First difference: return value: original 0x44, rebuilt 0x0). The game runs the original machine code for this function.
 void SetInnDisplayName(stl::string prefix, stl::string text)
 {
     g_environment->SetString(prefix + "display_name", text);

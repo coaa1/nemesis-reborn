@@ -1258,7 +1258,6 @@ bool ItemDefinitionReferenceCollector::CollectReferences(CVXMapObj* object)
     return true;
 }
 
-// Compiler gap: not proven equal to the original (different: 192 of 258 trials agree. First difference: call #17 to 0070ab57: stack argument 4 is 0xb in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 void ItemTypePropertiesDialog::RestoreDefaultItemDefinition()
 {
     ItemDefinitionLibrary* source = definitionOrigin == kStandardItemDefinition

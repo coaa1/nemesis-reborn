@@ -373,7 +373,7 @@ void ArmySquad::DispatchThread(void* context)
 
 ArmySquad::~ArmySquad() = default;
 
-void UpdateUnassignedSquadRegionRegistration(unsigned int packedSquadId, unsigned int from, unsigned int to)
+void UpdateUnassignedSquadRegionRegistration(unsigned int packedSquadId, unsigned short from, unsigned short to)
 {
     ArmySquad* squad = GetPlayerSquad(packedSquadId & PlayerIndexMask,
                                       (packedSquadId >> SquadIndexShift) & SquadIndexMask);

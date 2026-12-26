@@ -456,7 +456,6 @@ int LogDebugCallbackMarker(int callbackValue)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 264 of 267 trials agree. First difference: memory at 0x25161e0: original leaves 0x10024600, rebuilt leaves 0x004263c8). The game runs the original machine code for this function.
 MultiplayerSynchronizer::MultiplayerSynchronizer(const unsigned int* addresses, CVXCmdPump* commandPump,
                                                  TaggedRecordQueue* notificationQueue)
     : primaryStateWords{}, secondaryStateWords{},

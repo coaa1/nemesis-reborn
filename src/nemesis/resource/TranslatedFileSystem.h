@@ -48,21 +48,13 @@ public:
 // Orders file names using case-insensitive comparison.
 struct CaseInsensitiveFileNameOrder
 {
+    // Lets the file name set search with a plain name, converted for each comparison.
     using is_transparent = void;
 
     bool operator()(const stl::string& left, const stl::string& right) const
     {
-        return _stricmp(left.c_str(), right.c_str()) < 0;
-    }
-
-    bool operator()(const stl::string& left, const char* right) const
-    {
-        return _stricmp(left.c_str(), right) < 0;
-    }
-
-    bool operator()(const char* left, const stl::string& right) const
-    {
-        return _stricmp(left, right.c_str()) < 0;
+        // The game tests for exactly -1, the value _stricmp gives for "less".
+        return _stricmp(left.c_str(), right.c_str()) == -1;
     }
     bool operator()(const stl::string& left, const DialogFileSearch& right) const
     {

@@ -23,7 +23,6 @@ class Point32;
 struct NotificationDefinition
 {
     NotificationDefinition();
-    ~NotificationDefinition();
 
     CVXImage* animation;
     stl::string sound;
@@ -90,7 +89,6 @@ public:
 // Value type of NotificationManager::definitions: the notification identifier followed by the NotificationDefinition members, flat because the original pair destructor inlines the definition destructor.
 struct NotificationDefinitionEntry
 {
-    ~NotificationDefinitionEntry();
 
     stl::string key;
     CVXImage* animation;

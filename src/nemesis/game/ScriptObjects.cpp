@@ -1920,7 +1920,6 @@ int Script_PlaceEx(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 86 of 253 trials agree. First difference: original makes 4 calls, rebuilt 3; the original also calls 10026600). The game runs the original machine code for this function.
 int Script_PlaceBlockEx(ScriptStack& stack)
 {
     int deltaY = stack.Pop<int>();
@@ -1995,7 +1994,6 @@ int Script_PlaceBlockEx_2(ScriptStack& stack)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 72 of 269 trials agree. First difference: original makes 5 calls, rebuilt 1; the original also calls 1002e100). The game runs the original machine code for this function.
 void CreateAndPlaceObject(unsigned short* resultId, int playerIndex, int x, int y, const char* className)
 {
     CVXMapObj* object;

@@ -424,16 +424,15 @@ static void copyToWindow(GdiDrawingContext* self, CBitmap* p, short x, short y, 
     }
 }
 
-// Coordinates and sizes are 16-bit: the callers pass them with junk in the upper half.
-void GdiDrawingContext::DrawBitmapRegion(CBitmap* p, int x, int y, int width, int height, int sourceX, int sourceY,
+void GdiDrawingContext::DrawBitmapRegion(CBitmap* p, short x, short y, short width, short height, short sourceX, short sourceY,
                                          unsigned int unusedOptions, unsigned int unusedTransparentColor)
 {
     if (!deviceContext || !p->pixelsHandle)
         return;
     if (scaled() && p == mainWindow()->backingBitmap)
-        present(static_cast<HDC>(deviceContext), p, short(sourceX), short(sourceY), short(sourceX) + short(width) - 1, short(sourceY) + short(height) - 1, false);
+        present(static_cast<HDC>(deviceContext), p, sourceX, sourceY, sourceX + width - 1, sourceY + height - 1, false);
     else
-        copyToWindow(this, p, short(x), short(y), short(width), short(height), short(sourceX), short(sourceY));
+        copyToWindow(this, p, x, y, width, height, sourceX, sourceY);
 }
 
 // Where the program runs the main menu (in RunApplication).

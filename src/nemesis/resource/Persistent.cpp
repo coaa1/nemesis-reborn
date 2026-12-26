@@ -50,7 +50,6 @@ CVXPersistent& CVXPersistent::operator=(const CVXPersistent&)
     return *this;
 }
 
-// Compiler gap: not proven equal to the original (different: 149 of 150 trials agree. First difference: return value: original 0x14, rebuilt 0x1000e000). The game runs the original machine code for this function.
 void ExplorationMaskGrid::Persist(CVXPersistStream* stream)
 {
     XmlTagScope scope(stream, "VXGrid");

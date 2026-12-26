@@ -112,7 +112,6 @@ void AllocateGridStorage(void*& allocation, unsigned int*& data, unsigned int by
 }
 }
 
-// Compiler gap: not proven equal to the original (different: 141 of 142 trials agree. First difference: return value: original 0x5, rebuilt 0x16). The game runs the original machine code for this function.
 void PackedGrid32x4::Persist(CVXPersistStream* stream)
 {
     XmlTagScope scope(stream, "VXGrid");

@@ -409,7 +409,6 @@ void* CWindow::GetBounds(void* output)
     return output;
 }
 
-// Compiler gap: not proven equal to the original (different: 262 of 270 trials agree. First difference: return value: original 0x0, rebuilt 0x700). The game runs the original machine code for this function.
 void CWindow::SetBounds(const void* newBounds, int redraw, int moveChildren)
 {
     const Rect16& requestedBounds = *static_cast<const Rect16*>(newBounds);

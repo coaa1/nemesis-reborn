@@ -324,7 +324,6 @@ const char* MapFileCodec::LoadTerrainGrid(CFile* stream)
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 235 of 237 trials agree. First difference: original makes 10 calls, rebuilt 11; the rebuilt also calls 005502f0). The game runs the original machine code for this function.
 const char* MapFileCodec::SaveMapGrids(const char* baseName)
 {
     char filename[1000];
@@ -387,7 +386,6 @@ const char* MapFileCodec::SaveMapGrids(const char* baseName)
     return ExportTerrainCoverageGrid(filename);
 }
 
-// Compiler gap: not proven equal to the original (different: 255 of 268 trials agree. First difference: original: return ; rebuilt: fault too many calls (after 200 calls)). The game runs the original machine code for this function.
 const char* MapFileCodec::LoadMapGrids(const char* baseName)
 {
     char filename[1000];

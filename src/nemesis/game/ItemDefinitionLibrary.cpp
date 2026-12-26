@@ -731,7 +731,6 @@ void* ItemDefinitionLibrary::LoadXml(const char* filename)
     return reader.ParseFile(filename, kTranslationTemplateBufferSize);
 }
 
-// Compiler gap: not proven equal to the original (different: 206 of 207 trials agree. First difference: call #7: original calls 0070aa80, rebuilt calls 10040000). The game runs the original machine code for this function.
 const char* ItemDefinitionLibrary::SaveXml(const char* filename)
 {
     const char* openError = nullptr;

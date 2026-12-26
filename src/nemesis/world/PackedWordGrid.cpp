@@ -194,7 +194,6 @@ PackedGrid1024x16::~PackedGrid1024x16()
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 223 of 269 trials agree. First difference: return value: original 0x79cc40, rebuilt 0x10000700). The game runs the original machine code for this function.
 void PackedGrid1024x16::Persist(CVXPersistStream* stream)
 {
     XmlTagScope gridTag(stream, "VXGrid");

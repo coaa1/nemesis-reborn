@@ -80,7 +80,21 @@ void* CVXWarehouse::CastTo(const char* className)
     return CHandleObject::CastTo(className);
 }
 
-// Compiler gap: not proven equal to the original (different: 0 of 88 trials agree. First difference: call #0: original calls 00484c70, rebuilt calls 004e90e0). The game runs the original machine code for this function.
+// The original built the handle object's constructor, handle allocation included, into the warehouse's; defined here too
+// so this file can do the same.
+__forceinline void CHandleObject::AllocateHandle(int synchronous)
+{
+    unsigned short allocatedHandle;
+    if (synchronous)
+    {
+        Handle = *AllocateSyncHandle(&allocatedHandle, this);
+    }
+    else
+    {
+        Handle = *AllocateAsyncHandle(&allocatedHandle, this);
+    }
+}
+
 CVXWarehouse::CVXWarehouse(
     unsigned short settlementHandle, unsigned int maxGold, unsigned int maxFood,
     unsigned int currentGold, unsigned int currentFood)
@@ -89,7 +103,7 @@ CVXWarehouse::CVXWarehouse(
       resourceValues{static_cast<int>(currentGold), static_cast<int>(currentFood)},
       suppliedList(), supplyTarget()
 {
-    g_traderClassId = FindWarehouseTransportClass("Trader");
+    g_traderClassId = FindWarehouseTransportClass(kWarehouseTraderClassName);
     g_shipSClassId = FindWarehouseTransportClass("ShipS");
     suspend = 0;
     preserve = 0;
@@ -99,7 +113,15 @@ CVXWarehouse::CVXWarehouse(
     Boatbuildfinish = 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 88 of 269 trials agree. First difference: call #0: original calls 00484bc0, rebuilt calls 0048a290). The game runs the original machine code for this function.
+// The original built the handle object's destructor into the warehouse's; defined here too so this file can do the same.
+__forceinline CHandleObject::~CHandleObject()
+{
+    if (Handle != InvalidWarehouseHandle)
+    {
+        ReleaseHandle(Handle);
+    }
+}
+
 CVXWarehouse::~CVXWarehouse()
 {
 }

@@ -861,7 +861,6 @@ void CommandDefinition::CopyControlText(stl::string* destination)
     *destination = controlText;
 }
 
-// Compiler gap: not proven equal to the original (different: 38 of 94 trials agree. First difference: call #1 to 005f92d0: stack argument 2 is 0xc in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 bool CommandDefinition::ReadLocalizedCommandText(unsigned int playerIndex, stl::string* output)
 {
     unsigned char pending = 1;
@@ -873,22 +872,20 @@ bool CommandDefinition::ReadLocalizedCommandText(unsigned int playerIndex, stl::
     {
         ScopedScriptResultHandle resultHandle(&pending);
         const ScriptObjectArgument resultArgument = {resultHandle.handle, 0};
-        ScriptInterpreter interpreter(usesPlayerConditions, resultArgument,
+        ScopedScriptInterpreter interpreter(usesPlayerConditions, resultArgument,
             playerIndex + 1, kEmptyTextLiteral, kCommandTextScriptMode);
-        interpreter.Execute(kScriptInstructionLimit, nullptr, 0);
+        interpreter->Execute(kScriptInstructionLimit, nullptr, 0);
         if (!pending)
         {
             char text[kLocalizedTextBufferSize];
-            interpreter.DecodeOutputParameter(kLocalizedTextParameter, text);
+            interpreter->DecodeOutputParameter(kLocalizedTextParameter, text);
             output->assign(text);
-            const stl::string& translated = g_gameLocalization->TranslateNoteText(*output, "");
-            *output = translated;
+            *output = g_gameLocalization->TranslateNoteText(*output, kEmptyTextLiteral);
         }
     }
     return pending != 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 15 of 152 trials agree. First difference: call #1 to 005f92d0: stack argument 2 is 0x10014400 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 bool CommandDefinition::ReadLocalizedScriptText(ScriptObjectList* selection, stl::string* output)
 {
     unsigned char pending = 1;
@@ -900,18 +897,16 @@ bool CommandDefinition::ReadLocalizedScriptText(ScriptObjectList* selection, stl
     {
         ScopedScriptResultHandle resultHandle(&pending);
         const ScriptObjectArgument resultArgument = {resultHandle.handle, 0};
-        ScriptInterpreter interpreter(usesSelectionScript, resultArgument, selection, kEmptyTextLiteral, 1);
-        interpreter.Execute(kScriptInstructionLimit, nullptr, 0);
+        ScopedScriptInterpreter interpreter(usesSelectionScript, resultArgument, selection, kEmptyTextLiteral, 1);
+        interpreter->Execute(kScriptInstructionLimit, nullptr, 0);
         char text[kLocalizedTextBufferSize];
-        interpreter.DecodeOutputParameter(kLocalizedTextParameter, text);
+        interpreter->DecodeOutputParameter(kLocalizedTextParameter, text);
         output->assign(text);
-        const stl::string& translated = g_gameLocalization->TranslateNoteText(*output, "");
-        *output = translated;
+        *output = g_gameLocalization->TranslateNoteText(*output, kEmptyTextLiteral);
     }
     return pending != 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 37 of 98 trials agree. First difference: call #1 to 005f92d0: stack argument 2 is 0x10018000 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 bool CommandDefinition::ExecuteItemActivationScript(CVXScriptObj* target, unsigned char mode)
 {
     unsigned char accepted = 1;
@@ -924,9 +919,9 @@ bool CommandDefinition::ExecuteItemActivationScript(CVXScriptObj* target, unsign
         ScopedScriptResultHandle resultHandle(&accepted);
         const ScriptObjectArgument resultArgument = {resultHandle.handle, 0};
         const ScriptObjectArgument targetArgument = {target->Handle, 0};
-        ScriptInterpreter interpreter(activationScript, resultArgument, targetArgument,
+        ScopedScriptInterpreter interpreter(activationScript, resultArgument, targetArgument,
             static_cast<unsigned int>(mode), 1);
-        interpreter.Execute(kScriptInstructionLimit, nullptr, 0);
+        interpreter->Execute(kScriptInstructionLimit, nullptr, 0);
     }
     return accepted != 0;
 }

@@ -248,7 +248,6 @@ Rect32* ComputeProjectedRadiusBounds(Rect32* result, int centerX, int centerY, i
     return result;
 }
 
-// Compiler gap: not proven equal to the original (different: 25 of 268 trials agree. First difference: call #0 to 00000000: stack argument 1 is 0x16001d in the original, 0x1d in the rebuilt). The game runs the original machine code for this function.
 void DrawIsometricCircleOutline(void* target, int centerX, int centerY, int radius, int color)
 {
     CDC* renderer = static_cast<CDC*>(target);

@@ -47,7 +47,6 @@ class RandomMapSettlementTemplate
 {
 public:
     RandomMapSettlementTemplate(const RandomMapSettlementTemplate& source);
-    RandomMapSettlementTemplate* DestroyStorage(unsigned char destructionOptions);
     ~RandomMapSettlementTemplate()
     {
     }
@@ -115,9 +114,6 @@ public:
     int SelectRandomTemplateByPrefix(stl::string prefix);
     int SelectRandomTownTemplate(unsigned int race);
     int SelectRandomVillageTemplate(unsigned int race);
-    ~RandomMapSettlementLibrary()
-    {
-    }
 
     int maxSettlementWidth;
     int maxSettlementHeight;

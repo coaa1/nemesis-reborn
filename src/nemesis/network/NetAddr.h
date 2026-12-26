@@ -55,9 +55,7 @@ public:
 class CTCPAddr : public CNetAddr, virtual public CObject
 {
 public:
-    virtual ~CTCPAddr()
-    {
-    }
+    virtual ~CTCPAddr();
     virtual void SetPort(unsigned int port);
     virtual void SetBroadcastAddress();
     virtual void SetAnyAddress();
@@ -69,6 +67,7 @@ public:
     CTCPAddr(unsigned int address, unsigned short port);
     unsigned long GetIPAddress();
     int GetPort();
+    CTCPAddr(const CTCPAddr& address);
     CTCPAddr() : CNetAddr()
     {
         addressFamily = AF_INET;
@@ -76,7 +75,6 @@ public:
     CTCPAddr(const CNetAddr& source) : CNetAddr(source)
     {
     }
-    CTCPAddr(const CTCPAddr& address) : CNetAddr(address) {}
 };
 #pragma pack(pop)
 

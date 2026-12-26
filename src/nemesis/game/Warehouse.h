@@ -17,9 +17,6 @@ class WarehouseSupplyLink;
 class WarehouseSupplyLink : public CVXPersistent
 {
 public:
-    virtual ~WarehouseSupplyLink()
-    {
-    }
     virtual void Persist(CVXPersistStream* stream);
     WarehouseSupplyLink() : CVXPersistent(), warehouseHandle(0xffff), resourceType(2)
     {
@@ -83,5 +80,6 @@ void* CreateWarehouse();
 void PersistWarehouseSupplyLink(WarehouseSupplyLink* link, CVXPersistStream* stream, const char* name);
 
 extern const char* g_warehouseClassName;
+extern const char kWarehouseTraderClassName[7];
 extern ScriptClassDefinition* g_traderClassId;
 extern ScriptClassDefinition* g_shipSClassId;

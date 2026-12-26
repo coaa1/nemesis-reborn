@@ -416,7 +416,6 @@ void AdjustCommandDestination(CVXScriptObj* object, Point32* position, int radiu
         position->y = terrainBounds->bottom;
 }
 
-// Compiler gap: not proven equal to the original (different: 158 of 203 trials agree. First difference: return value: original 0x90, rebuilt 0x0). The game runs the original machine code for this function.
 void IssueUnboardCommand(ScriptObjectList* selection, Point32 position, int queued)
 {
     if (selection->objectIds.empty())
@@ -490,7 +489,6 @@ bool CheckCommandTransportEligibility(
     return true;
 }
 
-// Compiler gap: not proven equal to the original (different: 220 of 221 trials agree. First difference: call #16 to 005f92d0: stack argument 2 is 0x10289000 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 void ExecuteObjectListCommand(
     ScriptObjectList* selection, CommandDefinition* command, Point32* position,
     unsigned short* targetId, unsigned int* queueFlags, unsigned char* scriptFlag, unsigned int depth)
@@ -524,10 +522,10 @@ void ExecuteObjectListCommand(
         g_commandParameterOverride = command->requirements;
         g_rolloverTextOverride = command->controlText;
         ScriptObjectReference target = {*targetId, 0};
-        ScriptInterpreter interpreter(
+        ScopedScriptInterpreter interpreter(
             command->targetlessSubmissionEnabled, eligible, position->x, position->y, target,
             static_cast<unsigned char>(*queueFlags), *scriptFlag, depth + 1, 1);
-        interpreter.Execute(kScriptInstructionLimit, nullptr, 0);
+        interpreter->Execute(kScriptInstructionLimit, nullptr, 0);
         g_commandParameterOverride = "";
         g_rolloverTextOverride = "";
         return;

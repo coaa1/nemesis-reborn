@@ -391,13 +391,13 @@ void CDC::GetDirtyRect(Rect16* rectangle)
     rectangle->bottom = 0;
 }
 
-void CDC::DrawBitmapRegion(CBitmap* sourceBitmap, int destinationX, int destinationY, int copyWidth, int copyHeight,
-                           int sourceX, int sourceY, unsigned int options, unsigned int transparentColor)
+void CDC::DrawBitmapRegion(CBitmap* sourceBitmap, short destinationX, short destinationY, short copyWidth, short copyHeight,
+                           short sourceX, short sourceY, unsigned int options, unsigned int transparentColor)
 {
 }
 
-void CDC::IgnoreTenDrawingArguments(CBitmap* sourceBitmap, PixelBlitter* blitTable, int destinationX,
-    int destinationY, int copyWidth, int copyHeight, int sourceX, int sourceY, unsigned int options,
+void CDC::IgnoreTenDrawingArguments(CBitmap* sourceBitmap, PixelBlitter* blitTable, short destinationX,
+    short destinationY, short copyWidth, short copyHeight, short sourceX, short sourceY, unsigned int options,
     unsigned int transparentColor)
 {
 }
@@ -714,7 +714,7 @@ unsigned int CMemoryDC::GetPixel(int x, int y)
     }
 }
 
-void CMemoryDC::DrawPixel(int x, int y, unsigned int color)
+void CMemoryDC::DrawPixel(short x, short y, unsigned int color)
 {
     const short pixelX = static_cast<short>(static_cast<unsigned int>(x) + static_cast<unsigned short>(originX));
     const short pixelY = static_cast<short>(static_cast<unsigned int>(y) + static_cast<unsigned short>(originY));
@@ -725,7 +725,7 @@ void CMemoryDC::DrawPixel(int x, int y, unsigned int color)
     StorePixel(PixelAddress(pixels, *bitmap, pixelX, pixelY), bitmap->bitsPerPixel, color);
 }
 
-void CMemoryDC::DrawLine(int startX, int startY, int endX, int endY, unsigned int color, int style)
+void CMemoryDC::DrawLine(short startX, short startY, short endX, short endY, unsigned int color, int style)
 {
     if (clipLeft > clipRight || clipTop > clipBottom)
     {
@@ -1085,15 +1085,16 @@ void CMemoryDC::DrawText(CBitmap* source, short destinationX, short destinationY
     UnlockMemory(source->pixelsHandle);
 }
 
-void CMemoryDC::DrawBitmapRegion(CBitmap* sourceBitmap, int destinationX, int destinationY, int copyWidth,
-    int copyHeight, int sourceX, int sourceY, unsigned int options, unsigned int transparentColor)
+void CMemoryDC::DrawBitmapRegion(CBitmap* sourceBitmap, short destinationX, short destinationY, short copyWidth,
+    short copyHeight, short sourceX, short sourceY, unsigned int options, unsigned int transparentColor)
 {
     IgnoreTenDrawingArguments(sourceBitmap, g_pixelBlitTable, destinationX, destinationY, copyWidth, copyHeight,
         sourceX, sourceY, options, transparentColor);
 }
 
-void CMemoryDC::IgnoreTenDrawingArguments(CBitmap* sourceBitmap, PixelBlitter* blitTable, int destinationX,
-                                          int destinationY, int copyWidth, int copyHeight, int sourceX, int sourceY,
+// Compiler gap: not proven equal to the original (different: 262 of 269 trials agree. First difference: call #1 to 1001e700: stack argument 5 is 0xffff0002 in the original, 0x2 in the rebuilt). The game runs the original machine code for this function.
+void CMemoryDC::IgnoreTenDrawingArguments(CBitmap* sourceBitmap, PixelBlitter* blitTable, short destinationX,
+                                          short destinationY, short copyWidth, short copyHeight, short sourceX, short sourceY,
                                           unsigned int options, unsigned int transparentColor)
 {
     if (!sourceBitmap->pixelsHandle)
@@ -1171,7 +1172,6 @@ void CMemoryDC::IgnoreTenDrawingArguments(CBitmap* sourceBitmap, PixelBlitter* b
     UnlockMemory(sourceBitmap->pixelsHandle);
 }
 
-// Compiler gap: not proven equal to the original (different: 246 of 270 trials agree. First difference: return value: original 0x10024500, rebuilt 0x1). The game runs the original machine code for this function.
 void CMemoryDC::TileImageRegion(unsigned int first, unsigned int last, CBitmap* image, const void* sourceRectangle,
                                 unsigned int option1, unsigned int option2, short phaseX, short phaseY)
 {
@@ -1259,13 +1259,13 @@ void CDC::StretchBitmap(CBitmap* bitmap, const void* sourceRect, const void* des
 {
 }
 
-void GdiDrawingContext::DrawPixel(int x, int y, unsigned int color)
+void GdiDrawingContext::DrawPixel(short x, short y, unsigned int color)
 {
     SetPixel(static_cast<HDC>(deviceContext), originX + static_cast<short>(x), originY + static_cast<short>(y),
         PALETTEINDEX(static_cast<unsigned short>(color)));
 }
 
-void GdiDrawingContext::DrawLine(int startX, int startY, int endX, int endY, unsigned int color, int style)
+void GdiDrawingContext::DrawLine(short startX, short startY, short endX, short endY, unsigned int color, int style)
 {
     HPEN pen = CreatePen(static_cast<short>(style) == -1 ? PS_SOLID : PS_DOT, 1,
         PALETTEINDEX(static_cast<unsigned short>(color)));
@@ -1293,8 +1293,8 @@ void GdiDrawingContext::FillRect(const void* rectangle, unsigned int color)
     DeleteObject(brush);
 }
 
-void GdiDrawingContext::DrawBitmapRegion(CBitmap* sourceBitmap, int destinationX, int destinationY, int copyWidth,
-                                         int copyHeight, int sourceX, int sourceY, unsigned int options,
+void GdiDrawingContext::DrawBitmapRegion(CBitmap* sourceBitmap, short destinationX, short destinationY, short copyWidth,
+                                         short copyHeight, short sourceX, short sourceY, unsigned int options,
                                          unsigned int transparentColor)
 {
     if (!deviceContext || !sourceBitmap->pixelsHandle)

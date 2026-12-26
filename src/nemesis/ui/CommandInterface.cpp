@@ -272,7 +272,6 @@ int CVXCmdInterface::HandleEvent(void* event)
     return CVXInterfaceWnd::HandleEvent(event);
 }
 
-// Compiler gap: not proven equal to the original (different: 232 of 237 trials agree. First difference: return value: original 0x79cc40, rebuilt 0x1002c100). The game runs the original machine code for this function.
 void CVXCmdInterface::HandleInputMessage(unsigned int message, unsigned int argument)
 {
     if (message == ShowHelpOverlayMessage || message == ShowHelpOverlayNotification)
@@ -291,7 +290,7 @@ void CVXCmdInterface::HandleInputMessage(unsigned int message, unsigned int argu
         const char* configuredHelp = g_gameplayConfiguration->GetString("GamePlay", "LowerInterfaceHelp");
         if (configuredHelp)
         {
-            helpKey.append(configuredHelp, strlen(configuredHelp));
+            helpKey = stl::string(configuredHelp);
             if (IsInputIdle())
                 ShowHelp(helpKey.c_str(), nullptr);
         }

@@ -364,7 +364,6 @@ ScriptStringMap::ScriptStringMap()
     freeSlotHead = kNoValueSlot;
 }
 
-// Compiler gap: not proven equal to the original (different: 267 of 269 trials agree. First difference: memory at 0x24: original leaves 0x00001700, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 ScriptStringMap::ScriptStringMap(ScriptStringMap* source)
     : baseHandle(kInvalidScriptHandle), nameIndices(source->nameIndices.key_comp())
 {

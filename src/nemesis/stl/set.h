@@ -62,6 +62,8 @@ public:
     void clear() { tree_.clear(); }
     void swap(set& other) { tree_.swap(other.tree_); }
     iterator find(const Key& key) const { return tree_.find(key); }
+    template<class SearchKey, class Order = Compare, class = typename Order::is_transparent>
+    iterator find(const SearchKey& key) const { return tree_.find(key); }
     size_type count(const Key& key) const { return tree_.count(key); }
     iterator lower_bound(const Key& key) const { return tree_.lower_bound(key); }
     iterator upper_bound(const Key& key) const { return tree_.upper_bound(key); }

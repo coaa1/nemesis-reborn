@@ -439,11 +439,6 @@ enum class SettlementRace : unsigned int
     Carthage,
     Iberia
 };
-
-enum SettlementDestructionOptions
-{
-    ReleaseSettlementAllocation = 1
-};
 }
 
 RandomMapSettlementLibrary::RandomMapSettlementLibrary()
@@ -1243,14 +1238,4 @@ RandomMapSettlementTemplate::RandomMapSettlementTemplate(const RandomMapSettleme
       objectPlacements(source.objectPlacements),
       auxiliaryRecords(source.auxiliaryRecords)
 {
-}
-
-RandomMapSettlementTemplate* RandomMapSettlementTemplate::DestroyStorage(unsigned char destructionOptions)
-{
-    this->~RandomMapSettlementTemplate();
-    if (destructionOptions & ReleaseSettlementAllocation)
-    {
-        operator delete(this);
-    }
-    return this;
 }

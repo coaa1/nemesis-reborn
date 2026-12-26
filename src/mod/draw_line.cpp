@@ -167,12 +167,16 @@ bool ClipLineToSurface(const CMemoryDC& surface, int& startX, int& startY, int& 
 }
 }
 
-void CMemoryDC::DrawLine(int startX, int startY, int endX, int endY, unsigned int color, int style)
+void CMemoryDC::DrawLine(short fromX, short fromY, short toX, short toY, unsigned int color, int style)
 {
     if (clipLeft > clipRight || clipTop > clipBottom)
     {
         return;
     }
+    int startX = fromX;
+    int startY = fromY;
+    int endX = toX;
+    int endY = toY;
     if (!ClipLineToSurface(*this, startX, startY, endX, endY))
     {
         return;

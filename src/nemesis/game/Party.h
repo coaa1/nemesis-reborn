@@ -130,7 +130,7 @@ struct PartyShortcut
 #pragma pack(pop)
 
 void* CreateArmy();
-ArmySquad* AssignUnitToSquad(CVXUnit* unit, unsigned int destinationGaika);
+ArmySquad* AssignUnitToSquad(CVXUnit* unit, unsigned short destinationGaika);
 void CreateSingleUnitSquads(ScriptObjectList* input, stl::deque<unsigned int>** output, unsigned short squadState);
 void PersistStringIntegerProperties(CVXPersistStream* archive, stl::map<const char*, unsigned int, ClassNameLess>* properties, const char* name, const char* valueTag);
 void InitializePartyEmptySquadIterator();

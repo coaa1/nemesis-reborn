@@ -638,18 +638,16 @@ const char* CBitmap::ConvertRGB555ToRGB565()
     return nullptr;
 }
 
-void* CBitmap::GetPixelAddress(int x, int y)
+void* CBitmap::GetPixelAddress(short x, short y)
 {
     unsigned char* pixels = static_cast<unsigned char*>(GetLockedMemory(pixelsHandle));
     if (!pixels)
         return nullptr;
 
-    short pixelX = static_cast<short>(x);
-    short pixelY = static_cast<short>(y);
-    int columnOffset = (bitsPerPixel >> 3) * pixelX;
+    int columnOffset = (bitsPerPixel >> 3) * x;
     if (pitch > 0)
-        return pixels + columnOffset + pitch * pixelY;
-    return pixels + columnOffset - (height - pixelY - 1) * pitch;
+        return pixels + columnOffset + pitch * y;
+    return pixels + columnOffset - (height - y - 1) * pitch;
 }
 
 unsigned int CBitmap::GetPixel(int x, int y)

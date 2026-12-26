@@ -253,7 +253,6 @@ void MeasureHelpListItem(CUISList* list, int index, Point16* result)
     item.containingObject = reinterpret_cast<char*>(static_cast<int>(textHeight));
 }
 
-// Compiler gap: not proven equal to the original (different: 119 of 248 trials agree. First difference: call #1 to 10006700: stack argument 2 is 0x10018200 in the original, 0xffff8200 in the rebuilt). The game runs the original machine code for this function.
 void DrawHelpListItem(CUISList* list, int index, void* renderer, void* itemBounds)
 {
     const Rect16& bounds = *static_cast<const Rect16*>(itemBounds);
