@@ -243,7 +243,7 @@ static void LoadQueryNames(CVXPersistStream* stream, GroupQueryNameRegistry* reg
     Query* query = nullptr;
     unsigned int count;
     stream->SerializeInt(&count, "count");
-    for (unsigned int remaining = count; remaining > 0; --remaining)
+    while (count--)
     {
         stream->SerializeString(&name, "name");
         CObject* object = stream->SerializeObject(query, "data", 0);
@@ -770,7 +770,7 @@ void PersistQueryRegistries(CVXPersistStream* stream)
     PersistTaggedObjectPointerSequence(stream, &g_circleAreaQueries, "CVXMapAreaQueries", "ma-query");
     PersistTaggedObjectPointerVector(stream, &g_rectangleAreaQueries, "CVXMapAreaQueries", "ma-query");
 
-    CVXPersistent* loadedQuery = nullptr;
+    CVXPersistent* loadedQuery;
     PersistQueryReferences(stream, g_objsInSightQueries, "ObjsInSightQueries", "ois-query", loadedQuery);
     PersistQueryReferences(stream, g_attachedUnitsQueries, "AttachedUnitsQueries", "au-query", loadedQuery);
     PersistPartyQuery(stream);

@@ -538,16 +538,23 @@ void ReadVictoryRules(GameSettingsDialog& dialog, MultiplayerGameSettings& setti
     }
 }
 
+// Both slot passes below read and write one occupant variable: opening a slot stores OpenSlot in it, and the
+// value stays there for the next query that the lobby leaves unanswered.
+void OpenLobbySlot(CVXUIMultiplayerGame& lobby, unsigned int slot, unsigned int& occupant)
+{
+    occupant = OpenSlot;
+    lobby.SetPlayerSlotInfo(slot, nullptr, &occupant, nullptr, nullptr, nullptr, nullptr, nullptr);
+}
+
 void MoveHumanToSuitableSlot(CVXUIMultiplayerGame& lobby, MultiplayerGameSettings& settings,
-    unsigned int humanSlot)
+    unsigned int humanSlot, unsigned int& occupant)
 {
     for (unsigned int slot = 0; slot < PlayerSlotCount; ++slot)
     {
-        unsigned int occupant;
         bool heldByHuman = GetOccupant(lobby, slot, &occupant) && occupant == HumanOccupant;
         if (!heldByHuman && AcceptsHuman(settings.playerSlotTypes[slot]))
         {
-            SetOccupant(lobby, slot, OpenSlot);
+            OpenLobbySlot(lobby, slot, occupant);
             stl::swap(settings.playerIds[humanSlot], settings.playerIds[slot]);
             return;
         }
@@ -556,9 +563,9 @@ void MoveHumanToSuitableSlot(CVXUIMultiplayerGame& lobby, MultiplayerGameSetting
 
 void ReconcilePlayerSlots(CVXUIMultiplayerGame& lobby, MultiplayerGameSettings& settings)
 {
+    unsigned int occupant;
     for (unsigned int slot = 0; slot < PlayerSlotCount; ++slot)
     {
-        unsigned int occupant;
         if (!GetOccupant(lobby, slot, &occupant))
         {
             continue;
@@ -566,11 +573,11 @@ void ReconcilePlayerSlots(CVXUIMultiplayerGame& lobby, MultiplayerGameSettings& 
         unsigned int slotType = settings.playerSlotTypes[slot];
         if (occupant == ComputerOccupant && (!AcceptsComputer(slotType) || slot >= settings.playerCount))
         {
-            SetOccupant(lobby, slot, OpenSlot);
+            OpenLobbySlot(lobby, slot, occupant);
         }
         else if (occupant == HumanOccupant && !AcceptsHuman(slotType))
         {
-            MoveHumanToSuitableSlot(lobby, settings, slot);
+            MoveHumanToSuitableSlot(lobby, settings, slot, occupant);
         }
     }
 }
@@ -914,6 +921,7 @@ char* SplitGameSettingOption(char* option)
 }
 }
 
+// Compiler gap: not proven equal to the original (different: 17 of 77 trials agree. First difference: call #9: original calls 0070aa8b, rebuilt calls 004a0760). The game runs the original machine code for this function.
 stl::string __cdecl BuildGameSettingsDescription(GameSettings* settings, unsigned char loadFlag)
 {
     char features[1024] = "";

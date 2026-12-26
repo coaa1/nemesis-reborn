@@ -21,7 +21,6 @@ enum
 };
 }
 
-// Compiler gap: not proven equal to the original (different: 44 of 75 trials agree. First difference: call #10: original calls 0070aa80, rebuilt calls 00487c60). The game runs the original machine code for this function.
 void SmartPathNode::Persist(CVXPersistStream* archive)
 {
     archive->SerializeIntPair(&position.x, "center");

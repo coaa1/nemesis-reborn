@@ -750,18 +750,20 @@ void PlayerSelection::Persist(CVXPersistStream* stream)
         auto object = unitHandles.begin();
         for (unsigned int index = 0; index < static_cast<unsigned int>(objectCount); ++index)
         {
-            XmlTagScope objectScope(stream, "object");
-            if (!stream->loading)
             {
-                stream->SerializeHandle(&*object, "sel_item");
-                ++object;
+                XmlTagScope objectScope(stream, "object");
+                if (!stream->loading)
+                {
+                    stream->SerializeHandle(&*object, "sel_item");
+                }
+                else
+                {
+                    unsigned short objectId = InvalidObjectId;
+                    DispatchWordRecordAfterIdentifierLookup(&objectId, stream, "sel_item");
+                    unitHandles.push_back(objectId);
+                }
             }
-            else
-            {
-                unsigned short objectId = InvalidObjectId;
-                DispatchWordRecordAfterIdentifierLookup(&objectId, stream, "sel_item");
-                unitHandles.push_back(objectId);
-            }
+            object++;
         }
     }
 
@@ -796,7 +798,7 @@ void PlayerSelection::Persist(CVXPersistStream* stream)
         stream->SerializeText(&className, "classid");
         const auto found = g_objectClassRegistry->classes.find(stl::string(className));
         objectClasses.push_back(found == g_objectClassRegistry->classes.end() ? nullptr : found->second);
-        free(const_cast<char*>(className));
+        delete[] className;
     }
 }
 

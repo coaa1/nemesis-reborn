@@ -923,7 +923,7 @@ void CVXArmy::Persist(CVXPersistStream* stream)
     stream->SerializeInt(&CivUnits, "CivUnits");
     {
         PersistTagScope squadsScope(stream, "Squads");
-        unsigned int count = 0;
+        unsigned int count;
         {
             XmlTagScope propertiesScope(stream, "properties");
             if (!stream->loading)
@@ -938,7 +938,7 @@ void CVXArmy::Persist(CVXPersistStream* stream)
             }
         }
 
-        ArmySquad* loadedSquad = nullptr;
+        ArmySquad* loadedSquad;
         for (unsigned int index = 0; index < count; ++index)
         {
             XmlTagScope objectScope(stream, "object");
@@ -1271,7 +1271,6 @@ void CreateSingleUnitSquads(ScriptObjectList* input, stl::deque<unsigned int>** 
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 57 of 58 trials agree. First difference: call #3: original calls 0070ab57, rebuilt calls 00487c60). The game runs the original machine code for this function.
 void PersistStringIntegerProperties(CVXPersistStream* archive,
     stl::map<const char*, unsigned int, ClassNameLess>* properties, const char* name, const char* valueTag)
 {

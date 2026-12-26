@@ -889,7 +889,6 @@ void ConversationEditor::HandlePropertyNotification(const char* notification)
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 81 of 154 trials agree. First difference: call #29 to 42f3c000: ecx is 0x0 in the original, 0x1 in the rebuilt). The game runs the original machine code for this function.
 void ConversationEditor::SaveAsNewConversation()
 {
     ReadControls();

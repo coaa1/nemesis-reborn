@@ -1980,7 +1980,6 @@ void CVXFormObj::Persist(CVXPersistStream* stream)
     stream->SerializeHandle(&blocking_gate, "blocking_gate");
 }
 
-// Compiler gap: not proven equal to the original (different: 21 of 23 trials agree. First difference: call #68: original calls 00487b60, rebuilt calls 00487c60). The game runs the original machine code for this function.
 void PersistFormations(CVXPersistStream* archive)
 {
     PersistTagScope outer(archive, "formations");

@@ -179,7 +179,8 @@ struct ScriptRegistryXmlWriter
 
     bool WriteAttribute(const char* name, const char* value, unsigned int depth)
     {
-        if (!WriteText("\r\n") || !Indent(depth))
+        sprintf(buffer, "\r\n");
+        if (!WriteText(buffer) || !Indent(depth))
             return false;
         sprintf(buffer, "%s", value);
         sprintf(buffer, "%s=\"%s\"", name, EscapeXmlText(buffer).c_str());
@@ -673,7 +674,6 @@ void InitializeGlobalScriptBindingRegistry()
     g_scriptRegistryKeyedByteTable = 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 199 of 210 trials agree. First difference: memory at 0x10010208: original leaves 0x1001c500, rebuilt leaves 0x10010000). The game runs the original machine code for this function.
 void ScriptBindingRegistry::SetScriptBindingByteForKey(unsigned int key, unsigned char byteToStore)
 {
     (*bindingBytes)[key] = byteToStore;

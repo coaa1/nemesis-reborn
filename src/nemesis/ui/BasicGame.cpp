@@ -1492,7 +1492,6 @@ const char* CVXBasicGame::DumpSynchronizationState(CFile* stream)
     return 0;
 }
 
-// Compiler gap: not proven equal to the original (different: 36 of 38 trials agree. First difference: original: exit ; rebuilt: still running (a loop the original does not have, such as clearing a buffer it leaves alone)  (after 24 calls)). The game runs the original machine code for this function.
 void CVXBasicGame::SerializeGameState(CVXPersistStream* stream)
 {
     if (stream->loading)

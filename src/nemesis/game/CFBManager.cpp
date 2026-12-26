@@ -158,7 +158,6 @@ CVXCFBMan::CVXCFBMan(ThreadManager* manager, int allocateHandle, int handleMode)
         g_convFeedbackUpdateInterval = interval;
 }
 
-// Compiler gap: not proven equal to the original (different: 264 of 267 trials agree. First difference: original: return ; rebuilt: fault access to 0x1000 (after 0 calls)). The game runs the original machine code for this function.
 CVXCFBMan::~CVXCFBMan()
 {
     const auto& handles = feedbackObjects.objectIds;

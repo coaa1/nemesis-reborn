@@ -3960,7 +3960,7 @@ int Script_Unit_BestTargetInGAIKA(ScriptStack& stack)
                     {
                         Point32 position;
                         Point32* candidatePosition = candidate->GetPosition(&position);
-                        if (GetGaikaRegionAtPoint(candidatePosition->x, candidatePosition->y)
+                        if (static_cast<unsigned short>(GetGaikaRegionAtPoint(candidatePosition->x, candidatePosition->y))
                             == static_cast<unsigned short>(ownArea))
                         {
                             target = candidate;

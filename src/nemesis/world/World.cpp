@@ -2565,9 +2565,11 @@ void SpatialObjectCell::Persist(CVXPersistStream* stream)
         }
         return;
     }
-    while (count--)
+    CVXPersistent* object;
+    while (count)
     {
-        stream->SerializeObject(nullptr, "mapobj", 1);
+        object = stream->SerializeObject(object, "mapobj", 1);
+        --count;
     }
 }
 

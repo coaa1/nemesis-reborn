@@ -256,7 +256,6 @@ void CVXUIProfile::PopulateProfileList()
     RefreshSelectedProfile();
 }
 
-// Compiler gap: not proven equal to the original (different: 10 of 80 trials agree. First difference: original: return ; rebuilt: still running (a loop the original does not have, such as clearing a buffer it l). The game runs the original machine code for this function.
 void PopulateProfileStatistics(CUISList* list, CUITextW* titleControl, PlayerProfile* profile)
 {
     if (!list)

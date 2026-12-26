@@ -38,7 +38,7 @@ public:
     void ClearTranslations();
     char* TranslateInPlace(char* buffer, unsigned int bufferSize, const char* suffix);
     stl::string TranslateNoteText(stl::string input, stl::string suffix);
-    static stl::string __stdcall CanonicalizeTranslationKey(stl::string input);
+    stl::string CanonicalizeTranslationKey(stl::string input);
 
     TranslationDateLog* missingTranslationListener;
     int loadFailed;

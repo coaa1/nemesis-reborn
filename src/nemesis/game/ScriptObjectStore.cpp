@@ -77,12 +77,13 @@ void PersistScriptObjectStoreBin(CVXPersistStream* archive)
             }
         }
 
-        for (unsigned int index = 0; index < count; ++index)
+        auto position = objectIds.begin();
+        for (unsigned int index = 0; index < count; ++index, ++position)
         {
             XmlTagScope objectScope(archive, "object");
             if (!archive->loading)
             {
-                archive->SerializeHandle(&objectIds[index], "list");
+                archive->SerializeHandle(&*position, "list");
             }
             else
             {

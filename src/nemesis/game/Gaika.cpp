@@ -363,6 +363,7 @@ void GaikaRegion::UpdatePlayerVisibility()
 
 void PersistGaikaRegion(CVXPersistStream* archive, GaikaRegion* region)
 {
+    int squadCount = 0;
     archive->SerializeUShort(&region->bounds.left, "left");
     archive->SerializeUShort(&region->bounds.top, "top");
     archive->SerializeUShort(&region->bounds.right, "right");
@@ -386,7 +387,6 @@ void PersistGaikaRegion(CVXPersistStream* archive, GaikaRegion* region)
     for (int index = 0; index < region->adjacentCount; ++index)
         archive->SerializeUShort(&region->adjacentRegions[index], "adj");
 
-    int squadCount;
     if (!archive->loading)
     {
         squadCount = region->squads ? region->squads->size() : 0;

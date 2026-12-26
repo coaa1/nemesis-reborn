@@ -437,7 +437,7 @@ const char* TranslationTable::ParseTag(unsigned int unused, void* node)
     return nullptr;
 }
 
-stl::string __stdcall TranslationTable::CanonicalizeTranslationKey(stl::string input)
+stl::string TranslationTable::CanonicalizeTranslationKey(stl::string input)
 {
     stl::string normalized;
     normalized.reserve(input.size());

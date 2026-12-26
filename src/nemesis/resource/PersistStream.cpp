@@ -836,7 +836,6 @@ void CVXPersistStreamLoad::SerializeIntPair(int* values, const char* tag)
     ReadExactly(*stream, values, 2 * sizeof(*values), nullptr);
 }
 
-// Compiler gap: not proven equal to the original (different: 246 of 269 trials agree. First difference: return value: original 0x10000700, rebuilt 0xd). The game runs the original machine code for this function.
 CVXPersistent* CVXPersistStreamLoad::SerializeObject(CVXPersistent* object, const char* tag, unsigned int flags)
 {
     unsigned short persistenceId;

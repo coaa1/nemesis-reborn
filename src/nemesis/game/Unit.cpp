@@ -937,20 +937,6 @@ unsigned short FindGaikaAt(int x, int y)
     return g_globalAI ? g_globalAI->GetGaikaAtPosition(x, y) : 0;
 }
 
-void MoveSquadToGaika(unsigned int squadReference, unsigned short oldGaika, unsigned short newGaika)
-{
-    ArmySquad* squad = GetPlayerSquad(squadReference & kSquadPlayerMask, (squadReference >> kSquadPlayerBits) & kSquadIndexMask);
-    if (!squad)
-    {
-        return;
-    }
-    g_globalAI->UpdateObjectGaika(squadReference, oldGaika, newGaika);
-    if (!squad->sourceGaika)
-    {
-        squad->sourceGaika = squad->gaikaIn;
-    }
-}
-
 void UpdatePassengerPosition(CVXUnit* passenger, int oldX, int oldY, int newX, int newY)
 {
     ArmySquad* squad = GetUnitSquad(passenger);
@@ -963,18 +949,6 @@ void UpdatePassengerPosition(CVXUnit* passenger, int oldX, int oldY, int newX, i
     squad->flags = savedFlags | kSquadUpdateSuppressedFlag;
     UpdateAIUnitPosition(passenger, oldX, oldY, newX, newY);
     squad->flags = savedFlags;
-}
-
-void UpdateGaikaVisibility(unsigned short gaika)
-{
-    if (!g_globalAI)
-    {
-        return;
-    }
-    if (GaikaRegion* region = g_globalAI->GetGaika(gaika))
-    {
-        region->UpdatePlayerVisibility();
-    }
 }
 
 void PruneStoreBin(stl::deque<unsigned short>& handles)
@@ -3076,7 +3050,6 @@ void RegisterPositionedUnitWithAI(CVXUnit* unit)
         RegisterUnitWithAI(unit);
 }
 
-// Compiler gap: not proven equal to the original (different: 268 of 270 trials agree. First difference: call #6: original calls 006e3d10, rebuilt calls 00000000). The game runs the original machine code for this function.
 void UpdateAIUnitPosition(CVXUnit* unit, int oldX, int oldY, int newX, int newY)
 {
     if (!g_aiUnitTrackingEnabled || IsNullOrDead(unit) || (unit->dwFlags & kAiTrackingExcludedMapFlag))
@@ -3101,9 +3074,18 @@ void UpdateAIUnitPosition(CVXUnit* unit, int oldX, int oldY, int newX, int newY)
     AssignUnitToSquad(unit, targetGaika);
 
     if (g_globalAI && oldGaika != newGaika && previousSquadId == unit->squadId && wasLeader)
-        MoveSquadToGaika(unit->squadId | (static_cast<unsigned int>(unit->squadReferenceUpperBits) << 16), oldGaika, newGaika);
+    {
+        const unsigned int squadReference = unit->squadId | (static_cast<unsigned int>(unit->squadReferenceUpperBits) << 16);
+        ArmySquad* movedSquad = GetPlayerSquad(squadReference & kSquadPlayerMask, (squadReference >> kSquadPlayerBits) & kSquadIndexMask);
+        if (movedSquad)
+        {
+            g_globalAI->UpdateObjectGaika(squadReference, oldGaika, newGaika);
+            if (!movedSquad->sourceGaika)
+                movedSquad->sourceGaika = movedSquad->gaikaIn;
+        }
+    }
 
-    if (CVXShip* ship = static_cast<CVXShip*>(unit->CastTo(g_cvxShipClassName)))
+    if (CVXShip* ship = AsShip(unit))
     {
         CVXHolder* holder = static_cast<CVXHolder*>(ResolveHandle(ship->holderId));
         stl::deque<unsigned short>& passengers = holder->containedUnits.objectIds;
@@ -3111,11 +3093,14 @@ void UpdateAIUnitPosition(CVXUnit* unit, int oldX, int oldY, int newX, int newY)
             UpdatePassengerPosition(static_cast<CVXUnit*>(ResolveHandle(*handle)), oldX, oldY, newX, newY);
     }
 
-    if (oldGaika != newGaika)
-    {
-        UpdateGaikaVisibility(oldGaika);
-        UpdateGaikaVisibility(newGaika);
-    }
+    if (oldGaika == newGaika || !g_globalAI)
+        return;
+    if (GaikaRegion* region = g_globalAI->GetGaika(oldGaika))
+        region->UpdatePlayerVisibility();
+    if (!g_globalAI)
+        return;
+    if (GaikaRegion* region = g_globalAI->GetGaika(newGaika))
+        region->UpdatePlayerVisibility();
 }
 
 int UpdateAIUnitSquadForDestination(CVXUnit* unit, unsigned int x, unsigned int y)

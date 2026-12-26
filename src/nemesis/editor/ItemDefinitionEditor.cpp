@@ -1037,7 +1037,6 @@ void ItemTypePropertiesDialog::UpdateActionButtons()
     compile->Invalidate(nullptr, 1);
 }
 
-// Compiler gap: not proven equal to the original (different: 62 of 186 trials agree. First difference: call #19 to 00000000: ecx is 0x20 in the original, 0x8 in the rebuilt). The game runs the original machine code for this function.
 void ItemTypePropertiesDialog::CreateCustomItemDefinition()
 {
     ItemDefinition* definition = new ItemDefinition;

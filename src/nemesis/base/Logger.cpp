@@ -88,11 +88,12 @@ const char* WriteToFile(CFile* file, const char* message, unsigned int* bytesWri
     return file->Write(message, StringLength(message), bytesWritten);
 }
 
-__forceinline void EmitMessage(Logger* logger, const char* message, unsigned int* bytesWritten)
+__forceinline void EmitMessage(Logger* logger, const char* message)
 {
     ShowMessage(message);
 
-    if (WriteToFile(logger->file, message, bytesWritten))
+    unsigned int bytesWritten;
+    if (WriteToFile(logger->file, message, &bytesWritten))
     {
         ShowMessage("Cannot write to log file!");
         delete logger->file;
@@ -127,18 +128,17 @@ void LogFormattedWithContinuationPrefix(Logger* logger, const char* format, ...)
     vsprintf(logger->messageBuffer, format, arguments);
     va_end(arguments);
 
-    unsigned int bytesWritten;
     char* lineEnd = FindStringCharacter(logger->messageBuffer, '\n');
     if (!lineEnd || !lineEnd[1])
     {
-        EmitMessage(logger, logger->messageBuffer, &bytesWritten);
+        EmitMessage(logger, logger->messageBuffer);
         return;
     }
 
     char* line = lineEnd + 1;
     *lineEnd = 0;
-    EmitMessage(logger, logger->messageBuffer, reinterpret_cast<unsigned int*>(&line));
-    EmitMessage(logger, LINE_BREAK, &bytesWritten);
+    EmitMessage(logger, logger->messageBuffer);
+    EmitMessage(logger, LINE_BREAK);
 
     for (;;)
     {
@@ -147,8 +147,8 @@ void LogFormattedWithContinuationPrefix(Logger* logger, const char* format, ...)
         {
             *lineEnd = 0;
         }
-        EmitMessage(logger, logger->continuationPrefix, &bytesWritten);
-        EmitMessage(logger, line, &bytesWritten);
+        EmitMessage(logger, logger->continuationPrefix);
+        EmitMessage(logger, line);
         if (!lineEnd || !lineEnd[1])
         {
             return;

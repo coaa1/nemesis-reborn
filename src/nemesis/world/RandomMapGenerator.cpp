@@ -25,6 +25,7 @@
 #include "resource/IndexedHandlePool.h"
 #include "resource/TranslationTable.h"
 #include "resource/XmlParser.h"
+#include "ui/MultiplayerLobby.h"
 #include "world/Area.h"
 #include "world/DecorObject.h"
 #include "world/EntityResource.h"
@@ -3120,7 +3121,7 @@ void RandomMapGenerator::InitializeEmptyTerrain()
 
 int RandomMapGenerator::Generate()
 {
-    const stl::string mapPath = TranslationTable::CanonicalizeTranslationKey(settings->randomMapXml);
+    const stl::string mapPath = g_gameLocalization->CanonicalizeTranslationKey(settings->randomMapXml);
     if (strstr(mapPath.c_str(), "empty.rm.xml"))
     {
         InitializeEmptyTerrain();

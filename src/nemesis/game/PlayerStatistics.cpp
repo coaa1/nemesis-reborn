@@ -474,7 +474,6 @@ const char* PlayerGameStatistics::ReadIni(const char* section, IniConfiguration*
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 69 of 163 trials agree. First difference: call #35: original calls 00000000, rebuilt calls 00487b60). The game runs the original machine code for this function.
 void PlayerGameStatistics::Serialize(CVXPersistStream* archive)
 {
     PersistTagScope scope(archive, "gamestats");
