@@ -294,7 +294,6 @@ void ExportItemTranslationTemplate(stl::string sourcePath, stl::string destinati
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 33 of 35 trials agree. First difference: call #0: the local passed by address starts with 0x0 in the original, 0x10783080 in the rebuilt). The game runs the original machine code for this function.
 const char* ExportObjectNameTranslationTemplate(stl::string sourceDirectory, stl::string destinationDirectory)
 {
     ScriptObjectNameCollector collector;

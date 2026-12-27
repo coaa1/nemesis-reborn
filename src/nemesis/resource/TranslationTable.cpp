@@ -375,7 +375,6 @@ char* TranslateFormat(TranslationTable* table, char* output, const char* key, ..
     return output;
 }
 
-// Compiler gap: not proven equal to the original (different: 202 of 227 trials agree. First difference: memory at 0x10004708: original leaves 0x10004710, rebuilt leaves 0x10004718). The game runs the original machine code for this function.
 const char* TranslationTable::ParseTag(unsigned int unused, void* node)
 {
     const XmlElement* element = static_cast<const XmlElement*>(node);

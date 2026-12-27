@@ -52,7 +52,6 @@ TaggedRecordQueue::TaggedRecordQueue(unsigned int initialCapacity, short entryCa
 {
 }
 
-// Compiler gap: not proven equal to the original (different: 83 of 85 trials agree. First difference: call #0 to 00433d10: ecx is 0x0 in the original, 0x4 in the rebuilt). The game runs the original machine code for this function.
 TaggedRecordQueue::~TaggedRecordQueue()
 {
     if (auxiliaryEntries != nullptr)

@@ -1385,7 +1385,6 @@ void RandomMapGenerator::EraseStoredString(stl::string key)
     storedStrings.erase(key);
 }
 
-// Compiler gap: not proven equal to the original (different: 40 of 269 trials agree. First difference: call #2: original calls 0070aa80, rebuilt calls 00491c60). The game runs the original machine code for this function.
 #pragma optimize("", on)
 int GenerateRandomMapFromString(char* source, World** map)
 {

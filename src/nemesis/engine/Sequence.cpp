@@ -415,7 +415,6 @@ const char* CVXSequenceManager::ParseTag(unsigned int unused, void* node)
     return nullptr;
 }
 
-// Compiler gap: not proven equal to the original (different: 264 of 268 trials agree. First difference: original: return ; rebuilt: fault too many calls (after 200 calls)). The game runs the original machine code for this function.
 const char* CVXSequenceManager::EndTag(unsigned int unused, void* element)
 {
     const XmlElement& closed = *static_cast<const XmlElement*>(element);

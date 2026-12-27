@@ -2281,7 +2281,6 @@ __forceinline CVXConvRegistry::~CVXConvRegistry()
 {
 }
 
-// Compiler gap: not proven equal to the original (different: 253 of 269 trials agree. First difference: call #5: original calls 00000000, rebuilt calls 0070aa80). The game runs the original machine code for this function.
 World::~World()
 {
     clearingObjects = 1;

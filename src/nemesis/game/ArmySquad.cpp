@@ -606,7 +606,6 @@ void ArmySquad::Persist(CVXPersistStream* stream)
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 5 of 7 trials agree. First difference: call #1: the local passed by address starts with a stack address in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 void ArmySquad::UpdateSight(ThreadRecord* thread)
 {
     ScriptObjectList candidates(units);

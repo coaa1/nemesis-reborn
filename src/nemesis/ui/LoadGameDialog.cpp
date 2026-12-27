@@ -233,7 +233,6 @@ void Quickload()
 }
 
 // The resource is cast because the base constructor taking text would copy the directory twice.
-// Compiler gap: not proven equal to the original (different: 133 of 139 trials agree. First difference: call #4: original calls 00000000, rebuilt calls 00000015). The game runs the original machine code for this function.
 LoadGameDialog::LoadGameDialog(stl::string requestedDirectory, int category, int requestedMode)
     : GameFileDialog(reinterpret_cast<unsigned int>("menuini/LoadGame.ini"), requestedDirectory, 0, requestedMode)
 {

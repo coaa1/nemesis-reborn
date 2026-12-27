@@ -1201,7 +1201,6 @@ void CCmdRegistry::ReloadButtonImages(stl::string prefix)
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 219 of 221 trials agree. First difference: memory at 0x10002420: original leaves 0x10f40000, rebuilt leaves 0x10000000). The game runs the original machine code for this function.
 const char* CCmdRegistry::ParseTag(unsigned int unused, void* node)
 {
     const XmlElement* tag = static_cast<const XmlElement*>(node);
