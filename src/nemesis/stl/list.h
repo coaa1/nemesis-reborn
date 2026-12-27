@@ -296,8 +296,9 @@ public:
         base_type* node = position.node;
         base_type* volatile released = node;
         base_type* next = node->next;
-        node->previous->next = next;
-        next->previous = node->previous;
+        base_type* previous = node->previous;
+        previous->next = next;
+        next->previous = previous;
         destroy(&static_cast<node_type*>(node)->value);
         deallocate_bytes(released, sizeof(node_type));
         return iterator(next);

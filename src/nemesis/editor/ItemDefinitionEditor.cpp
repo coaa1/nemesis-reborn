@@ -1460,7 +1460,7 @@ unsigned int ValidateItemDefinitions(int* errors, void (*report)(const stl::stri
                 }
                 if (report)
                 {
-                    report(&message, "p3w", 0);
+                    report(&message, kDuplicateItemTypeIdDiagnostic, 0);
                 }
             }
             identifiers.insert(item->id);
@@ -1477,7 +1477,7 @@ unsigned int ValidateItemDefinitions(int* errors, void (*report)(const stl::stri
                 }
                 if (report)
                 {
-                    report(&message, kItemPrecompileFailureDiagnostic, 0);
+                    report(&message, kBadUseCountDiagnostic, 0);
                 }
             }
 

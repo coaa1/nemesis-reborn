@@ -211,7 +211,7 @@ stl::string BuildSequenceSource(const char* scriptText)
 void ShowTranslatedStatus(CUITextW* statusText, const char* message)
 {
     statusText->SetText(GetTranslatedStringData(
-        g_gameLocalization->TranslateNoteText(stl::string(message), stl::string(""))), 1);
+        g_gameLocalization->TranslateNoteText(stl::string(message), stl::string(kEmptyTextLiteral))), 1);
 }
 
 enum

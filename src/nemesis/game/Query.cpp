@@ -891,15 +891,15 @@ void CVXSetOpQuery::Persist(CVXPersistStream* stream)
         throw error;
     }
     operation = serializedOperation;
-    CVXPersistent* object = stream->SerializeObject(queries[0], "query1", 0);
-    queries[0] = object ? static_cast<CVXAQuery*>(static_cast<CObject*>(object)->CastTo(g_aQueryClassName)) : nullptr;
+    CObject* object = stream->SerializeObject(queries[0], "query1", 0);
+    queries[0] = object ? static_cast<CVXAQuery*>(object->CastTo(g_aQueryClassName)) : nullptr;
     if (!queries[0])
     {
         const char* error = g_iniInvalidIntegerError;
         throw error;
     }
     object = stream->SerializeObject(queries[1], "query2", 0);
-    queries[1] = object ? static_cast<CVXAQuery*>(static_cast<CObject*>(object)->CastTo(g_aQueryClassName)) : nullptr;
+    queries[1] = object ? static_cast<CVXAQuery*>(object->CastTo(g_aQueryClassName)) : nullptr;
     if (!queries[1])
     {
         const char* error = g_iniInvalidIntegerError;
@@ -1169,7 +1169,7 @@ void CVXAQuery::OnRefreshTimer(ThreadRecord* thread)
     RescheduleThread(thread, RefreshDelay);
 }
 
-void CVXAQuery::Persist(CVXPersistStream* stream)
+__declspec(noinline) void CVXAQuery::Persist(CVXPersistStream* stream)
 {
     CVXThreadable::Persist(stream);
     stream->SerializeInt(&refcount, "refcount");

@@ -328,10 +328,8 @@ void NotificationChannel::Notify(stl::string text, int x, int y, CVXMapObj* obje
         if (markerPosition->x >= g_world->bounds.left && markerPosition->x <= g_world->bounds.right &&
             markerPosition->y >= g_world->bounds.top && markerPosition->y <= g_world->bounds.bottom)
         {
-            int frameChangeTime = definition->frameChangeTime;
-            Point32* coordinates = entry.GetPosition(&position, false);
-            NotificationMarker* marker = new NotificationMarker(&entry, definition->animation, coordinates,
-                frameChangeTime, kDefaultDisplayArgument);
+            NotificationMarker* marker = new NotificationMarker(&entry, definition->animation,
+                entry.GetPosition(&position, false), definition->frameChangeTime, kDefaultDisplayArgument);
             entry.marker = marker;
             marker->PostNotification(marker, kNotificationMarkerEvent, 0, 0, marker->frameChangeTime);
             g_notificationMarkers.push_back(marker);

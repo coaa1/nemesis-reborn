@@ -161,30 +161,6 @@ enum
     kMaximumObjectHandle = 0xffff
 };
 
-stl::string CopyAbsoluteEnvironmentPath(const char* path)
-{
-    stl::string joined("");
-    joined += path;
-    return stl::string(joined);
-}
-
-void WriteAbsoluteEnvironmentEntry(CVXEnvironment& environment, const char* path, const char* value)
-{
-    stl::string fullPath = CopyAbsoluteEnvironmentPath(path);
-    if (g_scriptVM)
-    {
-        environment.entries[fullPath].assign(value, value + strlen(value));
-        return;
-    }
-
-    auto position = environment.entries.lower_bound(fullPath);
-    if (position == environment.entries.end() || fullPath < position->first)
-    {
-        position = environment.entries.insert(position, stl::make_pair(fullPath, stl::string()));
-    }
-    position->second.assign(value, value + strlen(value));
-}
-
 enum
 {
     kEnvironmentPathCapacity = 256,
@@ -545,7 +521,7 @@ int Script_EnvWriteObj_2(ScriptStack& stack)
     unsigned short objectHandle = object ? object->Handle : kInvalidObjectHandleValue;
     char value[kObjectHandleTextCapacity];
     sprintf(value, "$$%d$$", objectHandle);
-    WriteAbsoluteEnvironmentEntry(*environment, path, value);
+    SetAbsoluteEnvironmentString(environment, path, value);
     ReleaseScriptString(key);
     return 0;
 }
@@ -682,7 +658,7 @@ int Script_EnvWriteObj_3(ScriptStack& stack)
     unsigned short handle = object ? object->Handle : kInvalidObjectHandle;
     char value[kObjectTextCapacity];
     sprintf(value, "$$%d$$", static_cast<unsigned int>(handle));
-    environment->entries[path] = value;
+    SetAbsoluteEnvironmentString(environment, path, value);
     ReleaseScriptString(key);
     return 0;
 }

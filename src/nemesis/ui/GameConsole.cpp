@@ -108,13 +108,14 @@ const int kScrollFallbackByteMask = 0xff;
 
 struct DecodedConsoleText
 {
-    explicit DecodedConsoleText(int capacity) : characters(new unsigned short[capacity])
+    explicit DecodedConsoleText(int capacity)
+        : characters(static_cast<unsigned short*>(operator new(capacity * sizeof(unsigned short))))
     {
     }
 
     ~DecodedConsoleText()
     {
-        delete[] characters;
+        operator delete(characters);
     }
 
     unsigned short* characters;

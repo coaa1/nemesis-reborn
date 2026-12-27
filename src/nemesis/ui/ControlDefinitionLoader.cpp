@@ -1973,19 +1973,27 @@ const char* LoadUISListFromProperties(CUISList** output, CWindow* parent, Templa
     list->destroyItemCallback = nullptr;
     for (unsigned int state = SelectedListState; state < ListStateCount; ++state)
     {
-        list->itemBackgroundColors[state] = IniColor{0, 0, 0, 0};
-        list->fontColors[state] = IniColor{255, 255, 255, 0};
+        IniColor& background = list->itemBackgroundColors[state];
+        background.red = 0;
+        background.green = 0;
+        background.blue = 0;
+        background.reserved = 0;
+        IniColor& font = list->fontColors[state];
+        font.reserved = 0;
+        font.red = 255;
+        font.green = 255;
+        font.blue = 255;
     }
 
     char fontValue[PropertyCapacity];
     char backgroundValue[PropertyCapacity];
     char fontToken[PropertyCapacity];
     char smallToken[PropertyCapacity];
-    char* fontTail;
-    char* backgroundTail;
     for (unsigned int state = 0; state < ListStateCount; ++state)
     {
         char key[52];
+        char* fontTail;
+        char* backgroundTail;
         BuildListStateProperty(key, state, "FontColor");
         if (!properties->ReadString(key, fontValue, PropertyCapacity))
             ReadInlineListColor(fontValue, fontToken, fontTail, list->fontColors[state]);

@@ -998,13 +998,13 @@ void CVXFormObj::SetShapeClass(const char* name)
 
 void CVXFormObj::ExtractUnits(stl::vector<CVXUnit*>* output, stl::list<FormationEntry*>* slots)
 {
-    for (FormationEntry* entry : unitEntries)
+    for (stl::list<FormationEntry*>::iterator it = unitEntries.begin(); it != unitEntries.end(); ++it)
     {
-        CVXUnit* unit = reinterpret_cast<CVXUnit*>(entry->unitType);
-        output->push_back(unit);
+        FormationEntry* entry = *it;
+        output->push_back(entry->GetAssignedUnit());
         slots->push_back(entry);
-        unit->formation = nullptr;
-        entry->unitType = reinterpret_cast<ScriptClassDefinition*>(unit->definition);
+        entry->GetAssignedUnit()->formation = nullptr;
+        entry->unitType = entry->GetAssignedUnit()->GetSelectionClass();
     }
     unitEntries.clear();
 }

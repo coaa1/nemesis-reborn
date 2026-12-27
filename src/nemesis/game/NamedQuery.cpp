@@ -444,7 +444,7 @@ CVXArea* GetAreaByName(stl::string name)
         return nullptr;
     }
     ScriptObjectList* objects = query->GetResults();
-    CVXArea* area = static_cast<CVXArea*>(ResolveHandle(objects->objectIds.front()));
+    CVXArea* area = static_cast<CVXArea*>(ResolveHandle(objects->objectIds[0]));
     if (!area)
     {
         ReportMissingArea(name.c_str());

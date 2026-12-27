@@ -388,7 +388,7 @@ void CVXClassPlayerAreaQuery::Persist(CVXPersistStream* stream)
         int playerId;
         stream->SerializeInt(&playerId, "PlayerID");
         player = playerId < kPlayerCount ? &g_game->players[playerId] : nullptr;
-        CVXPersistent* storedArea = stream->SerializeObject(Area, "Area", 0);
+        CObject* storedArea = stream->SerializeObject(Area, "Area", 0);
         Area = storedArea ? static_cast<CVXArea*>(storedArea->CastTo(g_areaClassName)) : nullptr;
         return;
     }

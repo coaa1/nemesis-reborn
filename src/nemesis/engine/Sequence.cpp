@@ -223,9 +223,8 @@ void CVXSequence::SetStatus(const char* status)
 
 int CVXSequence::GetStatus()
 {
-    const stl::string path = stl::string("/SequenceStatus/") + g_game->name + "/" + name;
-    stl::string status;
-    g_environment->GetString(&status, path.c_str());
+    const stl::string path = "/SequenceStatus/" + g_game->name + "/" + name;
+    const stl::string status = g_environment->GetString(path.c_str());
     if (status == "Waiting")
         return SequenceWaiting;
     if (status == "Running")
@@ -234,7 +233,7 @@ int CVXSequence::GetStatus()
         return SequenceFinished;
     if (status.empty())
     {
-        const stl::string initialPath = stl::string("/SequenceStatus/") + g_game->name + "/" + name;
+        const stl::string initialPath = "/SequenceStatus/" + g_game->name + "/" + name;
         g_environment->SetString(initialPath.c_str(), "Waiting");
     }
     return SequenceWaiting;
@@ -545,7 +544,7 @@ void CVXSequence::Persist(CVXPersistStream* stream)
             else
             {
                 stream->SerializeInt(&count, "count");
-                prerequisites.erase(prerequisites.begin(), prerequisites.end());
+                prerequisites.clear();
             }
         }
         stl::list<stl::string>::iterator prerequisite = prerequisites.begin();

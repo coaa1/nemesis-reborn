@@ -3742,8 +3742,9 @@ int RandomMapGenerator::PlaceObjectAt(NoiseGenerator* heightGrid, RandomMapObjec
         if (!definition->raceClasses.empty())
         {
             const int race = FindNearestPointGroup(x, y);
-            for (const RandomMapRaceClass& raceClass : definition->raceClasses)
+            for (unsigned int index = 0; index < definition->raceClasses.size(); ++index)
             {
+                const RandomMapRaceClass& raceClass = definition->raceClasses[index];
                 if (raceClass.race == race)
                     objectClass = raceClass.className.c_str();
             }
