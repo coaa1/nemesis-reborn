@@ -2305,8 +2305,7 @@ World::~World()
         delete minimapBitmap;
         minimapBitmap = nullptr;
     }
-    const auto end = settlements.end();
-    for (auto entry = settlements.begin(); entry != end; ++entry)
+    for (auto entry = settlements.begin(); entry != settlements.end(); ++entry)
     {
         delete *entry;
     }

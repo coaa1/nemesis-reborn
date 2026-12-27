@@ -951,7 +951,6 @@ int BuildingImportDialog::HandleEvent(void* event)
     return InterfaceDialog::HandleEvent(event);
 }
 
-// Compiler gap: not proven equal to the original (different: 207 of 211 trials agree. First difference: memory at 0x10004a44: original leaves 0x100100ff, rebuilt leaves 0x10012600). The game runs the original machine code for this function.
 int BuildingImportDialog::BuildTemporaryEntity()
 {
     ResetImportControls();
@@ -1009,7 +1008,8 @@ int BuildingImportDialog::BuildTemporaryEntity()
 
     for (int layerNumber = 1; layerNumber <= kImportLayerCount; ++layerNumber)
     {
-        char layerName[8] = {'l', 'a', 'y', 'e', 'r', static_cast<char>('0' + layerNumber)};
+        char layerName[8] = "layer0";
+        layerName[5] += static_cast<char>(layerNumber);
         CVXRLEImage* image =
             ImportLayerImages(layerName, kFirstLayerStatusControl + layerNumber - 1, &variations, &frames, mask);
         if (!image)

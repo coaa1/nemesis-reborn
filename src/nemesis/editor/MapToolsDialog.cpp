@@ -348,7 +348,6 @@ int MapToolsDialog::HandleEvent(void* event)
     return InterfaceDialog::HandleEvent(event);
 }
 
-// Compiler gap: not proven equal to the original (different: 251 of 254 trials agree. First difference: call #33 to 00000000: ecx is 0x9 in the original, 0x2 in the rebuilt). The game runs the original machine code for this function.
 void InitializeEditorTools()
 {
     ObjectPlacementEntry* root = new ObjectPlacementEntry("Tools", kEmptyTextLiteral);

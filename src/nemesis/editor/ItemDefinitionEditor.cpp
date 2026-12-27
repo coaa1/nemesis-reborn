@@ -905,7 +905,8 @@ int ItemTypePropertiesDialog::ApplyChanges()
 
     if (definitionOrigin == CustomItemDefinition && oldId != definition->id)
     {
-        const stl::string label = CustomItemLabel(definition->id);
+        stl::string label;
+        label = CustomItemLabel(definition->id);
         sprintf(text, "items/%citemtype%u", 'c', itemTypeId);
         SetPropertyBrowserEntryText(text, label.c_str());
         SortBrowseableChildren(browseable->GetParentBrowseable(), nullptr);

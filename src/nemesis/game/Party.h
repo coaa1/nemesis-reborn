@@ -2,6 +2,7 @@
 #include "stl/deque.h"
 #include "stl/list.h"
 #include "stl/map.h"
+#include "stl/memory.h"
 #include "stl/string.h"
 #include "stl/vector.h"
 #include "base/Geometry.h"
@@ -101,11 +102,14 @@ class CVXPartyList : public CObject
 public:
     virtual const char* GetClassName();
     virtual void* CastTo(const char* className);
-    CVXPartyList();
     void StoreQueryMemberships(CVXUnit* unit);
     void StorePartyBeforeMapChange();
     void PlacePartyAroundObject(CVXMapObj* object);
     void PlacePartyOnMap(CVXArea* area, int minimumDistance);
+    CVXPartyList()
+        : queryMemberships(stl::less<CVXUnit*>()), heroAttachments(stl::less<CVXUnit*>())
+    {
+    }
 
     stl::list<StoredPartyUnit> storedUnits;
     stl::map<CVXUnit*, stl::list<QueryMembership>> queryMemberships;

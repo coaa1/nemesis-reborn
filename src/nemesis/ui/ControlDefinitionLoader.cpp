@@ -1528,7 +1528,6 @@ void ComboBoxPopupDialog::Draw(void* renderer, Rect16* bounds)
     CUIDialog::Draw(renderer, bounds);
 }
 
-// Compiler gap: not proven equal to the original (different: 166 of 289 trials agree. First difference: call #37 to 0043ab90: stack argument 1 is 0x1001e500 in the original, 0x0 in the rebuilt). The game runs the original machine code for this function.
 const char* LoadUIImgButtonFromProperties(CUIImgButton** output, CWindow* parent,
     TemplatePropertyReader* properties)
 {

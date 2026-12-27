@@ -255,7 +255,6 @@ void* CVXShip::CastTo(const char* className)
     return CVXUnit::CastTo(className);
 }
 
-// Compiler gap: not proven equal to the original (different: 140 of 223 trials agree. First difference: memory at 0x7633e4: original leaves 0x1002a300, rebuilt leaves 0x0000a300). The game runs the original machine code for this function.
 CVXShip::CVXShip(void* context)
     : CVXUnit(context), holderId(InvalidObjectHandle), unitstoboard(), aiTransport()
 {

@@ -384,9 +384,9 @@ const char* TranslationTable::ParseTag(unsigned int unused, void* node)
         return nullptr;
     }
 
-    stl::string key("");
-    stl::string alias("");
-    stl::string translation("");
+    stl::string key;
+    stl::string alias;
+    stl::string translation;
     for (unsigned int index = 0; index < element->attributeCount;)
     {
         bool advance = true;

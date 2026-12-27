@@ -263,12 +263,10 @@ void PrepareDestinationCandidates(int x, int y, int maximumRange, int minimumRan
     }
 }
 
-stl::pair<ScriptClassDefinition*, Point32*> GetDestinationLockParameters(CVXPath* path, Point32* position)
+ScriptClassDefinition* FindDestinationLockDefinition()
 {
     const auto found = g_objectClassRegistry->classes.find("DestLock");
-    ScriptClassDefinition* definition =
-        found == g_objectClassRegistry->classes.end() ? nullptr : found->second;
-    return {definition, path->GetPosition(position)};
+    return found == g_objectClassRegistry->classes.end() ? nullptr : found->second;
 }
 
 unsigned int SquaredDistance(int firstX, int firstY, int secondX, int secondY)
@@ -860,8 +858,9 @@ void CVXPathRetry::SetPath(CVXPath* replacement)
         return;
     }
 
+    // Braced, so the class lookup runs before the path is asked for its position, as the arguments are written.
     Point32 position;
-    destinationLock = new CVXDestLock(GetDestinationLockParameters(path, &position), unit);
+    destinationLock = new CVXDestLock{FindDestinationLockDefinition(), path->GetPosition(&position), unit};
     destinationLock->Initialize();
 }
 

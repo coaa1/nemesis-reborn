@@ -361,7 +361,6 @@ void GaikaRegion::UpdatePlayerVisibility()
     }
 }
 
-// Compiler gap: not proven equal to the original (different: 268 of 271 trials agree. First difference: memory at 0x10790000: original leaves 0xffff0000, rebuilt leaves 0x00000000). The game runs the original machine code for this function.
 void PersistGaikaRegion(CVXPersistStream* archive, GaikaRegion* region)
 {
     int squadCount = 0;
@@ -372,10 +371,11 @@ void PersistGaikaRegion(CVXPersistStream* archive, GaikaRegion* region)
     archive->SerializeIntPair(&region->seedPosition.x, "ptm");
     archive->SerializeUShort(&region->sourceRegion, "LSA");
 
-    int settlementIndex = region->settlement ? region->settlement->settlementNumber : -1;
-    archive->SerializeLong(&settlementIndex, "settlement");
+    // One scratch value carries the settlement number and, when loading, each squad id.
+    int value = region->settlement ? region->settlement->settlementNumber : -1;
+    archive->SerializeLong(&value, "settlement");
     if (archive->loading)
-        region->settlement = settlementIndex < 0 ? nullptr : g_world->settlements[settlementIndex];
+        region->settlement = value < 0 ? nullptr : g_world->settlements[value];
 
     archive->SerializeUShort(&region->coverage, "coverage");
     archive->SerializeUShort(&region->adjacentCount, "adjcount");
@@ -405,11 +405,13 @@ void PersistGaikaRegion(CVXPersistStream* archive, GaikaRegion* region)
     archive->SerializeInt(&squadCount, "squads");
     while (squadCount--)
     {
-        unsigned int squad = 0;
-        archive->SerializeUShort(&squad, "squad");
+        // The squad id is read into the low 16 bits of value, cleared first; the high half keeps
+        // what the settlement number left there and is stored along with the id.
+        value &= ~0xFFFF;
+        archive->SerializeUShort(&value, "squad");
         if (!region->squads)
             region->squadList.squads = new stl::deque<unsigned int>();
         if (region->squads)
-            region->squads->push_back(squad);
+            region->squads->push_back(static_cast<unsigned int>(value));
     }
 }

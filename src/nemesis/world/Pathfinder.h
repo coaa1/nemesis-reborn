@@ -91,7 +91,7 @@ public:
             }
         }
     }
-    explicit CVXTilePathfinder(int sideLength) : CVXPathfinder(0)
+    __forceinline explicit CVXTilePathfinder(int sideLength) : CVXPathfinder(0)
     {
         SpatialWordGrid8 grid(static_cast<unsigned int>(sideLength));
         tileBlocks = reinterpret_cast<TileSearchBlock**>(grid.cells);

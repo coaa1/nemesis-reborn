@@ -3125,6 +3125,7 @@ Point32* CVXMapObj::GetInterpolatedPosition(Point32* result)
     return result;
 }
 
+// Compiler gap: not proven equal to the original (SerializeStringValue is a virtual call the judge stubs without a fill rule, so VC6's fresh local for the loaded class name receives the seeded out-parameter fill while the rebuilt, which keeps that name in the dead stream parameter slot, still holds the stream pointer, and delete then frees a different leftover). The game runs the original machine code for this function.
 void CVXMapObj::Persist(CVXPersistStream* stream)
 {
     PersistTagScope objectScope(stream, "MapObj");

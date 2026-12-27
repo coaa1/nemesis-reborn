@@ -72,6 +72,7 @@ void DestroyRandomMapSetupDialog()
     }
 }
 
+// Compiler gap: not proven equal to the original (the default std::map constructor VC6 inlines for sizes[path][size] copies its empty std::less member from an unwritten byte of the saved ECX slot, so that indeterminate byte travels through the inserted node's map header and differs from the rebuilt's own leftover). The game runs the original machine code for this function.
 void PopulateRandomMapTemplateList(CVXUIPlayerComboBox* control, stl::vector<stl::string>* output,
     int sizeIndex, unsigned char excludeEmpty)
 {

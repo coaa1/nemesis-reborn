@@ -688,11 +688,6 @@ void* CVXPartyList::CastTo(const char* className)
     return CObject::CastTo(className);
 }
 
-CVXPartyList::CVXPartyList()
-    : queryMemberships(stl::less<CVXUnit*>()), heroAttachments(stl::less<CVXUnit*>())
-{
-}
-
 void CVXPartyList::StoreQueryMemberships(CVXUnit* unit)
 {
     stl::list<QueryMembership> memberships;
@@ -1298,7 +1293,7 @@ void PersistStringIntegerProperties(CVXPersistStream* archive,
     for (unsigned int index = 0; index != count; ++index)
     {
         PersistPartyProperty(archive, key, value, valueTag);
-        properties->insert(stl::make_pair(key, 0u)).first->second = value;
+        (*properties)[key] = value;
     }
 }
 

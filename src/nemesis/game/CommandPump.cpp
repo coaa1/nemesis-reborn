@@ -379,7 +379,6 @@ const char* CVXCmdPump::DumpCommands(CFile* output)
     return netCommands.DumpCommands(output);
 }
 
-// Compiler gap: not proven equal to the original (different: 161 of 165 trials agree. First difference: memory at 0x5c: original leaves 0x77500000, rebuilt leaves 0xb2dc0000). The game runs the original machine code for this function.
 CommandBuckets::CommandBuckets(const CommandBuckets& source)
     : commands(source.commands), checksumState(source.checksumState)
 {

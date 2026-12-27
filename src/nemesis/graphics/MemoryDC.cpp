@@ -1092,7 +1092,6 @@ void CMemoryDC::DrawBitmapRegion(CBitmap* sourceBitmap, short destinationX, shor
         sourceX, sourceY, options, transparentColor);
 }
 
-// Compiler gap: not proven equal to the original (different: 262 of 269 trials agree. First difference: call #1 to 1001e700: stack argument 5 is 0xffff0002 in the original, 0x2 in the rebuilt). The game runs the original machine code for this function.
 void CMemoryDC::IgnoreTenDrawingArguments(CBitmap* sourceBitmap, PixelBlitter* blitTable, short destinationX,
                                           short destinationY, short copyWidth, short copyHeight, short sourceX, short sourceY,
                                           unsigned int options, unsigned int transparentColor)

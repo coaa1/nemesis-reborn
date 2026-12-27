@@ -180,7 +180,6 @@ const char* CVXUIAdventureMenu::LoadMenu()
         reinterpret_cast<unsigned int>(kSharedDialogArgumentBlock));
 }
 
-// Compiler gap: not proven equal to the original (different: 167 of 216 trials agree. First difference: call #4: original calls 00000000, rebuilt calls 10028200). The game runs the original machine code for this function.
 int CVXUIAdventureMenu::Initialize()
 {
     CWindow* advancedOptions = static_cast<CWindow*>(FindChildOfClass(AdvancedOptionsButton, g_cUIButtonClassName));

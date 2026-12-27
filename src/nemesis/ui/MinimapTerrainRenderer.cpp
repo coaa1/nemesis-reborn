@@ -392,7 +392,6 @@ bool CompareMiniMapImagePositions(const void* left, const void* right)
     return leftImage.centerX < rightImage.centerX;
 }
 
-// Compiler gap: not proven equal to the original (different: 9 of 185 trials agree. First difference: call #27 to 00000011: ecx is 0x10 in the original, 0xe00 in the rebuilt). The game runs the original machine code for this function.
 void BuildMiniMapFromTerrainAndObjects(stl::string filename, void (__cdecl *progress)())
 {
     if (!progress)
