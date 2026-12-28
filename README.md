@@ -6,7 +6,10 @@ unit motion, flowing water, and move orders that set which way an army faces.
 
 The source was recovered from the retail executable and checked function by function against it in an emulator.
 
-**No game files are included.** Building anything here needs your own copy of the game.
+**No game files are included.** Building anything here needs your own copy of the game. It must be the English
+retail release at **version 1.01**, the version the game reports in its main menu and in multiplayer. Copies with
+patch 1.02 applied, other languages and the demo won't work: the mods and the recovered source are tied to the
+addresses of that exact `tpw.exe`.
 
 ## Layout
 
@@ -55,7 +58,7 @@ You need:
   No Developer Command Prompt or `vcvars` is needed: the script sets up the compiler's environment itself.
 - The **Windows 10 SDK** headers (checked with 10.0.22621.0; the newest installed one is used otherwise), or set
   `NEMESIS_SDK` to a versioned folder such as `C:\Program Files (x86)\Windows Kits\10\Include\10.0.22621.0`.
-- Your own retail **`tpw.exe`**. Only one version is accepted, with SHA-256
+- Your own retail **`tpw.exe`**, English version 1.01 (not patched to 1.02). Only this file is accepted, with SHA-256
   `EE167D152AA8C0AFBF9937A676574C2F8BEDF1E5344531B2542376AD0E6D22FA`; the build refuses any other file.
 
 Then:
