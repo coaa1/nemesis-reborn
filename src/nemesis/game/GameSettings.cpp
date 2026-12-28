@@ -1885,7 +1885,6 @@ void ResetUsedAIPlayerNames()
     FillMemory(g_usedCarthageAIPlayerNames, 0, sizeof(g_usedCarthageAIPlayerNames));
 }
 
-// Compiler gap: not proven equal to the original (out-of-range nation reads past the on-stack prefix table; VC6 shares that slot with nameCount, VC14 places the table 4 bytes higher). The game runs the original machine code for this function.
 stl::string GenerateAIPlayerName(int nation)
 {
     int nameCount;

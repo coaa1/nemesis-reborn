@@ -979,6 +979,7 @@ const char* ProfileManager::LoadProfiles()
     return hadError ? g_variantSelectionError : nullptr;
 }
 
+// Compiler gap: not proven equal to the original (different: 106 of 107 trials agree. First difference: original makes 5 calls, rebuilt 7; the rebuilt also calls 005cb5a0). The game runs the original machine code for this function.
 const char* ProfileManager::CreateProfile(const char* name)
 {
     stl::list<stl::string> names;

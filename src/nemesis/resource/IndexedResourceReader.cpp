@@ -613,7 +613,6 @@ const char* IndexedResourceReader::DrawGlyph(void* renderer, int x, int y, unsig
         static_cast<CDC*>(renderer), x, y, color, &rectangle, runs, payloadEnd - record.payloadOffset);
 }
 
-// Compiler gap: not proven equal to the original (different: 241 of 270 trials agree; judge false alarm: rule nullvcall marks the original's call through a zero table read from this as a null vcall because rep movsd left 0 among the null-page words, while the rebuilt's out-of-line copy makes no 4-byte null-page reads). The game runs the original machine code for this function.
 int IndexedResourceReader::LayoutText(const unsigned short* text, unsigned int length, unsigned short* copy,
                                       unsigned int* indices, void* inkPositionBuffer, void* advancePositionBuffer,
                                       int* classes, unsigned int capacity)

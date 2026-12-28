@@ -649,9 +649,9 @@ int Script_SpawnGroup(ScriptStack& stack)
     ScriptObjectList* spawnedObjects = new ScriptObjectList();
     if (group)
     {
-        ScriptObjectList* spawned = group->Spawn();
-        if (spawnedObjects && spawned)
-            spawnedObjects->objectIds = spawned->objectIds;
+        const ObjectIdStorage* spawned = group->Spawn();
+        ObjectIdStorage* destination = spawnedObjects;
+        destination->objectIds = spawned->objectIds;
         ReleaseScriptString(name);
     }
 

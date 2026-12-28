@@ -524,7 +524,7 @@ void ExecuteObjectListCommand(
         ScriptObjectReference target = {*targetId, 0};
         ScopedScriptInterpreter interpreter(
             command->targetlessSubmissionEnabled, eligible, position->x, position->y, target,
-            static_cast<unsigned char>(*queueFlags), *scriptFlag, depth + 1, 1);
+            static_cast<unsigned char>(*queueFlags), *scriptFlag, depth + 1);
         interpreter->Execute(kScriptInstructionLimit, nullptr, 0);
         g_commandParameterOverride = "";
         g_rolloverTextOverride = "";

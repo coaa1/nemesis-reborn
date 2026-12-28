@@ -391,7 +391,6 @@ ActiveNoteCollection::ActiveNoteCollection() : notes(stl::less<stl::string>())
 {
 }
 
-// Compiler gap: not proven equal to the original (LoadRLEImage's out-parameter slot is uninitialised in the original and VC6 reuses the stack slot of the map iterator from notes[name], so the original passes a stale node pointer; modern MSVC places the local in the spilled this slot instead, and the slot sharing cannot be reproduced without storage aliasing). The game runs the original machine code for this function.
 int ActiveNoteCollection::GiveNote(stl::string name, bool silent)
 {
     MapNoteData* definition = FindNoteDefinition(name);
@@ -433,7 +432,7 @@ int ActiveNoteCollection::GiveNote(stl::string name, bool silent)
 
     if (!silent)
     {
-        ShowNotification("note added", "", -1, -1, -1);
+        ShowNotification("note added", kEmptyTextLiteral, -1, -1, -1);
         PrintConsoleFormatted(g_game->console, definition->text.c_str());
     }
     RefreshNotesWindow();

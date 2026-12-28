@@ -459,18 +459,16 @@ int FormatScriptInstruction(const void* instruction, char* output)
     }
 }
 
-// The game's variadic constructor, ScriptInterpreter(const ScriptBytecodeHeader* header, ...). VC6 gave it no hidden
-// most-derived argument: it read that flag from the first variadic slot and its callers pushed only `this`, the header and
-// the script arguments. Modern MSVC would pass a hidden flag before the header, so the constructor is spelled as a
-// variadic member, which takes `this` on the stack the same way, and constructs the interpreter in place.
-// Compiler gap: not proven equal to the original (different: 55 of 93 trials agree. First difference: memory at 0x10026504: original leaves 0x425c8000, rebuilt leaves 0x0073bbbc). The game runs the original machine code for this function.
-ScriptInterpreter* ScriptInterpreter::Construct(const ScriptBytecodeHeader* header, ...)
+// The game's variadic constructor: the script arguments follow the header. Its class has a virtual base, so it takes the
+// hidden most-derived flag too. VC6's callers pushed that flag after all the arguments, but VC6's constructor tested the
+// slot right after `header`, the first script argument; modern MSVC passes the flag before `header` (judge rule
+// "vbvararg" lines the two layouts up).
+ScriptInterpreter::ScriptInterpreter(const ScriptBytecodeHeader* header, ...) : stackHandle(InvalidStackHandle)
 {
     va_list arguments;
     va_start(arguments, header);
-    new (this) ScriptInterpreter(header, reinterpret_cast<unsigned char*>(arguments));
+    error = EncodeArguments(header, static_cast<unsigned char*>(static_cast<void*>(arguments)));
     va_end(arguments);
-    return this;
 }
 
 const char* ScriptInterpreter::EncodeArguments(const ScriptBytecodeHeader* header, unsigned char* arguments)

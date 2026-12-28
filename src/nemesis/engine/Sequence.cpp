@@ -223,8 +223,7 @@ void CVXSequence::SetStatus(const char* status)
 
 int CVXSequence::GetStatus()
 {
-    const stl::string path = "/SequenceStatus/" + g_game->name + "/" + name;
-    const stl::string status = g_environment->GetString(path.c_str());
+    const stl::string status = g_environment->GetString(("/SequenceStatus/" + g_game->name + "/" + name).c_str());
     if (status == "Waiting")
         return SequenceWaiting;
     if (status == "Running")
@@ -232,10 +231,7 @@ int CVXSequence::GetStatus()
     if (status == "Finished")
         return SequenceFinished;
     if (status.empty())
-    {
-        const stl::string initialPath = "/SequenceStatus/" + g_game->name + "/" + name;
-        g_environment->SetString(initialPath.c_str(), "Waiting");
-    }
+        g_environment->SetString(("/SequenceStatus/" + g_game->name + "/" + name).c_str(), "Waiting");
     return SequenceWaiting;
 }
 

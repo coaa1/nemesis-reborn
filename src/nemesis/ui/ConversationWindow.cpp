@@ -199,7 +199,7 @@ bool IsPhraseConditionMet(const ConversationWindow& window, int phraseIndex, int
     const unsigned short resultHandle = *AllocateAsyncHandle(&allocatedHandle, &accepted);
     ScriptObjectArgument result = {resultHandle, 0};
     {
-        ScopedScriptInterpreter script(compiled, result, previousActor, actor, 1);
+        ScopedScriptInterpreter script(compiled, result, previousActor, actor);
         stl::string scriptContext = kDirectorySlashSuffix + window.GetConversationName() + kDirectorySlashSuffix;
         script->ReplaceText(scriptContext.c_str());
         script->Execute(kConditionInstructionLimit, nullptr, 0);
@@ -707,7 +707,7 @@ void ConversationWindow::ExecutePhraseScripts(int previousPhrase, int phraseInde
         {
             ScriptObjectArgument previousActor = {previousSpeaker, 0};
             ScriptObjectArgument actor = {speaker, 0};
-            ScopedScriptInterpreter script(compiled, previousActor, actor, 1);
+            ScopedScriptInterpreter script(compiled, previousActor, actor);
             stl::string scriptContext = kDirectorySlashSuffix + GetConversationName() + kDirectorySlashSuffix;
             script->ReplaceText(scriptContext.c_str());
             script->Execute(kPhraseScriptInstructionLimit, nullptr, 0);
@@ -730,7 +730,7 @@ void ConversationWindow::ExecutePhraseScripts(int previousPhrase, int phraseInde
     }
     ScriptObjectArgument previousActor = {previousSpeaker, 0};
     ScriptObjectArgument actor = {speaker, 0};
-    ScopedScriptInterpreter script(compiled, "", previousActor, actor, 1);
+    ScopedScriptInterpreter script(compiled, "", previousActor, actor);
     stl::string scriptContext = kDirectorySlashSuffix + GetConversationName() + kDirectorySlashSuffix;
     script->ReplaceText(scriptContext.c_str());
     script->Execute(kPhraseScriptInstructionLimit, nullptr, 0);
@@ -756,7 +756,7 @@ void ConversationWindow::RebuildConversationControls()
     int phraseIndex = currentPhraseIndex;
     if (phraseIndex == NoPhrase)
     {
-        if (phraseCandidates.empty())
+        if (phraseCandidates.size() == 0)
         {
             FinishConversation();
             if (!g_logger)

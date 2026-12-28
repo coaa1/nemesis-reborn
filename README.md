@@ -2,7 +2,7 @@
 
 A readable C++ reconstruction of *Nemesis of the Roman Empire* (2004), together with a set of mods that bring the
 game to modern machines: windowed play, any resolution, a scaled main menu, smooth scrolling and zoom, smoother
-unit motion and flowing water.
+unit motion, flowing water, and move orders that set which way an army faces.
 
 The source was recovered from the retail executable and checked function by function against it in an emulator.
 
@@ -32,6 +32,7 @@ The source was recovered from the retail executable and checked function by func
 | `keys.cpp` | Focus, Alt+Enter, the mouse wheel, Escape and the clipboard keys |
 | `layout.cpp`, `bars.cpp` | Dialog controls that stretch with the screen; the top bar filled on screens wider than 1600 pixels |
 | `motion.cpp` | Units move every frame instead of about 7 steps a second |
+| `formation_orders.cpp` | Directed move orders: right-click on the ground and drag to choose which way the army faces when it arrives. While the button is held, the map shows where every soldier will stand, an arrow for the front, and blocked places in red. The facing travels inside the game's own move command, so saved games and replays keep it, and commands without one read as before; in multiplayer every player needs this build |
 | `water.cpp` | Animated terrain cross-fades between frames instead of switching every 200 ms |
 | `redraw.cpp`, `visibility.cpp`, `zoommap.cpp` | Tables the game sized for screens up to 2048 pixels, made large enough for any resolution |
 

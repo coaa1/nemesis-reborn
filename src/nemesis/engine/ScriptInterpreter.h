@@ -34,7 +34,7 @@ class ScriptInterpreter : public CVXPersistent
 public:
     virtual ~ScriptInterpreter();
     virtual void Persist(CVXPersistStream* stream);
-    ScriptInterpreter* Construct(const ScriptBytecodeHeader* header, ...);
+    ScriptInterpreter(const ScriptBytecodeHeader* header, ...);
     const char* EncodeArguments(const ScriptBytecodeHeader* header, unsigned char* arguments);
     ScriptInterpreter(void* handlers, const ScriptBytecodeHeader* header);
     unsigned int Initialize(const ScriptBytecodeHeader* header, void* handlers);
@@ -98,14 +98,14 @@ struct ScriptValueHandlers
     const char* (__cdecl*serialize)(unsigned char**, CVXPersistStream*);
 };
 
-// A ScriptInterpreter on the stack, built through ScriptInterpreter::Construct the way the game's variadic constructor built it, and destroyed at the end of its scope.
+// A ScriptInterpreter on the stack, built by its variadic constructor and destroyed by ~ScriptInterpreter alone at the end of its scope, as the game did.
 class ScopedScriptInterpreter
 {
 public:
     template<class... Arguments>
     ScopedScriptInterpreter(const ScriptBytecodeHeader* header, const Arguments&... arguments)
+        : interpreter(header, arguments...)
     {
-        interpreter.Construct(header, arguments...);
     }
     ~ScopedScriptInterpreter()
     {
@@ -116,7 +116,7 @@ public:
         return &interpreter;
     }
 
-    // Built by ScriptInterpreter::Construct, not by a constructor of this class.
+    // A union member, so that only ~ScriptInterpreter runs at the end of the scope, not the destructor of the virtual base.
     union
     {
         ScriptInterpreter interpreter;

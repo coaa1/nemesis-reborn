@@ -72,7 +72,6 @@ Logger* GetLoggerInline()
 const unsigned int kScriptInstructionLimit = 0x0fffffff;
 const unsigned int kLocalizedTextBufferSize = 1024;
 const int kLocalizedTextParameter = 2;
-const int kCommandTextScriptMode = 1;
 
 struct ScopedScriptResultHandle
 {
@@ -873,7 +872,7 @@ bool CommandDefinition::ReadLocalizedCommandText(unsigned int playerIndex, stl::
         ScopedScriptResultHandle resultHandle(&pending);
         const ScriptObjectArgument resultArgument = {resultHandle.handle, 0};
         ScopedScriptInterpreter interpreter(usesPlayerConditions, resultArgument,
-            playerIndex + 1, kEmptyTextLiteral, kCommandTextScriptMode);
+            playerIndex + 1, kEmptyTextLiteral);
         interpreter->Execute(kScriptInstructionLimit, nullptr, 0);
         if (!pending)
         {
@@ -897,7 +896,7 @@ bool CommandDefinition::ReadLocalizedScriptText(ScriptObjectList* selection, stl
     {
         ScopedScriptResultHandle resultHandle(&pending);
         const ScriptObjectArgument resultArgument = {resultHandle.handle, 0};
-        ScopedScriptInterpreter interpreter(usesSelectionScript, resultArgument, selection, kEmptyTextLiteral, 1);
+        ScopedScriptInterpreter interpreter(usesSelectionScript, resultArgument, selection, kEmptyTextLiteral);
         interpreter->Execute(kScriptInstructionLimit, nullptr, 0);
         char text[kLocalizedTextBufferSize];
         interpreter->DecodeOutputParameter(kLocalizedTextParameter, text);
@@ -920,7 +919,7 @@ bool CommandDefinition::ExecuteItemActivationScript(CVXScriptObj* target, unsign
         const ScriptObjectArgument resultArgument = {resultHandle.handle, 0};
         const ScriptObjectArgument targetArgument = {target->Handle, 0};
         ScopedScriptInterpreter interpreter(activationScript, resultArgument, targetArgument,
-            static_cast<unsigned int>(mode), 1);
+            static_cast<unsigned int>(mode));
         interpreter->Execute(kScriptInstructionLimit, nullptr, 0);
     }
     return accepted != 0;
